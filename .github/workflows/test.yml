@@ -1,0 +1,23 @@
+name: Tests
+on:
+  push:
+    branches: [onboarding-migration, main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -v
+      - run: python nihongo.py --check
+      - run: bash -n setup.sh installer.sh
+      - run: node --check docs/study.mjs

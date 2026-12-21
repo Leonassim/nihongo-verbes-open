@@ -5,7 +5,15 @@ command -v gh >/dev/null || { echo "Installe GitHub CLI (gh), puis relance."; ex
 gh auth status --hostname github.com >/dev/null 2>&1 || gh auth login --hostname github.com
 owner="$(gh api user --jq .login)"
 publish=false
-if [[ "${1:-}" == "--pages" ]]; then publish=true; shift; fi
+migrate=false
+while [[ "${1:-}" == --* ]]; do
+  case "$1" in
+    --pages) publish=true ;;
+    --migrate) migrate=true ;;
+    *) echo "Option inconnue : $1"; exit 1 ;;
+  esac
+  shift
+done
 repo="${1:-$owner/nihongo-progress}"
 [[ "$repo" =~ ^[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+$ ]] || { echo "Dépôt invalide."; exit 1; }
 [[ "$repo" == "$owner/"* ]] || { echo "Utilise un dépôt de ton propre compte."; exit 1; }
@@ -15,12 +23,22 @@ if ! visibility="$(gh api "repos/$repo" --jq .private 2>/dev/null)"; then
   visibility="$(gh api "repos/$repo" --jq .private)"
 fi
 [[ "$visibility" == true ]] || { echo "Refus : dépôt non privé."; exit 1; }
+# Separate named profile: never reuse the previous test or legacy profile.
+export NIHONGO_OPEN_PROFILE="$(python3 -c 'import hashlib,re,sys; r=sys.argv[1].lower(); print(re.sub(r"[^a-z0-9_-]","_",r.split("/")[-1])[:24]+"-"+hashlib.sha256(r.encode()).hexdigest()[:10])' "$repo")"
+py="/usr/bin/python3"
+if [[ "$(uname -s)" == Darwin ]]; then py="$(command -v python3)"; fi
+"$py" nihongo.py --check
+if $migrate; then
+  "$py" onboard.py "$repo" --migrate
+else
+  "$py" onboard.py "$repo"
+fi
 bash installer.sh
-echo "Dépôt privé : $repo"
-echo "Crée un jeton GitHub fine-grained limité à ce dépôt (Contents: Read and write, Metadata: Read)."
+echo "Dépôt privé associé : $repo"
+echo "Tu peux maintenant lancer ~/.local/bin/nihongo-verbes-open sans autre jeton sur cet ordinateur."
+echo "Pour la PWA uniquement, crée un jeton GitHub fine-grained limité à ce dépôt (Contents: Read and write, Metadata: Read)."
 echo "https://github.com/settings/personal-access-tokens/new?name=Nihongo&target_name=$owner&expires_in=30&contents=write"
 echo "Choisis Only select repositories > ${repo#*/} ; vérifie Contents: Read and write."
-echo "Dans l'application, Relier GitHub : $repo:TON_JETON"
 echo "Dans ta PWA, Progression > Synchronisation privée GitHub : même dépôt, jeton de cet appareil."
 if $publish; then
   code_repo="$(gh repo view --json nameWithOwner --jq .nameWithOwner)"
@@ -32,5 +50,6 @@ if $publish; then
   fi
   gh api "repos/$code_repo/pages" --jq .html_url
 else
-  echo "PWA : lance setup.sh --pages dans ton fork public, ou configure Pages manuellement."
+  echo "PWA commune : https://leonassim.github.io/nihongo-verbes-open/ (si Pages est activé)."
+  echo "Un fork public est facultatif : uniquement pour héberger ta propre copie."
 fi

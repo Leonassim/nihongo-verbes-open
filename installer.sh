@@ -16,6 +16,7 @@ mkdir -p "$app" "$HOME/.local/bin"
 {
   printf '%s\n' '#!/usr/bin/env bash' 'set -euo pipefail'
   printf '%s\n' 'export BAMF_DESKTOP_FILE_HINT="${XDG_DATA_HOME:-$HOME/.local/share}/applications/nihongo-verbes-open.desktop"'
+  printf 'export NIHONGO_OPEN_PROFILE=%q\n' "${NIHONGO_OPEN_PROFILE:-default}"
   printf 'exec %q %q "$@"\n' "$py" "$src/nihongo.py"
 } > "$HOME/.local/bin/nihongo-verbes-open"
 chmod +x "$HOME/.local/bin/nihongo-verbes-open"

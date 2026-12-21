@@ -1,11 +1,15 @@
 """Independent private GitHub progress transport. No dependency on a server."""
-import base64, json, re, time, urllib.request, urllib.error
+import base64, json, re, time, urllib.request, urllib.error, subprocess, os
 from pathlib import Path
 from dashboard import merge_history
 from cloud_sync import overlay
 
 FILE="progress.json"
 def parse(config):
+    if config.startswith("gh:"):
+        repo=config[3:]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+",repo): raise ValueError("Dépôt GitHub invalide.")
+        return repo,None
     repo,sep,token=config.partition(":")
     if not sep or not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+",repo) or not re.fullmatch(r"[A-Za-z0-9_]+",token):
         raise ValueError("Format attendu : propriétaire/dépôt:jeton GitHub")
@@ -46,8 +50,23 @@ def api(token,path,body=None):
     try:
         with urllib.request.build_opener(NoRedirect).open(req,timeout=20) as r:return json.load(r)
     except urllib.error.HTTPError as e:raise HTTPError(e.code) from None
-def sync(config,payload=None,transport=api):
+def gh_api(_token,path,body=None):
+    """Use the existing GitHub CLI session; never export its credential."""
+    args=["gh","api","--hostname","github.com","--method","GET" if body is None else "PUT",path]
+    if body is not None: args+=["--input","-"]
+    try:
+        result=subprocess.run(args,input=None if body is None else canonical(body),text=True,
+            capture_output=True,timeout=30,env={**os.environ,"GH_PROMPT_DISABLED":"1"})
+    except (OSError,subprocess.TimeoutExpired):
+        raise RuntimeError("GitHub CLI indisponible. Vérifie gh auth status et ta connexion.") from None
+    if result.returncode:
+        status=re.search(r"HTTP (\d{3})",result.stderr)
+        if status: raise HTTPError(int(status.group(1)))
+        raise RuntimeError("GitHub CLI : connexion impossible. Vérifie gh auth status.")
+    return json.loads(result.stdout)
+def sync(config,payload=None,transport=None,require_empty=False):
     repo,token=parse(config); root="/repos/"+repo
+    if transport is None: transport=gh_api if token is None else api
     metadata=transport(token,root)
     if metadata.get("private") is not True: raise ValueError("Refus : le dépôt de progression doit être privé.")
     path=root+"/contents/"+FILE
@@ -59,6 +78,7 @@ def sync(config,payload=None,transport=api):
         except HTTPError as e:
             if e.status!=404:raise
             doc=empty();sha=None
+        if require_empty and doc!=empty(): raise ValueError("Migration refusée : le dépôt contient déjà une progression.")
         merged=merge(doc,payload or {})
         if merged==doc:return snapshot(doc)
         body={"message":"Synchroniser la progression","content":base64.b64encode(canonical(merged).encode()).decode()}

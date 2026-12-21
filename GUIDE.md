@@ -9,7 +9,7 @@ Version expérimentale, sans serveur ChatGPT. Cette copie ne modifie pas l'appli
 
 ## Installation
 
-Après publication du projet, fork puis clone le **dépôt de code**. Dans le clone :
+Clone le **dépôt de code**. Un fork est facultatif pour héberger une PWA personnelle. Dans le clone :
 
 ```sh
 bash setup.sh
@@ -23,7 +23,7 @@ Pour la PWA : lance `bash setup.sh --pages` dans ton fork public (le script refu
 
 Créer sur GitHub un fine-grained personal access token limité exclusivement au dépôt privé de progression, permission Contents lecture/écriture et Metadata lecture. Choisir une durée adaptée et renouveler à expiration. Ne jamais l'inscrire dans Git, le partager dans un chat ni l'utiliser dans un site dont tu ne maîtrises pas le code. Un jeton distinct par appareil permet de révoquer séparément les accès.
 
-Dans le natif, bouton Relier GitHub ; sur le Web, Progression → Synchronisation privée GitHub. Saisir `propriétaire/dépôt:jeton`. Le jeton est enregistré localement (fichier 0600 en Python ; stockage local du navigateur pour la PWA). Il n'est pas envoyé au site statique, seulement à l'API GitHub. Le stockage navigateur n'est pas un coffre-fort : tout script exécuté dans la même origine peut le lire. La sécurité dépend donc du code et de l'intégrité du site. Révoquer le jeton dans GitHub si nécessaire. Ne pas rendre le dépôt de progression public, même ultérieurement.
+Le natif installé via setup.sh utilise automatiquement la session GitHub CLI déjà ouverte, avec un profil isolé par dépôt. Les jetons manuels restent une alternative si on préfère limiter les droits au dépôt. Pour le Web, Progression → Synchronisation privée GitHub. Saisir `propriétaire/dépôt:jeton`. Le jeton est enregistré localement (fichier 0600 en Python ; stockage local du navigateur pour la PWA). Il n'est pas envoyé au site statique, seulement à l'API GitHub. Le stockage navigateur n'est pas un coffre-fort : tout script exécuté dans la même origine peut le lire. La sécurité dépend donc du code et de l'intégrité du site. Révoquer le jeton dans GitHub si nécessaire. Ne pas rendre le dépôt de progression public, même ultérieurement.
 
 ## Synchronisation
 
@@ -58,3 +58,15 @@ NIHONGO_OPEN_PROFILE=production ~/.local/bin/nihongo-verbes-open
 ```
 
 Ce profil est vide et indépendant du profil par défaut. Ne pas l'utiliser pour importer l'ancienne progression avant validation de la procédure de migration. Le bouton « Synchroniser la progression » est distinct de l'actualisation du catalogue. Les réponses en attente sont retentées toutes les 15 secondes quand l'application est ouverte.
+
+## Migration depuis l'ancienne application
+
+1. Synchronise l'ancienne application Ubuntu, puis ferme-la. Utilise cette seule machine comme source de référence.
+2. Garde une copie de `~/.local/share/nihongo-verbes/progression.json` et de son dossier.
+3. Dans le nouveau clone, lance `bash setup.sh --migrate`.
+4. Le programme lit la sauvegarde sans la modifier, vérifie que les réponses, les statistiques et l'historique concordent, puis demande confirmation avant le transfert vers un dépôt privé vide. Le profil de destination est distinct du profil de test.
+5. Après transfert, il relit le dépôt et compare les statistiques, l'historique, les données d’apprentissage, les préférences et les verbes personnalisés avant de sélectionner le nouveau profil.
+
+Ne configure pas les autres appareils avant d'avoir vérifié cette migration. Si elle échoue, ne répète pas sur d'autres sauvegardes : conserve l'ancienne application et le dépôt privé. Sur les autres ordinateurs, utilise ensuite `bash setup.sh` sans `--migrate`.
+
+La session GitHub CLI peut avoir des autorisations plus larges qu'un jeton limité. L'application utilise `gh api` sans copier ni afficher le jeton ; garde le code de ton clone sous contrôle et utilise uniquement une version de confiance. La PWA ne peut pas réutiliser cette session CLI.

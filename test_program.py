@@ -58,6 +58,35 @@ class ProgramTests(unittest.TestCase):
             self.assertEqual(other.learning["introduced"],{})
             self.assertEqual(Trainer(trainer.path).learning["added"],{"hiraku":True,"sasou":True})
 
+    def test_bulk_mastery_adds_selected_words_and_preserves_history(self):
+        with tempfile.TemporaryDirectory() as temp:
+            trainer=Trainer(Path(temp)/"progress.json")
+            trainer.learning["program"]={"preset":"jlpt","levels":["N5"],"forms":["te","masu","nai","fr_ja","ja_fr"]}
+            trainer.record(trainer.verbs["iku"],"nai",True)
+            before=dict(trainer.state["stats"]);history=list(trainer.history)
+            ids=["hiraku","sasou","aru","hiraku","unknown"]
+            self.assertEqual(trainer.bulk_mastery(ids,["te","masu","fr_ja","ja_fr","bogus"]), (3,12))
+            self.assertEqual(trainer.bulk_mastery(ids,["te","masu"]), (3,0))
+            self.assertEqual(trainer.discovered_today(),[])
+            self.assertEqual(trainer.state["stats"],before);self.assertEqual(trainer.history,history)
+            self.assertEqual(set(trainer.learning["added"]),{"hiraku","sasou","aru"})
+            self.assertTrue({"hiraku","sasou","aru"}.issubset({v.id for v in trainer.program_verbs()}))
+            for ident in ("hiraku","sasou","aru"):
+                v=trainer.verbs[ident]
+                self.assertFalse(trainer.enabled(v,"te"))
+                self.assertTrue(trainer.enabled(v,"nai"))
+                self.assertEqual(trainer.completion(v,["te","masu"],True),(2,2))
+            self.assertEqual(trainer.bulk_mastery(ids,["pot"]), (2,2))
+            self.assertNotIn("aru|pot",trainer.learning["mastery"])
+            other=Trainer(Path(temp)/"other.json")
+            learning_sync.merge(other.learning,other.learning_records,learning_sync.pending(trainer.learning_records))
+            self.assertEqual(other.learning["mastery"],trainer.learning["mastery"])
+            self.assertEqual(other.learning["added"],trainer.learning["added"])
+            self.assertEqual(trainer.bulk_mastery(ids,["te"],False),(3,3))
+            self.assertTrue(trainer.enabled(trainer.verbs["hiraku"],"te"))
+            self.assertFalse(trainer.enabled(trainer.verbs["hiraku"],"masu"))
+            self.assertTrue(trainer.learning["added"]["hiraku"])
+
     def test_records_merge_independently_and_reactivation(self):
         l={"limit":3,"priority":[],"introduced":{},"reviews":{},"mastery":{"a|te":True},"program":{"preset":"all","forms":["te"],"levels":[]}}
         records={};learning_sync.capture(l,records,10)

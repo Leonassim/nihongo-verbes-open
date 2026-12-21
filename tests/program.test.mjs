@@ -5,7 +5,7 @@ import {CATALOGUE} from "../docs/catalogue.mjs";
 import {DISCOVERY} from "../docs/discovery-data.mjs";
 import {selected,inProgram,enabled,known,declare} from "../docs/program.mjs";
 import {conjugate,allowed,choose,chooseOptimized} from "../docs/engine.mjs";
-import {newLearning,personalVerbs,introduce,addCatalogue,vocabularyQuestions,todayVerbs,captureLearning,mergeLearning,pendingLearning,discoveries} from "../docs/learning.mjs";
+import {newLearning,personalVerbs,introduce,addCatalogue,bulkMastery,vocabularyQuestions,todayVerbs,captureLearning,mergeLearning,pendingLearning,discoveries} from "../docs/learning.mjs";
 test("selection and mastery remain independent of answer history",()=>{
  const learning=newLearning(),v=CATALOGUE.find(v=>v.id==="hataraku");
  assert.equal(selected(CATALOGUE,DISCOVERY,"beginner").length,100);
@@ -72,4 +72,20 @@ test("daily queue randomizes direction while respecting enabled skills",()=>{
  assert.equal(one.length,6);assert.deepEqual(keys(one).sort(),keys(two).sort());assert.notDeepEqual(one,two);
  for(const v of verbs)for(const t of ["fr_ja","ja_fr"])a.reviews[v.id+"|"+t]={last:day,due:"2026-12-22",interval:1};
  assert.deepEqual(dailyQuestions(a,verbs,{},day),[]);
+});
+
+test("bulk mastery adds only selected verbs without fake history or discoveries",()=>{
+ const a=newLearning(),b=newLearning(),records={},other={};
+ a.program={preset:"jlpt",levels:["N5"],forms:["te","masu","nai","fr_ja","ja_fr"]};
+ const ids=["hiraku","sasou","aru","hiraku","unknown"],targets=["te","masu","fr_ja","ja_fr","bogus"];
+ assert.deepEqual(bulkMastery(a,CATALOGUE,ids,targets,true,allowed),{words:3,changed:12});
+ assert.deepEqual(bulkMastery(a,CATALOGUE,ids,["te","masu"],true,allowed),{words:3,changed:0});
+ assert.deepEqual(Object.keys(a.added).sort(),["aru","hiraku","sasou"]);
+ assert.deepEqual(a.introduced,{});assert.deepEqual(a.reviews,{});
+ for(const v of personalVerbs(a,{},CATALOGUE)){assert.equal(enabled(a,v,"te"),false);assert.equal(enabled(a,v,"nai"),true)}
+ assert.deepEqual(bulkMastery(a,CATALOGUE,ids,["pot"],true,allowed),{words:2,changed:2});
+ assert.equal(a.mastery["aru|pot"],undefined);
+ captureLearning(a,records,10);mergeLearning(b,other,pendingLearning(records));assert.deepEqual(a.mastery,b.mastery);assert.deepEqual(a.added,b.added);
+ assert.deepEqual(bulkMastery(a,CATALOGUE,ids,["te"],false,allowed),{words:3,changed:3});
+ assert.equal(a.mastery["hiraku|te"],false);assert.equal(a.mastery["hiraku|masu"],true);assert.equal(a.added.hiraku,true);
 });

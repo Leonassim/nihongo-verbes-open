@@ -12,7 +12,7 @@ import {FORMS,CORE,allowed,conjugate,matches,rule,familyRule,statsFor,addEvents,
 import {progressSummary,verbLevel} from "./progress.mjs";
 import {renderKanji,closeKanji} from "./kanji.mjs";
 import {display,matchesWriting,hiragana,verbSearchRank} from "./writing.mjs";
-import {newLearning,localDay,personalVerbs,addCatalogue,discoveries,introduce,todayVerbs,seen,vocabularyConfirmed,vocabularyLearned,vocabularyQuestions,reviewQuestions,dueQuestions,schedule,captureLearning,mergeLearning,pendingLearning} from "./learning.mjs";
+import {newLearning,localDay,personalVerbs,addCatalogue,bulkMastery,discoveries,introduce,todayVerbs,seen,vocabularyConfirmed,vocabularyLearned,vocabularyQuestions,reviewQuestions,dueQuestions,schedule,captureLearning,mergeLearning,pendingLearning} from "./learning.mjs";
 import {DISCOVERY} from "./discovery-data.mjs";
 import {studyGap} from "./adaptive.mjs";
 const $=id=>document.getElementById(id);
@@ -204,7 +204,7 @@ function renderLearningMetrics(){const st=stats(),box=$("learning-metrics"),verb
 function selectedGroups(){return [...document.querySelectorAll("#group-filters input:checked")].map(el=>Number(el.value))}
 function startTargeted(){const topic=$("targeted-topic").value,forms={irregular:Object.keys(FORMS).filter(t=>!["group","fr_ja","ja_fr"].includes(t)),exceptions:["te","ta","nai","masu","tara","tari"],te:["te","ta","tara","tari"],polite:["masu","masen","mashita","masendeshita"],nai:["nai","nakatta"],advanced:["caus","imp","vol"]}[topic];session={forms,rate:0,length:$("length").value,mode:"dict",deck:"all",errors:false,topic};total=hits=0;recent=[];due=[];started=true;next();$("targeted-settings").open=false}
 let bankReverse=false,progressReverse=false;
-function completions(v,st){return {vocab:["fr_ja","ja_fr"].filter(t=>statsFor(st,v,t).ok>0).length,conj:CORE.filter(t=>statsFor(st,v,t).streak>=3).length}}
+function completions(v,st){return {vocab:["fr_ja","ja_fr"].filter(t=>statsFor(st,v,t).ok>0||data.learning.mastery?.[v.id+"|"+t]).length,conj:CORE.filter(t=>statsFor(st,v,t).streak>=3||data.learning.mastery?.[v.id+"|"+t]).length}}
 function compare(a,b){return typeof a==="number"?a-b:String(a??"").localeCompare(String(b??""),"fr")}
 function miniCompletion(label,n,total){const wrap=make("div",undefined,"mini-completion"),head=make("span",label+" · "+n+"/"+total),track=make("div",undefined,"mini-track"),fill=make("i");fill.style.width=n/total*100+"%";track.append(fill);wrap.append(head,track);return wrap}
 function renderBankSummary(st){
@@ -220,25 +220,27 @@ function bankEligible(){
  return new Set(data.verbs.filter(v=>!(own.has(v.id)&&programIds.has(v.id))).map(v=>v.id));
 }
 function bankSelectionState(){
- const eligible=bankEligible();
- for(const id of bankChecked)if(!eligible.has(id))bankChecked.delete(id);
- $("bank-selection").hidden=bankScope!=="catalogue";
- $("bank-add-selected").textContent="Ajouter ("+bankChecked.size+")";
- $("bank-add-selected").disabled=!bankChecked.size;
- $("bank-select-all").disabled=!bankVisible.some(id=>eligible.has(id)&&!bankChecked.has(id));
+ const eligible=bankEligible(),available=new Set(data.verbs.map(v=>v.id));
+ for(const id of bankChecked)if(!available.has(id))bankChecked.delete(id);
+ const n=[...bankChecked].filter(id=>eligible.has(id)).length;
+ $("bank-add-selected").textContent="Ajouter ("+n+")";
+ $("bank-add-selected").disabled=!n;
+ $("bank-mastery-selected").textContent="Maîtrise ("+bankChecked.size+")";
+ $("bank-mastery-selected").disabled=!bankChecked.size;
+ $("bank-select-all").disabled=!bankVisible.some(id=>!bankChecked.has(id));
  $("bank-clear").disabled=!bankChecked.size;
 }
 function renderBank(){
  const query=$("search").value.trim(),list=$("verb-list"),st=stats(),key=$("bank-sort").value;renderBankSummary(st);closeKanji();list.replaceChildren();
- const full=bankScope==="catalogue",eligible=bankEligible();
- const rows=(full?data.verbs:personal()).map(v=>({v,rank:verbSearchRank(v,query)})).filter(r=>r.rank!==null).map(r=>({...r,...completions(r.v,st)}));
+ const full=bankScope==="catalogue",level=$("bank-level").value;
+ const rows=(full?data.verbs:personal()).filter(v=>level==="all"||DISCOVERY[v.id]?.difficulte===level).map(v=>({v,rank:verbSearchRank(v,query)})).filter(r=>r.rank!==null).map(r=>({...r,...completions(r.v,st)}));
  rows.sort((a,b)=>a.rank-b.rank||(bankReverse?-1:1)*(compare(a[key]??a.v[key],b[key]??b.v[key])||compare(a.v.romaji,b.v.romaji)));
  bankVisible=rows.map(r=>r.v.id);bankSelectionState();
  for(const {v,vocab,conj} of rows){
   const row=make("div",undefined,"list-item bank-item"),left=make("div"),title=make("strong",undefined,"fit-verb"),completion=make("div",undefined,"row-completions");
   renderKanji(title,titleCase(v.romaji)+"  "+v.japonais);left.append(title,make("small",titleCase(v.francais)));
-  const name=make("div",undefined,"bank-name");if(full){
-   const check=make("input");check.type="checkbox";check.className="catalogue-checkbox";check.checked=!eligible.has(v.id)||bankChecked.has(v.id);check.disabled=!eligible.has(v.id);check.setAttribute("aria-label","Ajouter "+titleCase(v.romaji));check.dataset.verb=v.id;
+  const name=make("div",undefined,"bank-name");{
+   const check=make("input");check.type="checkbox";check.className="catalogue-checkbox";check.checked=bankChecked.has(v.id);check.setAttribute("aria-label","Sélectionner "+titleCase(v.romaji));check.dataset.verb=v.id;
    check.onchange=()=>{if(check.checked)bankChecked.add(v.id);else bankChecked.delete(v.id);bankSelectionState()};name.append(check);
   }name.append(left);
   completion.append(miniCompletion("Vocabulaire",vocab,2),miniCompletion("Bases",conj,CORE.length));const button=action("Fiche · G"+v.groupe,()=>detail(v),true);button.classList.add("bank-detail");row.append(name,completion,button);list.append(row);
@@ -251,13 +253,43 @@ function changeBankScope(scope){
  $("bank-selection-status").textContent="";renderBank();
 }
 $("bank-personal").onclick=()=>changeBankScope("personal");$("bank-catalogue").onclick=()=>changeBankScope("catalogue");
-$("bank-select-all").onclick=()=>{const eligible=bankEligible();for(const id of bankVisible)if(eligible.has(id))bankChecked.add(id);renderBank()};
+$("bank-select-all").onclick=()=>{for(const id of bankVisible)bankChecked.add(id);renderBank()};
 $("bank-clear").onclick=()=>{bankChecked.clear();renderBank()};
 $("bank-add-selected").onclick=()=>{
  const n=addCatalogue(data.learning,data.verbs,bankChecked,personal().map(v=>v.id),programPool().map(v=>v.id));
  bankChecked.clear();if(n){persist();sync();$("bank-count").textContent=personal().length}
  renderBank();$("bank-selection-status").textContent=n?n+" verbe(s) ajouté(s) à mes verbes.":"Aucun nouveau verbe sélectionné.";
 };
+
+$("bank-level").onchange=renderBank;
+let bulkIds=[];
+function bulkUpdateCount(){
+ const forms=checked("bulk-forms"),words=data.verbs.filter(v=>bulkIds.includes(v.id));
+ const count=words.reduce((n,v)=>n+forms.filter(t=>allowed(v,t)).length,0);
+ $("bulk-count").textContent=count+" compétences sélectionnées";
+ $("bulk-apply").disabled=!count;$("bulk-reactivate").disabled=!count;
+}
+function bulkSet(keys){setChecks("bulk-forms",keys);bulkUpdateCount()}
+$("bank-mastery-selected").onclick=()=>{
+ bulkIds=[...bankChecked];if(!bulkIds.length)return;
+ const words=data.verbs.filter(v=>bulkIds.includes(v.id));
+ $("bulk-title").textContent=words.length+" verbes sélectionnés";
+ $("bulk-list").textContent=words.slice(0,7).map(v=>titleCase(v.romaji)).join(", ")+(words.length>7?"…":"");
+ bulkSet([...VOCAB,"dict"]);$("bulk-dialog").showModal();
+};
+$("bulk-close").onclick=()=>$("bulk-dialog").close();
+$("bulk-vocab").onclick=()=>bulkSet(VOCAB);
+$("bulk-basic").onclick=()=>bulkSet(basicForms);
+$("bulk-all").onclick=()=>bulkSet(formKeys);
+$("bulk-none").onclick=()=>bulkSet([]);
+$("bulk-forms").onchange=bulkUpdateCount;
+function applyBulk(value){
+ const result=bulkMastery(data.learning,data.verbs,bulkIds,checked("bulk-forms"),value,allowed);
+ if(!result.words)return;
+ bankChecked.clear();$("bulk-dialog").close();started=false;persist();sync();renderBank();refreshLearning();
+ $("bank-selection-status").textContent=result.words+" verbes · "+result.changed+" compétences "+(value?"maîtrisées":"réactivées")+".";
+}
+$("bulk-apply").onclick=()=>applyBulk(true);$("bulk-reactivate").onclick=()=>applyBulk(false);
 
 let detailedVerb=null;
 function detail(v){detailedVerb=v;closeKanji();renderWritten($("detail-title"),v,"dict");$("detail-title").classList.add("fit-verb");const box=$("detail-content");box.replaceChildren(make("p",titleCase(v.francais)+" · Groupe "+v.groupe));const writing=make("p");renderKanji(writing,v.japonais);box.append(writing);const controls=make("div",undefined,"program-preset-buttons");controls.append(action("Tout maîtrisé",()=>{if(!confirm("Déclarer le vocabulaire et toutes les formes de ce verbe maîtrisés ?"))return;declare(data.learning,[v],formKeys,true,allowed);persist();sync();detail(v)},true),action("Réactiver ce verbe",()=>{declare(data.learning,[v],formKeys,false,allowed);persist();sync();detail(v)},true));box.append(controls);if(formKeys.some(t=>data.learning.mastery?.[v.id+"|"+t]))box.append(make("p",formKeys.filter(t=>data.learning.mastery?.[v.id+"|"+t]).map(t=>FORMS[t]).join(" · ")+" — déclarées maîtrisées","scope-info"));appendMemory(box,memoryTip(v));const extra=extraSenses(v);if(extra){const section=make("section",undefined,"verb-senses"),note=make("p",undefined,"sense-note");renderKanji(note,extra.note);section.append(make("h3","Autres sens et usages"),make("p",extra.sens.split(" / ").map(titleCase).join(" · ")),note);box.append(section)}const metadata=DISCOVERY[v.id];if(metadata){const example=make("p",undefined,"detail-example");renderKanji(example,metadata.exemple);box.append(example,make("p",metadata.traduction,"gloss"))}for(const k of Object.keys(conjugate(v))){if(["group","fr_ja","ja_fr"].includes(k))continue;const row=make("div",undefined,"form-row"),form=make("strong",undefined,"fit-verb");renderWritten(form,v,k);row.append(make("span",FORMS[k]),form);box.append(row)}if(!$("detail").open)$("detail").showModal();fitSoon()}
@@ -485,13 +517,14 @@ for(const [name,value] of Object.entries({autocomplete:"off",autocorrect:"off",a
 function questionEnabled({v,t}){return enabled(data.learning,v,t)&&programPool().some(x=>x.id===v.id)}
 const formKeys=Object.keys(FORMS).filter(t=>t!=="group"),basicForms=[...CORE,...VOCAB];
 function checkOptions(id,keys,labels){for(const key of keys){const l=make("label"),i=make("input");i.type="checkbox";i.value=key;l.append(i,document.createTextNode(labels[key]||key));$(id).append(l)}}
-const levelLabels=Object.fromEntries(LEVELS.map(t=>[t,t+" ("+selected(CATALOGUE,DISCOVERY,"jlpt",[t]).length+")"]));checkOptions("program-levels",LEVELS,levelLabels);checkOptions("master-levels",LEVELS,levelLabels);checkOptions("program-forms",formKeys,FORMS);checkOptions("master-forms",formKeys,FORMS);
+const levelLabels=Object.fromEntries(LEVELS.map(t=>[t,t+" ("+selected(CATALOGUE,DISCOVERY,"jlpt",[t]).length+")"]));checkOptions("program-levels",LEVELS,levelLabels);checkOptions("master-levels",LEVELS,levelLabels);checkOptions("program-forms",formKeys,FORMS);checkOptions("master-forms",formKeys,FORMS);checkOptions("bulk-forms",[...VOCAB,...formKeys.filter(t=>!VOCAB.includes(t))],{...FORMS,fr_ja:"Français → japonais",ja_fr:"Japonais → français"});
 const checked=id=>[...$(id).querySelectorAll("input:checked")].map(i=>i.value);
 function setChecks(id,keys){for(const i of $(id).querySelectorAll("input"))i.checked=keys.includes(i.value)}
 function refreshProgram(){const p=data.learning.program,n=programPool().length,m=Object.values(data.learning.mastery||{}).filter(Boolean).length;$("program-summary").textContent=p? n+" verbes · "+p.forms.length+" compétences · "+m+" déclarées maîtrisées": "Choisis tes verbes et formes à travailler. "+m+" compétences déclarées maîtrisées."}
 function updateProgramCounts(){const preset=$("program-preset").value; $("program-levels").hidden=preset!=="jlpt";const list=selected(data.verbs,DISCOVERY,preset,checked("program-levels"));$("program-count").textContent=list.length+" verbes disponibles · niveaux et fréquence indicatifs";const levels=checked("master-levels"),forms=checked("master-forms"),words=selected(data.verbs,DISCOVERY,"jlpt",levels);$("master-count").textContent=words.length+" verbes · "+words.reduce((n,v)=>n+forms.filter(t=>allowed(v,t)).length,0)+" compétences sélectionnées";}
 $("program-open").onclick=()=>{const p=data.learning.program;$("program-preset").value=p?.preset|| (personal().length?"legacy":"beginner");setChecks("program-levels",p?.levels||["N5"]);setChecks("program-forms",p?.forms||basicForms);setChecks("master-levels",[]);setChecks("master-forms",basicForms);$("program-limit").value=data.learning.limit;$("program-status").textContent="";updateProgramCounts();$("program-dialog").showModal()};
 $("program-close").onclick=()=>$("program-dialog").close();
+$("program-known").onclick=()=>{$("program-dialog").close();view("bank");changeBankScope("catalogue")};
 $("program-form").onchange=updateProgramCounts;
 $("program-basic").onclick=()=>setChecks("program-forms",basicForms);
 $("program-all").onclick=()=>setChecks("program-forms",formKeys);

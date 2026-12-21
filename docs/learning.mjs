@@ -1,4 +1,5 @@
 import {enabled,known} from "./program.mjs";
+import {FORMS} from "./engine.mjs";
 export const localDay=(day=new Date())=>`${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,"0")}-${String(day.getDate()).padStart(2,"0")}`;
 export const newLearning=()=>({limit:3,introduced:{},priority:[],reviews:{},mastery:{},added:{}});
 export const seen=(learning,stats,v)=>Object.hasOwn(learning.introduced,v.id)||Boolean(learning.added?.[v.id])||Object.keys(stats).some(key=>key.startsWith(v.id+"|")&&stats[key].ok+stats[key].bad>0);
@@ -13,6 +14,21 @@ export function addCatalogue(learning,verbs,ids,personalIds=[],programIds=[]){
  const added=[...new Set(ids)].filter(id=>eligible.has(id)&&!(personal.has(id)&&program.has(id)));
  learning.added??={};for(const id of added)learning.added[id]=true;
  learning.priority=learning.priority.filter(id=>!added.includes(id));return added.length;
+}
+export function bulkMastery(learning,verbs,ids,targets,value,allowed){
+ const picked=new Set(ids),skills=[...new Set(targets)].filter(t=>t!=="group"&&Object.hasOwn(FORMS,t)),words=verbs.filter(v=>picked.has(v.id)&&skills.some(t=>allowed(v,t)));
+ if(!words.length)return {words:0,changed:0};
+ if(value){
+  learning.added??={};const selected=new Set(words.map(v=>v.id));
+  for(const id of selected)learning.added[id]=true;
+  learning.priority=learning.priority.filter(id=>!selected.has(id));
+ }
+ learning.mastery??={};let changed=0;
+ for(const v of words)for(const t of skills){
+  const key=v.id+"|"+t;
+  if(allowed(v,t)&&Boolean(learning.mastery[key])!==Boolean(value)){learning.mastery[key]=Boolean(value);changed++}
+ }
+ return {words:words.length,changed};
 }
 export const todayVerbs=(learning,verbs,day=localDay())=>Object.keys(learning.introduced).filter(id=>learning.introduced[id]===day).map(id=>verbs.find(v=>v.id===id)).filter(Boolean);
 export function discoveries(learning,verbs,stats,metadata,day=localDay(),limit=learning.limit){

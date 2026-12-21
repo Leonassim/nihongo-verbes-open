@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.7.2-open-beta"
+APP_VERSION = "5.8.0-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -727,6 +727,27 @@ class Trainer:
         self.save()
         return len(selected)
 
+    def bulk_mastery(self, ids, targets, value=True):
+        """Add a batch to the personal deck and change only selected skills."""
+        targets=set(targets)&(set(QUESTION_LABELS)-{"group"})
+        ids=set(ids)
+        words=[v for v in self.verbs.values() if v.id in ids and any(allowed(v,t) for t in targets)]
+        if not words:return 0,0
+        records=self.learning.setdefault("mastery",{})
+        changed=0
+        if value:
+            added=self.learning.setdefault("added",{})
+            selected={v.id for v in words}
+            for ident in selected:added[ident]=True
+            self.learning["priority"]=[ident for ident in self.learning["priority"] if ident not in selected]
+        for v in words:
+            for t in targets:
+                key=v.id+"|"+t
+                if allowed(v,t) and bool(records.get(key,False))!=bool(value):
+                    records[key]=bool(value);changed+=1
+        self.save()
+        return len(words),changed
+
     def enabled(self,v,t):
         return program.enabled(self.learning,v,t)
     def declare(self,verbs,targets,value=True):
@@ -833,9 +854,9 @@ class Trainer:
         pairs=[q[i] for i in range(max(map(len,queues),default=0)) for q in queues if i<len(q)]
         return pairs if limit is None else pairs[:limit]
 
-    def completion(self,v,targets):
+    def completion(self,v,targets,include_declared=False):
         eligible=[t for t in targets if allowed(v,t)]
-        return sum(self.stats(v,t)["streak"]>=3 for t in eligible),len(eligible)
+        return sum(self.stats(v,t)["streak"]>=3 or (include_declared and self.learning.get("mastery",{}).get(v.id+"|"+t,False)) for t in eligible),len(eligible)
 
     def learning_metrics(self):
         result={}
@@ -1419,7 +1440,7 @@ def main():
             messagebox.showwarning("Mise à jour indisponible",str(result),parent=root)
     sync_results=queue.Queue()
     syncing=False
-    refresh_bank=None;refresh_learning=None
+    refresh_bank=None;refresh_learning=None;bank_filter_var=None
     refresh_stats=None
     def start_sync():
         nonlocal syncing
@@ -1625,6 +1646,9 @@ def main():
             trainer.learning["program"]={"preset":chosen,"levels":lv,"forms":forms()};trainer.learning["limit"]=int(limit.get());trainer.save()
             dialog.destroy();switch("learning");root.after(100,start_cloud)
         button(body,"Enregistrer mon programme",save_program,True).pack(fill="x",pady=5)
+        def choose_known():
+            dialog.destroy();switch("bank");bank_filter_var.set("Catalogue complet");refresh_bank()
+        button(body,"Choisir mes verbes connus",choose_known).pack(fill="x",pady=(0,4))
         label(body,"Déclarer des niveaux déjà maîtrisés",bold=True).pack(anchor="w",pady=(8,3))
         label(body,"Utilise les compétences cochées plus haut, puis choisis les niveaux à valider.",size=10,color=MUTED,wraplength=520,justify="left").pack(anchor="w")
         bulk={t:tk.BooleanVar(value=False) for t in program.LEVELS}
@@ -2568,7 +2592,7 @@ def main():
             tree.column(column,minwidth=width,width=width)
 
     def bank_page():
-        nonlocal refresh_bank
+        nonlocal refresh_bank,bank_filter_var
         title=frame(content); title.pack(fill="x",pady=(0,12))
         label(title,"Mes verbes",size=22,bold=True).pack(side="left")
         count_label=label(title,f"{len(trainer.verbs)} verbes",color=MUTED); count_label.pack(side="right")
@@ -2582,16 +2606,19 @@ def main():
             summary_labels[name].pack(anchor="w",padx=12)
             summary_details[name]=label(box,"",size=10,color=MUTED,bg=color,wraplength=250,justify="left");summary_details[name].pack(anchor="w",padx=12,pady=(0,8))
         tools=frame(content); tools.pack(fill="x",pady=(0,10))
-        search=tk.StringVar(); filter_v=tk.StringVar(value="Mes verbes");checked=set();visible=[]
+        search=tk.StringVar(); filter_v=tk.StringVar(value="Mes verbes");level_filter=tk.StringVar(value="Tous niveaux");checked=set();visible=[]
+        bank_filter_var=filter_v
         label(tools,"Rechercher (forme ou sens)",size=10,bold=True).pack(side="left",padx=(0,6))
         entry(tools,search).pack(side="left",fill="x",expand=True,ipady=5)
         selector=combo(tools,filter_v,["Mes verbes","Catalogue complet",*[x for x in FILTERS if x!="Tous les verbes"]],23); selector.pack(side="left",padx=8)
         button(tools,"+ Ajouter",lambda: edit(),True).pack(side="right")
         selection_bar=frame(content);selection_bar.pack(fill="x",pady=(0,8))
-        select_all=button(selection_bar,"Cocher les résultats",lambda: check_all());select_all.pack(side="left")
+        combo(selection_bar,level_filter,["Tous niveaux",*program.LEVELS],13).pack(side="left",padx=(0,6))
+        select_all=button(selection_bar,"Cocher résultats",lambda: check_all());select_all.pack(side="left")
         clear_checks=button(selection_bar,"Décocher",lambda: clear_selection());clear_checks.pack(side="left",padx=5)
-        added_label=label(selection_bar,"",size=10,color=MUTED);added_label.pack(side="left",padx=8)
-        add_selected=button(selection_bar,"Ajouter (0)",lambda: add_catalogue_selected(),True);add_selected.pack(side="right")
+        add_selected=button(selection_bar,"Ajouter (0)",lambda: add_catalogue_selected());add_selected.pack(side="right")
+        mastery_selected=button(selection_bar,"Maîtrise (0)",lambda: batch_dialog(),True);mastery_selected.pack(side="right",padx=5)
+        added_label=label(content,"",size=10,color=MUTED);added_label.pack(anchor="w")
         body=frame(content); body.pack(fill="both",expand=True)
         cols=("pick","romaji","japonais","hiragana","fr","groupe","lecon","vocab","conj")
         tree=ttk.Treeview(body,columns=cols,show="headings",selectmode="browse")
@@ -2605,7 +2632,7 @@ def main():
         # Calculate column widths from actual text and font metrics, including Japanese.
         text_font=tkfont.Font(root=root,family=FONT,size=11)
         def bank_character(event):
-            if tree.identify_region(event.x,event.y)!="cell" or tree.identify_column(event.x)!=("#3" if filter_v.get()=="Catalogue complet" else "#2"): return None
+            if tree.identify_region(event.x,event.y)!="cell" or tree.identify_column(event.x)!="#3": return None
             row=tree.identify_row(event.y)
             bounds=tree.bbox(row,"japonais")
             if not bounds: return None
@@ -2615,7 +2642,7 @@ def main():
                          if text_font.measure(text[:index])<=x<text_font.measure(text[:index+1])),None)
         hover_kanji(tree,bank_character)
         displayed=None
-        label(content,"Les barres indiquent les traductions et conjugaisons consolidées.",size=10,color=MUTED,anchor="w").pack(fill="x",pady=(5,0))
+        label(content,"Les barres incluent les compétences déclarées ou consolidées.",size=10,color=MUTED,anchor="w").pack(fill="x",pady=(5,0))
         label(content,"1/2 = 1 sens de traduction sur 2. Consolidé = 3 bonnes réponses d’affilée.",size=10,color=MUTED,anchor="w").pack(fill="x")
         actions=frame(content); actions.pack(fill="x",pady=(10,0))
         button(actions,"Fiche du verbe",lambda: card()).pack(side="left")
@@ -2630,13 +2657,14 @@ def main():
             full=filter_v.get()=="Catalogue complet"
             own={v.id for v in trainer.personal_verbs()}
             eligible=set(trainer.verbs)- (own & {v.id for v in trainer.program_verbs()})
-            checked.intersection_update(eligible)
+            checked.intersection_update(trainer.verbs)
             source=trainer.verbs.values() if full else trainer.pool("Tous les verbes" if filter_v.get()=="Mes verbes" else filter_v.get())
             for v in source:
                 reading=hiragana(v.romaji)
+                if level_filter.get()!="Tous niveaux" and trainer.discovery_metadata.get(v.id,{}).get("difficulte")!=level_filter.get():continue
                 if not verb_search_matches(v,query): continue
-                vocab=trainer.completion(v,VOCAB); conj=trainer.completion(v,targets)
-                values=(("☑" if v.id in checked else "☐") if full and v.id in eligible else "✓" if full else "",roman_title(v.romaji),v.japonais,reading,french_title(v.francais),f"{v.groupe} · "+GROUPS[v.groupe].split(" · ",1)[1].split(" (")[0],
+                vocab=trainer.completion(v,VOCAB,True); conj=trainer.completion(v,targets,True)
+                values=("☑" if v.id in checked else "☐",roman_title(v.romaji),v.japonais,reading,french_title(v.francais),f"{v.groupe} · "+GROUPS[v.groupe].split(" · ",1)[1].split(" (")[0],
                         LESSONS[v.lecon],completion_bar(*vocab),completion_bar(*conj))
                 keys=(v.id in checked,v.romaji.casefold(),v.japonais,reading,v.francais.casefold(),v.groupe,v.lecon,
                       vocab[0]/max(1,vocab[1]),conj[0]/max(1,conj[1]))
@@ -2645,14 +2673,12 @@ def main():
             entries.sort(key=lambda row:(row[2][column],row[2][1]),reverse=sort_state[1])
             if query:entries.sort(key=lambda row:verb_search_rank(trainer.verbs[row[0]],query))
             count_label.configure(text=f"{len(entries)} / {len(trainer.verbs)} verbes du catalogue" if full else f"{len(entries)} / {len(own)} verbes personnels")
-            visible[:]=[row[0] for row in entries if row[0] in eligible]
-            add_selected.configure(text=f"Ajouter ({len(checked)})",state="normal" if full and checked else "disabled")
-            select_all.configure(state="normal" if full and any(i not in checked for i in visible) else "disabled")
-            clear_checks.configure(state="normal" if full and checked else "disabled")
-            tree.configure(displaycolumns=cols if full else cols[1:])
-            if full:
-                if not selection_bar.winfo_manager():selection_bar.pack(fill="x",pady=(0,8),before=body)
-            else:selection_bar.pack_forget()
+            visible[:]=[row[0] for row in entries]
+            n_add=len(checked&eligible)
+            add_selected.configure(text=f"Ajouter ({n_add})",state="normal" if n_add else "disabled")
+            mastery_selected.configure(text=f"Maîtrise ({len(checked)})",state="normal" if checked else "disabled")
+            select_all.configure(state="normal" if any(i not in checked for i in visible) else "disabled")
+            clear_checks.configure(state="normal" if checked else "disabled")
             forms=[t for t in (trainer.learning.get("program") or {}).get("forms",FORMS) if t in FORMS and t!="group"]
             r=insights.bank_insights(trainer.program_verbs(),trainer.personal_verbs(),forms,trainer.state["stats"],trainer.learning,allowed)
             w=r["weak"]
@@ -2673,7 +2699,7 @@ def main():
             tree.xview_moveto(x);tree.yview_moveto(y)
         sort_state=sortable_headers(tree,cols,headings,"romaji",refresh)
         def check_row(event):
-            if filter_v.get()!="Catalogue complet" or tree.identify_region(event.x,event.y)!="cell" or tree.identify_column(event.x)!="#1":return
+            if tree.identify_region(event.x,event.y)!="cell" or tree.identify_column(event.x)!="#1":return
             ident=tree.identify_row(event.y)
             if ident not in visible:return "break"
             if ident in checked:checked.remove(ident)
@@ -2688,6 +2714,46 @@ def main():
             n=trainer.add_catalogue(checked);checked.clear();refresh()
             added_label.configure(text=f"{n} verbe(s) ajouté(s)")
             if n:root.after(100,start_cloud)
+
+        def batch_dialog():
+            ids=set(checked)
+            if not ids:return
+            words=[v for v in trainer.verbs.values() if v.id in ids]
+            pop=popup("Maîtrise groupée",BG)
+            pop.grab_set()
+            panel=frame(pop);panel.pack(fill="both",expand=True,padx=18,pady=12)
+            label(panel,f"{len(words)} verbes sélectionnés",size=17,bold=True).pack(anchor="w")
+            names=", ".join(roman_title(v.romaji) for v in words[:7])+("…" if len(words)>7 else "")
+            label(panel,names,size=10,color=MUTED,wraplength=500,justify="left").pack(anchor="w",pady=(0,8))
+            label(panel,"Quelles compétences connais-tu déjà ?",bold=True).pack(anchor="w")
+            keys=[*VOCAB,*[t for t in FORMS if t!="group"]]
+            names={**FORMS,"fr_ja":"Français → japonais","ja_fr":"Japonais → français"}
+            choices={t:tk.BooleanVar(value=t in (*VOCAB,"dict")) for t in keys}
+            row=frame(panel);row.pack(fill="x",pady=5)
+            def choose_keys(keys):
+                for t,var in choices.items():var.set(t in keys)
+            for name,targets in (("Vocabulaire",VOCAB),("Bases",(*CORE,*VOCAB)),("Tout",keys),("Aucune",())):
+                button(row,name,lambda ts=targets:choose_keys(ts)).pack(side="left",padx=(0,4))
+            grid=frame(panel);grid.pack(fill="x")
+            for i,t in enumerate(keys):check(grid,names[t],choices[t]).grid(row=i//2,column=i%2,sticky="w",padx=(0,10))
+            info=label(panel,"",size=10,color=MUTED);info.pack(anchor="w",pady=5)
+            def chosen():return [t for t,var in choices.items() if var.get()]
+            def update(*_):
+                n=sum(allowed(v,t) for v in words for t in chosen())
+                info.configure(text=f"{n} compétences sélectionnées · aucune réponse fictive")
+                apply_master.configure(state="normal" if n else "disabled")
+                reactivate.configure(state="normal" if n else "disabled")
+            def apply(value):
+                n,changed=trainer.bulk_mastery(ids,chosen(),value)
+                checked.clear();pop.destroy();refresh()
+                added_label.configure(text=f"{n} verbes · {changed} compétences "+("maîtrisées" if value else "réactivées"))
+                root.after(100,start_cloud)
+            label(panel,"Les verbes validés rejoignent ton deck sans utiliser le quota du jour.",size=10,color=MUTED,wraplength=500,justify="left").pack(anchor="w")
+            row=frame(panel);row.pack(fill="x",pady=6)
+            reactivate=button(row,"Réactiver",lambda:apply(False));reactivate.pack(side="left")
+            apply_master=button(row,"Valider comme maîtrisées",lambda:apply(True),True);apply_master.pack(side="right")
+            for var in choices.values():var.trace_add("write",update)
+            update();pop.bind("<Escape>",lambda e:pop.destroy())
 
         def selected():
             items=tree.selection()
@@ -2796,7 +2862,7 @@ def main():
             try: write_bank(p,trainer.personal_verbs())
             except OSError as e: messagebox.showerror("Export impossible",str(e),parent=root); return
             messagebox.showinfo("Export terminé","Tu peux conserver ce fichier ou l’utiliser pour ajouter de nouveaux verbes.",parent=root)
-        search.trace_add("write",refresh); selector.bind("<<ComboboxSelected>>",refresh)
+        search.trace_add("write",refresh); level_filter.trace_add("write",refresh); selector.bind("<<ComboboxSelected>>",refresh)
         tree.bind("<Double-1>",lambda e:card()); refresh_bank=refresh
         # Paint the page first, then fill the potentially long table.
         root.after_idle(refresh)

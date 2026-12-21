@@ -91,6 +91,33 @@ try{
  await page.locator('button[data-view="bank"]').click();
  await page.locator("#search").fill("hiraku");assert.match(await page.locator("#verb-list").textContent(),/Hiraku/);
  await page.locator("#search").fill("sasou");assert.match(await page.locator("#verb-list").textContent(),/Sasou/);
+ // Bulk mastery: select an existing word and a new word across filtered searches.
+ await page.locator("#bank-catalogue").click();
+ await page.locator("#bank-level").selectOption("N4");
+ await page.locator("#search").fill("hiraku");
+ await page.locator('input[data-verb="hiraku"]').check();
+ await page.locator("#search").fill("construire");
+ await page.locator('input[data-verb="tateru_build"]').check();
+ await page.locator("#bank-mastery-selected").click();
+ assert.match(await page.locator("#bulk-title").textContent(),/2 verbes/);
+ await page.locator("#bulk-none").click();
+ for(const t of ["dict","masu","te","fr_ja","ja_fr"])await page.locator('#bulk-forms input[value="'+t+'"]').check();
+ assert.equal(await page.locator("#bulk-count").textContent(),"10 compétences sélectionnées");
+ await page.locator("#bulk-apply").click();
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["tateru_build|te"]===true);
+ await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
+ assert.ok(remote.learning.some(e=>e.key==="added|tateru_build"&&e.value===true));
+ assert.ok(remote.learning.some(e=>e.key==="mastery|hiraku|masu"&&e.value===true));
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).history.length),0);
+ assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("nihongo-open:/")).learning.introduced).length),0);
+ await page.locator("#bank-personal").click();
+ await page.locator('input[data-verb="tateru_build"]').check();
+ await page.locator("#bank-mastery-selected").click();
+ await page.locator("#bulk-none").click();
+ await page.locator('#bulk-forms input[value="te"]').check();
+ await page.locator("#bulk-reactivate").click();
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["tateru_build|te"]),false);
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["tateru_build|masu"]),true);
  // Display settings: no French hint except explicit French mode, and never for JP → FR.
  const displayContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  const displayPage=await displayContext.newPage();displayPage.on("pageerror",e=>errors.push(e.message));

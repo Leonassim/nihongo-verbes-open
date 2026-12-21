@@ -1481,7 +1481,7 @@ def main():
         combo(body,preset,list(presets),42).pack(fill="x",pady=5)
         levels={t:tk.BooleanVar(value=t in p.get("levels",["N5"])) for t in program.LEVELS}
         line=frame(body);line.pack(fill="x")
-        for t,var in levels.items():check(line,t,var).pack(side="left")
+        for t,var in levels.items():check(line,f"{t} ({len(program.selected(trainer.verbs.values(),trainer.discovery_metadata,'jlpt',[t]))})",var).pack(side="left")
         info=label(body,"",size=10,color=MUTED);info.pack(anchor="w")
         def refresh_count(*_):
             n=len(program.selected(trainer.verbs.values(),trainer.discovery_metadata,presets[preset.get()],[t for t,v in levels.items() if v.get()]))
@@ -1505,7 +1505,7 @@ def main():
         def forms():return [t for t,v in vars.items() if v.get()]
         def save_program():
             chosen=presets[preset.get()];lv=[t for t,v in levels.items() if v.get()]
-            if not forms() or (chosen=="jlpt" and not lv):
+            if not forms() or (chosen=="jlpt" and not program.selected(trainer.verbs.values(),trainer.discovery_metadata,chosen,lv)):
                 messagebox.showinfo("Programme","Choisis au moins une compétence et, si nécessaire, un niveau.",parent=dialog);return
             trainer.learning["program"]={"preset":chosen,"levels":lv,"forms":forms()};trainer.learning["limit"]=int(limit.get());trainer.save()
             dialog.destroy();switch("learning");root.after(100,start_cloud)
@@ -1514,7 +1514,7 @@ def main():
         label(body,"Utilise les compétences cochées plus haut, puis choisis les niveaux à valider.",size=10,color=MUTED,wraplength=520,justify="left").pack(anchor="w")
         bulk={t:tk.BooleanVar(value=False) for t in program.LEVELS}
         row=frame(body);row.pack(fill="x")
-        for t,var in bulk.items():check(row,t,var).pack(side="left")
+        for t,var in bulk.items():check(row,f"{t} ({len(program.selected(trainer.verbs.values(),trainer.discovery_metadata,'jlpt',[t]))})",var).pack(side="left")
         status=label(body,"",color=MUTED,size=10);status.pack(anchor="w")
         def mastery(value):
             words=program.selected(trainer.verbs.values(),trainer.discovery_metadata,"jlpt",[t for t,v in bulk.items() if v.get()])
@@ -1620,6 +1620,12 @@ def main():
             nonlocal daily
             daily=False
             clear("Vocabulaire",True)
+            plan=panel(body);plan.pack(fill="x",pady=(0,10))
+            details=frame(plan,WHITE);details.pack(side="left",fill="x",expand=True,padx=12,pady=8)
+            label(details,"Mon programme",bold=True,bg=WHITE).pack(anchor="w")
+            p=trainer.learning.get("program");n=sum(bool(v) for v in trainer.learning.get("mastery",{}).values())
+            label(details,f"{len(trainer.program_verbs())} verbes · {len(p['forms'])} compétences · {n} déclarées maîtrisées" if p else "Choisis tes verbes et les formes à travailler.",size=10,color=MUTED,bg=WHITE).pack(anchor="w")
+            button(plan,"Personnaliser",program_dialog).pack(side="right",padx=12,pady=8)
             summary=frame(body); summary.pack(fill="x",pady=(0,12))
             seen_today=len(trainer.discovered_today())
             quota=trainer.learning["limit"]
@@ -2486,6 +2492,19 @@ def main():
             canvas.bind("<Configure>",lambda e:canvas.itemconfigure(window,width=e.width))
             hover_kanji(label(sheet,roman_title(v.romaji)+"  "+v.japonais,size=20,bold=True,bg=WHITE)).pack(anchor="w",padx=20,pady=(15,2))
             label(sheet,hiragana(v.romaji)+" · "+french_title(v.francais)+" · "+GROUPS[v.groupe],color=MUTED,bg=WHITE,wraplength=wrap,justify="left").pack(anchor="w",padx=20,pady=(0,10))
+            mastery=frame(sheet,WHITE);mastery.pack(fill="x",padx=20,pady=(0,8))
+            status=label(sheet,"",size=10,color=MUTED,bg=WHITE,wraplength=wrap,justify="left")
+            status.pack(anchor="w",padx=20,pady=(0,8))
+            targets=[k for k in QUESTION_LABELS if k!="group"]
+            def mastery_status():
+                active=[QUESTION_LABELS[t] for t in targets if trainer.learning.get("mastery",{}).get(v.id+"|"+t)]
+                status.configure(text="Déclarées maîtrisées : "+" · ".join(active) if active else "Aucune compétence déclarée maîtrisée.")
+            def set_mastery(value):
+                if value and not messagebox.askyesno("Tout maîtrisé","Déclarer le vocabulaire et toutes les formes de ce verbe maîtrisés ?",parent=pop):return
+                trainer.declare([v],targets,value);mastery_status();refresh();root.after(100,start_cloud)
+            button(mastery,"Tout maîtrisé",lambda:set_mastery(True)).pack(side="left")
+            button(mastery,"Réactiver ce verbe",lambda:set_mastery(False)).pack(side="left",padx=5)
+            mastery_status()
             extra=extra_senses(v)
             if extra:
                 senses=frame(sheet,LIGHT); senses.pack(fill="x",padx=20,pady=(0,12))

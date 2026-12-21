@@ -14,7 +14,7 @@ Prérequis : Python 3 avec Tkinter, Git et GitHub CLI (`gh`).
 
 Le script installe l'application et associe automatiquement un dépôt privé de progression. Lance ensuite `~/.local/bin/nihongo-verbes-open`. Aucun fork ni jeton manuel nécessaire pour le natif.
 
-La PWA utilise le même dépôt privé. Son assistant intégré guide la création du dépôt et du jeton limité nécessaire pour la connecter. Un fork est facultatif si tu veux héberger ta propre version.
+[Utiliser la PWA](https://leonassim.github.io/nihongo-verbes-open/) sur téléphone ou navigateur, sans installation. L’assistant intégré permet de relier le même dépôt privé. Aucun fork nécessaire.
 
 Pour migrer une ancienne progression ou configurer la PWA, voir le [guide](GUIDE.md).
 

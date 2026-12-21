@@ -9,6 +9,37 @@ from nihongo import *
 class Tests(unittest.TestCase):
     def setUp(self):
         self.bank=read_bank(ROOT/"verbes.tsv")
+    def test_macos_light_appearance_tk_compatibility(self):
+        from unittest.mock import Mock, call
+        class TclError(Exception):
+            pass
+        for system, legacy in (("x11", False), ("aqua", False), ("aqua", True)):
+            with self.subTest(system=system, legacy=legacy):
+                window=Mock()
+                window.tk.call.return_value=system
+                window._w="."
+                if legacy:
+                    window.wm_attributes.side_effect=TclError()
+                mac_light_window(window, TclError)
+                if system=="x11":
+                    window.wm_attributes.assert_not_called()
+                    window.bind.assert_not_called()
+                    continue
+                window.wm_attributes.assert_called_once_with("-appearance","light")
+                if legacy:
+                    self.assertIn(call("::tk::unsupported::MacWindowStyle","appearance",".","aqua"),
+                                  window.tk.call.call_args_list)
+                event, handler=window.bind.call_args.args
+                self.assertEqual(event,"<Map>")
+                handler(Mock(widget=object()))
+                self.assertEqual(window.wm_attributes.call_count,1)
+                handler(Mock(widget=window))
+                self.assertEqual(window.wm_attributes.call_count,2)
+
+    def test_macos_native_appearance_noop_elsewhere(self):
+        with patch("nihongo.sys.platform","linux"):
+            self.assertFalse(mac_light_application())
+
     def test_search_conjugated_forms(self):
         cases={"taberu":["Tabemashita","食べた","たべなかった","タベマシタ","tabe mashita","食べられる","MANGER"],
                "iku":["行って","itta","ikanai"],"kuru":["来なかった","KIMASU","きて"],

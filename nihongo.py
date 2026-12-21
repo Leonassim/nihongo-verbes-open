@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.7.1-open-beta"
+APP_VERSION = "5.7.2-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -1152,6 +1152,71 @@ def sortable_headers(tree,columns,headings,initial,refresh,descending=False):
     return state
 
 
+def mac_light_application():
+    """Use Cocoa's application-local Aqua appearance, without modifying defaults.
+
+    Called on the main thread after Tk has created its NSApplication, and
+    before creating any widgets. No PyObjC dependency is required.
+    """
+    if sys.platform != "darwin":
+        return False
+    import ctypes as c
+    try:
+        appkit = c.CDLL("/System/Library/Frameworks/AppKit.framework/AppKit")
+        objc = c.CDLL("/usr/lib/libobjc.A.dylib")
+        ptr = c.c_void_p
+        objc.objc_getClass.argtypes = [c.c_char_p]
+        objc.objc_getClass.restype = ptr
+        objc.sel_registerName.argtypes = [c.c_char_p]
+        objc.sel_registerName.restype = ptr
+        sel = objc.sel_registerName
+        # objc_msgSend must have the correct signature for each call,
+        # especially when running on Apple Silicon.
+        send = c.CFUNCTYPE(ptr, ptr, ptr)(("objc_msgSend", objc))
+        send_arg = c.CFUNCTYPE(ptr, ptr, ptr, ptr)(("objc_msgSend", objc))
+        responds = c.CFUNCTYPE(c.c_bool, ptr, ptr, ptr)(("objc_msgSend", objc))
+        set_arg = c.CFUNCTYPE(None, ptr, ptr, ptr)(("objc_msgSend", objc))
+        app_class = objc.objc_getClass(b"NSApplication")
+        appearance_class = objc.objc_getClass(b"NSAppearance")
+        aqua_name = ptr.in_dll(appkit, "NSAppearanceNameAqua")
+        if not app_class or not appearance_class or not aqua_name.value:
+            return False
+        app = send(app_class, sel(b"sharedApplication"))
+        if not app or not responds(app, sel(b"respondsToSelector:"), sel(b"setAppearance:")):
+            return False
+        appearance = send_arg(appearance_class, sel(b"appearanceNamed:"), aqua_name)
+        if not appearance:
+            return False
+        set_arg(app, sel(b"setAppearance:"), appearance)
+        return True
+    except (OSError, AttributeError, ValueError):
+        # Older macOS/Tk: the per-window Tk compatibility path remains.
+        return False
+
+
+def mac_light_window(window, tcl_error):
+    """Tk 9 and Tk 8.6 use different APIs. Retry when the NSWindow maps."""
+    if window.tk.call("tk", "windowingsystem") != "aqua":
+        return
+
+    def apply():
+        try:
+            window.wm_attributes("-appearance", "light")
+        except tcl_error:
+            try:
+                window.tk.call("::tk::unsupported::MacWindowStyle", "appearance", window._w, "aqua")
+            except tcl_error:
+                pass
+
+    def mapped(event):
+        if event.widget is window:
+            apply()
+
+    apply()
+    window.bind("<Map>", mapped, add="+")
+
+
+
 def main():
     import tkinter as tk
     from tkinter import ttk, messagebox, filedialog, font as tkfont
@@ -1160,23 +1225,15 @@ def main():
     ACCENT="#126D65"; LIGHT="#E2F1ED"; LINE="#DCE6E2"; RED="#AA403D"; GREEN="#166554"
     PALE_GREEN="#E7F5EF"; PALE_ORANGE="#FFF3DC"; PALE_RED="#FBE9E7"; PALE_BLUE="#EAF1F7"
     root = tk.Tk(className="NihongoVerbes")
+    aqua = root.tk.call("tk","windowingsystem") == "aqua"
+    if aqua:
+        root.withdraw()
+        mac_light_application()
     families=set(tkfont.families(root))
     FONT=next((f for f in ("Inter","Helvetica Neue","DejaVu Sans","Arial") if f in families),"TkDefaultFont")
-    aqua = root.tk.call("tk","windowingsystem") == "aqua"
 
     def light_window(window):
-        if aqua:
-            try:
-                window.wm_attributes("-appearance","light")
-            except tk.TclError:
-                try:
-                    window.wm_attributes("-appearance","aqua")
-                except tk.TclError:
-                    if root.tk.call("info","commands","::tk::unsupported::MacWindowStyle"):
-                        try:
-                            root.tk.call("::tk::unsupported::MacWindowStyle","appearance",window._w,"aqua")
-                        except tk.TclError:
-                            pass
+        mac_light_window(window, tk.TclError)
 
     def popup(title,bg=WHITE):
         window = tk.Toplevel(root,bg=bg)
@@ -1286,6 +1343,7 @@ def main():
             current_character=character
             tooltip=tk.Toplevel(widget)
             tooltip.overrideredirect(True)
+            light_window(tooltip)
             panel=frame(tooltip,WHITE,highlightbackground=LINE,highlightthickness=1)
             panel.pack()
             info=kanji_dictionary.get(character,{"sens":"Fiche à compléter","on":"","kun":""})
@@ -1527,8 +1585,8 @@ def main():
         b.pack(side="left",padx=3); navbuttons[page]=b
 
     def program_dialog():
-        dialog=tk.Toplevel(root);dialog.title("Mon programme");dialog.transient(root)
-        dialog.configure(bg=BG);dialog.grab_set()
+        dialog=popup("Mon programme", BG)
+        dialog.grab_set()
         body=frame(dialog);body.pack(fill="both",expand=True,padx=18,pady=12)
         p=trainer.learning.get("program") or {}
         presets={"Programme actuel (sans filtre)":"legacy","Débutant · 100 verbes":"beginner","Vie quotidienne · jusqu’à 500":"daily","Catalogue complet":"all","Niveaux JLPT indicatifs":"jlpt"}
@@ -2881,7 +2939,7 @@ def main():
                 category_tooltip[0].destroy(); category_tooltip[0]=None
         def show_category_tip(event,c):
             hide_category_tip()
-            tip=tk.Toplevel(root); tip.overrideredirect(True); category_tooltip[0]=tip
+            tip=tk.Toplevel(root); tip.overrideredirect(True); light_window(tip); category_tooltip[0]=tip
             panel=frame(tip,WHITE,highlightbackground=LINE,highlightthickness=1); panel.pack()
             caption=category_names.get(c["form"],FORMS.get(c["form"],c["form"]).split(" (")[0])
             rate="—" if c["rate"] is None else f"{c['rate']} %"
@@ -3071,6 +3129,8 @@ def main():
         save_settings(); root.destroy()
     root.protocol("WM_DELETE_WINDOW",close)
     switch("train")
+    if aqua:
+        root.deiconify()
     root.after(100,start_sync)
     root.after(1000,periodic_cloud)
     if trainer.warning: messagebox.showwarning("Progression",trainer.warning,parent=root)

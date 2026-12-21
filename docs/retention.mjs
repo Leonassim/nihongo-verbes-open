@@ -1,5 +1,6 @@
 import {mergeHistory} from "./dashboard.mjs";
 import {localDay} from "./learning.mjs";
+import {enabled} from "./program.mjs";
 const directions=["ja_fr","fr_ja"],DAY=86400000;
 export function lastDiscovery(learning,verbs,today=localDay()){
  const groups=verbs.filter(v=>typeof learning.introduced[v.id]==="string"&&learning.introduced[v.id]<=today);
@@ -13,6 +14,13 @@ export function resumeVerbs(learning,verbs,stats,today=localDay(),limit=6){
  return [...recent.sort(cmp),...known.sort(cmp)].slice(0,limit);
 }
 export const recallQuestions=verbs=>directions.flatMap(t=>verbs.map(v=>({v,t,s:t==="fr_ja"?"fr":"dict"})));
+export function shuffleQuestions(questions,rng=Math.random){
+ const result=[...questions];for(let i=result.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result;
+}
+export function dailyQuestions(learning,verbs,stats,today=localDay(),rng=Math.random){
+ const eligible=verbs.filter(v=>directions.some(t=>enabled(learning,v,t)));
+ return shuffleQuestions(recallQuestions(resumeVerbs(learning,eligible,stats,today)).filter(({v,t})=>enabled(learning,v,t)),rng);
+}
 export function retention(history,introduced,verbs,stats,now=Date.now(),days=30){
  const ids=new Set(verbs.map(v=>v.id)),events=mergeHistory(history).filter(e=>ids.has(e.verb)&&directions.includes(e.form)&&e.at<=now).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id));
  const successes=new Map(),get=(id,t)=>successes.get(id+"|"+t)||new Set();

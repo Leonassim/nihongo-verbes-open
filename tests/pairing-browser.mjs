@@ -132,6 +132,32 @@ try{
  await displayPage.reload();await displayPage.locator("#learning-setup").click();await displayPage.locator("#review-direction").selectOption("ja_fr");await displayPage.locator("#learning-start-review").click();
  assert.equal(await displayPage.locator("#gloss").textContent(),"");
  await displayContext.close();
+ // Daily discovery stops at the configured quota; free discovery adds exactly the selected number.
+ const dailyContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
+ const dailyPage=await dailyContext.newPage();dailyPage.on("pageerror",e=>errors.push(e.message));
+ await dailyPage.goto(app);
+ await dailyPage.evaluate(()=>{
+  const key="nihongo-open:/",d=JSON.parse(localStorage.getItem(key)||"{}"),now=new Date(),day=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  d.learning={limit:3,priority:[],introduced:{iru:day,aru:day,taberu:day},reviews:{},mastery:{},added:{}};
+  for(const id of ["iru","aru","taberu"])for(const t of ["ja_fr","fr_ja"])d.learning.reviews[id+"|"+t]={last:day,due:day,interval:1};
+  localStorage.setItem(key,JSON.stringify(d));
+ });
+ await dailyPage.reload();
+ await dailyPage.locator('button[data-view="learning"]').click();
+ assert.match(await dailyPage.locator("#home-daily").textContent(),/Objectif du jour atteint/);
+ await dailyPage.locator("#learning-daily").click();
+ assert.match(await dailyPage.locator("#discovery-card").textContent(),/Aucun nouveau verbe/);
+ await dailyPage.locator("#learning-back").click();
+ await dailyPage.locator("#learning-discover").click();
+ await dailyPage.locator("#learning-extra-count").selectOption("1");
+ await dailyPage.locator("#learning-extra-start").click();
+ assert.match(await dailyPage.locator("#discovery-card").textContent(),/1 nouveau verbe restant/);
+ await dailyPage.getByRole("button",{name:"Essayer sans regarder"}).click();
+ await dailyPage.getByRole("button",{name:"À revoir plus tard"}).click();
+ assert.match(await dailyPage.locator("#discovery-card").textContent(),/Découverte terminée/);
+ assert.equal(await dailyPage.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("nihongo-open:/")).learning.introduced).length),4);
+ assert.equal(await dailyPage.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.limit),3);
+ await dailyContext.close();
  // Do not permit public repositories and do not store an unverified credential.
  const second=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  await mockApi(second,false);const other=await second.newPage();other.on("pageerror",e=>errors.push(e.message));

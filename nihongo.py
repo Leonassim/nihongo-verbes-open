@@ -737,17 +737,17 @@ class Trainer:
     def vocabulary_learned(self,v):
         return v.id in self.learning["introduced"] or self.learning.get("added",{}).get(v.id,False) or self.vocabulary_confirmed(v) or program.known(self.learning,v)
 
-    def discovery(self, today=None):
+    def discovery(self, today=None, limit=None):
         today = today or date.today()
         introduced = self.learning["introduced"]
-        remaining = max(0,self.learning["limit"]-sum(day==today.isoformat() for day in introduced.values()))
+        remaining = max(0,(self.learning["limit"] if limit is None else limit)-sum(day==today.isoformat() for day in introduced.values()))
         priority = self.learning["priority"]
         candidates = [v for v in self.program_verbs() if not self.vocabulary_learned(v) and (not self.learning.get("program") or any(self.enabled(v,t) for t in self.learning["program"]["forms"]))]
         candidates.sort(key=lambda v: (priority.index(v.id) if v.id in priority else len(priority),
                                        int(self.discovery_metadata.get(v.id,{}).get("frequence",3)),not v.essentiel,v.lecon))
         return candidates[:remaining]
-    def introduce(self,v,today=None):
-        if v not in self.discovery(today): return False
+    def introduce(self,v,today=None,limit=None):
+        if v not in self.discovery(today,limit): return False
         self.learning["introduced"][v.id]=(today or date.today()).isoformat()
         self.learning["priority"]=[key for key in self.learning["priority"] if key!=v.id]
         self.save()
@@ -764,6 +764,15 @@ class Trainer:
         ids=retention.resume_ids(self.learning["introduced"],self.verbs,
             [v.id for v in self.verbs.values() if self.vocabulary_learned(v)],self.learning["reviews"])
         return [self.verbs[i] for i in ids]
+
+    def daily_questions(self, today=None, rng=None):
+        today=today or date.today()
+        ids={v.id for v in self.program_verbs() if any(self.enabled(v,t) for t in VOCAB)}
+        keys=retention.resume_ids(self.learning["introduced"],ids,
+            [v.id for v in self.verbs.values() if self.vocabulary_learned(v) and v.id in ids],self.learning["reviews"],today.isoformat())
+        questions=[(self.verbs[i],t) for i in keys for t in VOCAB if self.enabled(self.verbs[i],t)]
+        (rng or random).shuffle(questions)
+        return questions
 
     def retention_summary(self,days=30):
         return retention.retention(dashboard.merge_history(self.history,self.cloud["pending"]),
@@ -1598,6 +1607,7 @@ def main():
         direction=tk.StringVar(value="Français → japonais")
         limit=tk.StringVar(value=str(trainer.learning["limit"]))
         daily=False
+        discovery_cap=None; discovery_before=set(); discovery_day=None
         guided_difficult=set()
 
         def wheel(event):
@@ -1666,41 +1676,14 @@ def main():
             nonlocal daily
             daily=False
             clear("Vocabulaire",True)
-            plan=panel(body);plan.pack(fill="x",pady=(0,10))
-            details=frame(plan,WHITE);details.pack(side="left",fill="x",expand=True,padx=12,pady=8)
-            label(details,"Mon programme",bold=True,bg=WHITE).pack(anchor="w")
-            p=trainer.learning.get("program");n=sum(bool(v) for v in trainer.learning.get("mastery",{}).values())
-            label(details,f"{len(trainer.program_verbs())} verbes · {len(p['forms'])} compétences · {n} déclarées maîtrisées" if p else "Choisis tes verbes et les formes à travailler.",size=10,color=MUTED,bg=WHITE).pack(anchor="w")
-            button(plan,"Personnaliser",program_dialog).pack(side="right",padx=12,pady=8)
-            summary=frame(body); summary.pack(fill="x",pady=(0,12))
-            seen_today=len(trainer.discovered_today())
-            quota=trainer.learning["limit"]
-            confirmed=sum(trainer.vocabulary_confirmed(v) for v in trainer.verbs.values())
-            stats_data=(("Découvertes du jour",f"{seen_today} / {quota}",PALE_BLUE),
-                        ("Verbes confirmés",str(confirmed),PALE_GREEN),
-                        ("Révisions dues",str(len({v.id for v,t in trainer.due_reviews()})),PALE_ORANGE))
-            for i,(caption,value,bg) in enumerate(stats_data):
-                summary.columnconfigure(i,weight=1,uniform="metric")
-                tile=panel(summary,bg)
-                tile.grid(row=0,column=i,sticky="nsew",padx=(0,6 if i<2 else 0))
-                label(tile,caption,size=10,bg=bg,color=MUTED).pack(anchor="w",padx=12,pady=(9,2))
-                label(tile,value,size=22,bold=True,bg=bg).pack(anchor="w",padx=12,pady=(0,8))
-
-            resume=panel(body,PALE_GREEN); resume.pack(fill="x",pady=(0,12))
-            inner=frame(resume,PALE_GREEN); inner.pack(fill="x",padx=14,pady=12)
-            last,previous=trainer.previous_discovery()
-            n=len(trainer.resume_verbs())
-            label(inner,"Reprendre en douceur",size=15,bold=True,bg=PALE_GREEN).pack(anchor="w")
-            label(inner,(f"{n} verbes · {2*n} questions, dans les deux sens." if n else "Découvre quelques verbes pour commencer."),bg=PALE_GREEN,color=MUTED).pack(anchor="w",pady=(3,8))
-            actions=frame(inner,PALE_GREEN); actions.pack(fill="x")
-            b=button(actions,"Reprendre",resume_review,True); b.pack(side="left",padx=(0,8))
-            if not n:b.configure(state="disabled")
-            if previous:
-                button(actions,f"Dernière découverte · {last[8:]}/{last[5:7]} ({len(previous)})",review_previous).pack(side="left")
+            questions=trainer.daily_questions()
+            n=len({v.id for v,t in questions})
+            remaining=len(trainer.discovery())
+            caption=f"{n} à revoir · {remaining} à découvrir" if n or remaining else "Objectif du jour atteint"
             grid=frame(body); grid.pack(fill="x",pady=(0,12))
-            choices=(("Découvrir",f"{len(trainer.discovery())} nouveaux verbes\naujourd’hui",discovery_only,PALE_BLUE,"#356784","discover"),
-                     ("Réviser","Rappel actif\nCompréhension",show_review_setup,PALE_GREEN,"#166554","translate"),
-                     ("Session du jour","Révisions\npuis découverte",start_daily,PALE_ORANGE,"#955D1C","session"))
+            choices=(("Session du jour",caption,start_daily,PALE_ORANGE,"#955D1C","session"),
+                     ("Découvrir","Quantité au choix",show_discovery_setup,PALE_BLUE,"#356784","discover"),
+                     ("Réviser","Français ↔ japonais",show_review_setup,PALE_GREEN,"#166554","translate"))
             for i,(name,description,command,bg,tone,icon) in enumerate(choices):
                 grid.columnconfigure(i,weight=1,uniform="mode")
                 tile=panel(grid,bg)
@@ -1711,9 +1694,15 @@ def main():
                 draw_learning_icon(visual,icon,tone)
                 label(inner,name,bold=True,size=15,bg=bg,color=INK).pack(anchor="w")
                 label(inner,description,size=10,color=MUTED,bg=bg,justify="left",anchor="w").pack(anchor="w",pady=(5,11))
-                button(inner,"Commencer",command,i==2).pack(side="bottom",fill="x")
+                button(inner,"Commencer",command,i==0).pack(side="bottom",fill="x")
+            plan=panel(body);plan.pack(fill="x",pady=(0,10))
+            details=frame(plan,WHITE);details.pack(side="left",fill="x",expand=True,padx=12,pady=8)
+            label(details,"Mon programme",bold=True,bg=WHITE).pack(anchor="w")
+            p=trainer.learning.get("program");n=sum(bool(v) for v in trainer.learning.get("mastery",{}).values())
+            label(details,f"{len(trainer.program_verbs())} verbes · {len(p['forms'])} compétences · {n} déclarées maîtrisées" if p else "Choisis tes verbes et les formes à travailler.",size=10,color=MUTED,bg=WHITE).pack(anchor="w")
+            button(plan,"Personnaliser",program_dialog).pack(side="right",padx=12,pady=8)
             footer=frame(body); footer.pack(fill="x")
-            button(footer,"Préférences de découverte",show_preferences).pack(side="right")
+            button(footer,"Réglages",show_preferences).pack(side="right")
             layout_done()
 
         def show_review_setup():
@@ -1795,24 +1784,52 @@ def main():
             if done is not None: progress(card,done,total)
             else: label(card,"",size=4,bg=WHITE).pack()
             return card
+        def batch_history():
+            return [v for v in trainer.discovered_today() if v.id not in discovery_before]
+
+        def current_discovery_cap():
+            # A manually chosen batch must not silently roll over to the next day.
+            return discovery_cap if discovery_day==date.today() else None
+
+        def open_discovery(extra=None):
+            nonlocal discovery_cap,discovery_before,discovery_day,daily
+            daily=False
+            today=date.today()
+            discovery_before={v.id for v in trainer.discovered_today(today)}
+            discovery_cap=None if extra is None else len(discovery_before)+extra
+            discovery_day=today
+            guided_difficult.clear()
+            show_discovery()
+
+        def show_discovery_setup():
+            clear("Découvrir")
+            surface=panel(body);surface.pack(fill="x")
+            card=frame(surface,WHITE);card.pack(fill="x",padx=20,pady=16)
+            label(card,"Combien de nouveaux verbes ?",size=17,bold=True,bg=WHITE).pack(anchor="w")
+            label(card,"Découverte libre. Ton objectif quotidien reste inchangé.",bg=WHITE,color=MUTED,wraplength=500).pack(anchor="w",pady=(4,12))
+            amount=tk.StringVar(value="3")
+            combo(card,amount,["1","3","5","10","15","20"],10).pack(anchor="w")
+            primary_action(card,"Commencer",lambda:open_discovery(int(amount.get())))
+            layout_done()
+
         def show_discovery(index=None):
-            candidates=trainer.discovery()
-            history=trainer.discovered_today()
+            candidates=trainer.discovery(limit=current_discovery_cap())
+            history=batch_history()
             if index is None: index=len(history)
             if index>=len(history) and not candidates:
-                card=study_card("Découverte","OBJECTIF DU JOUR",len(history),trainer.learning["limit"])
-                label(card,"Les fiches du jour sont terminées",size=18,bold=True,bg=WHITE,wraplength=450).pack(pady=15)
+                card=study_card("Découverte","SÉANCE TERMINÉE")
+                label(card,"Découverte terminée" if history else "Aucun nouveau verbe à découvrir",size=18,bold=True,bg=WHITE,wraplength=450).pack(pady=15)
                 if history: label(card,"Retrouve maintenant les verbes sans aide, en les mélangeant à quelques mots connus.",bg=WHITE,wraplength=470,justify="left").pack(pady=(0,12))
                 if history:
                     button(card,"← Verbe précédent",lambda:show_discovery(len(history)-1)).pack(pady=4)
-                    if not daily: primary_action(card,"Mémoriser les verbes du jour",practice_discovery)
-                if daily: primary_action(card,"Continuer la session quotidienne",show_review)
+                    primary_action(card,"Mémoriser ces verbes",practice_discovery)
+                button(card,"Retour au vocabulaire",show_home).pack(pady=8)
                 layout_done()
                 return
             reviewing=index<len(history)
             v=history[index] if reviewing else candidates[0]
             status=f"Verbe {index+1}/{len(history)} déjà découvert" if reviewing else f"Découverte · {len(candidates)} restant(s)"
-            card=study_card("Découverte",status,len(history),trainer.learning["limit"])
+            card=study_card("Découverte",status,len(history),len(history)+len(candidates))
             hover_kanji(label(card,v.japonais,size=34,bold=True,bg=WHITE,wraplength=540)).pack(pady=(2,3))
             label(card,f"{roman_title(v.romaji)} · {hiragana(v.romaji)}",size=14,color=MUTED,bg=WHITE).pack()
             label(card,french_title(v.francais),size=22,bold=True,bg=WHITE,wraplength=540).pack(pady=(6,8))
@@ -1849,7 +1866,7 @@ def main():
             def finish():
                 # Exposure is persisted only after trying recall or explicitly deferring it.
                 # No score or spaced interval is awarded for this immediate practice.
-                trainer.introduce(v)
+                trainer.introduce(v,limit=current_discovery_cap())
                 root.after(1200,start_cloud)
                 show_discovery()
             def render():
@@ -1889,10 +1906,11 @@ def main():
         def practice_discovery():
             nonlocal daily
             daily=False
-            today=trainer.discovered_today()
+            today=batch_history()
             older=[v for v in (*trainer.resume_verbs(),*trainer.verbs.values()) if v not in today and trainer.vocabulary_confirmed(v)]
             ids=guided.mixed_ids([v.id for v in today],[v.id for v in older],difficult=guided_difficult)
             queue=[(trainer.verbs[i],t) for i,t in ids]
+            random.shuffle(queue)
             show_review(queue,{"target":None,"total":len(queue),"correct":0,"guided":True})
         def show_review(queue=None,session=None):
             if queue is None: queue=trainer.due_reviews()
@@ -1907,8 +1925,13 @@ def main():
                     label(card,"Les prochaines révisions seront adaptées à tes réponses. Tu peux revenir plus tard.",bg=WHITE,wraplength=480,justify="left").pack(pady=(0,8))
                     primary_action(card,"Retour au vocabulaire",show_home)
                 elif session.get("resume"):
-                    primary_action(card,"Découvrir de nouveaux verbes",discovery_only)
-                    button(card,"Retour au vocabulaire",show_home).pack(pady=8)
+                    remaining=len(trainer.discovery())
+                    if remaining:
+                        primary_action(card,f"Découvrir {remaining} nouveau(x) verbe(s)",open_discovery)
+                        button(card,"Retour au vocabulaire",show_home).pack(pady=8)
+                    else:
+                        label(card,"Pas de nouvelle découverte prévue aujourd’hui.",bg=WHITE,color=MUTED,wraplength=480).pack(pady=4)
+                        primary_action(card,"Terminer la session",show_home)
                 elif session["target"]:
                     primary_action(card,"Nouvelle série",lambda:review_vocabulary(session["target"]))
                 if daily:
@@ -2001,9 +2024,8 @@ def main():
         def resume_review():
             nonlocal daily
             daily=False
-            verbs=trainer.resume_verbs()
-            if not verbs: return discovery_only()
-            queue=[(v,t) for t in ("ja_fr","fr_ja") for v in verbs]
+            queue=trainer.daily_questions()
+            if not queue: return open_discovery()
             show_review(queue,{"target":None,"total":len(queue),"correct":0,"resume":True})
         def review_previous():
             nonlocal daily
@@ -2012,11 +2034,9 @@ def main():
             queue=[(v,t) for t in ("ja_fr","fr_ja") for v in verbs]
             show_review(queue)
         def start_daily():
-            if trainer.resume_verbs(): resume_review()
-            else: discovery_only()
+            resume_review()
         def discovery_only():
-            nonlocal daily
-            daily=False; show_discovery()
+            open_discovery()
         def review_only():
             nonlocal daily
             daily=False; show_review()

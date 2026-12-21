@@ -1,10 +1,11 @@
 import {test} from "node:test";
+import {dailyQuestions} from "../docs/retention.mjs";
 import assert from "node:assert/strict";
 import {CATALOGUE} from "../docs/catalogue.mjs";
 import {DISCOVERY} from "../docs/discovery-data.mjs";
 import {selected,inProgram,enabled,known,declare} from "../docs/program.mjs";
 import {conjugate,allowed,choose,chooseOptimized} from "../docs/engine.mjs";
-import {newLearning,personalVerbs,addCatalogue,vocabularyQuestions,todayVerbs,captureLearning,mergeLearning,pendingLearning,discoveries} from "../docs/learning.mjs";
+import {newLearning,personalVerbs,introduce,addCatalogue,vocabularyQuestions,todayVerbs,captureLearning,mergeLearning,pendingLearning,discoveries} from "../docs/learning.mjs";
 test("selection and mastery remain independent of answer history",()=>{
  const learning=newLearning(),v=CATALOGUE.find(v=>v.id==="hataraku");
  assert.equal(selected(CATALOGUE,DISCOVERY,"beginner").length,100);
@@ -47,4 +48,28 @@ test("manual selection joins programme and syncs without using daily quota",()=>
  captureLearning(a,records,10);mergeLearning(b,other,pendingLearning(records));
  assert.deepEqual(b.added,{hiraku:true,sasou:true});assert.deepEqual(b.introduced,{});
  assert.deepEqual(personalVerbs(b,{},CATALOGUE).map(v=>v.id).sort(),["hiraku","sasou"]);
+});
+
+test("daily cap is strict and extra discovery uses a temporary absolute limit",()=>{
+ const a=newLearning(),day="2026-12-21";
+ const candidates=(limit=a.limit,verbs=CATALOGUE)=>discoveries(a,verbs,{},DISCOVERY,day,limit);
+ const first=candidates();assert.equal(first.length,3);
+ for(const v of first)introduce(a,v,day);
+ assert.deepEqual(candidates(),[]);
+ // Changing programme must not create extra daily slots.
+ assert.deepEqual(candidates(3,CATALOGUE.filter(v=>!first.includes(v))),[]);
+ const extra=candidates(5);assert.equal(extra.length,2);
+ for(const v of extra)introduce(a,v,day);
+ assert.deepEqual(candidates(5),[]);assert.deepEqual(candidates(),[]);
+ assert.equal(a.limit,3);assert.equal(todayVerbs(a,CATALOGUE,day).length,5);
+});
+
+test("daily queue randomizes direction while respecting enabled skills",()=>{
+ const a=newLearning(),day="2026-12-21",verbs=CATALOGUE.slice(0,3);
+ for(const v of verbs)introduce(a,v,"2026-12-20");
+ const one=dailyQuestions(a,verbs,{},day,()=>0),two=dailyQuestions(a,verbs,{},day,()=>0.999);
+ const keys=q=>q.map(({v,t})=>v.id+"|"+t);
+ assert.equal(one.length,6);assert.deepEqual(keys(one).sort(),keys(two).sort());assert.notDeepEqual(one,two);
+ for(const v of verbs)for(const t of ["fr_ja","ja_fr"])a.reviews[v.id+"|"+t]={last:day,due:"2026-12-22",interval:1};
+ assert.deepEqual(dailyQuestions(a,verbs,{},day),[]);
 });

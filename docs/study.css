@@ -240,3 +240,7 @@ button.kanji-tap{min-height:0;touch-action:manipulation}
 .bank-name .catalogue-checkbox:disabled{cursor:default;opacity:.55}
 #bank-selection-status:empty{display:none}
 @media(max-width:480px){.bank-scope button{flex:1}.bank-selection button{font-size:12px;padding:8px 9px}}
+
+.learning-program{margin-top:14px}
+#learning-discovery-setup label{display:block;max-width:230px;margin:14px 0}
+#learning-discovery-setup h2{margin-top:0}

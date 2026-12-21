@@ -5,14 +5,14 @@ import {DEFAULT_REPO,setupLinks,composeConnection,pairingError} from "./pairing.
 import {CATALOGUE} from "./catalogue.mjs";
 import {memoryTip,errorMemoryTip} from "./mnemos.mjs";
 import {RecallCoach,mixedQuestions} from "./guided.mjs";
-import {lastDiscovery,resumeVerbs,recallQuestions,retention} from "./retention.mjs";
+import {lastDiscovery,resumeVerbs,recallQuestions,dailyQuestions,shuffleQuestions,retention} from "./retention.mjs";
 import {extraSenses} from "./senses.mjs";
 import {dashboard,mergeHistory} from "./dashboard.mjs";
 import {FORMS,CORE,allowed,conjugate,matches,rule,familyRule,statsFor,addEvents,scheduledTargets,choose,chooseOptimized} from "./engine.mjs";
 import {progressSummary,verbLevel} from "./progress.mjs";
 import {renderKanji,closeKanji} from "./kanji.mjs";
 import {display,matchesWriting,hiragana,verbSearchRank} from "./writing.mjs";
-import {newLearning,personalVerbs,addCatalogue,discoveries,introduce,todayVerbs,seen,vocabularyConfirmed,vocabularyLearned,vocabularyQuestions,reviewQuestions,dueQuestions,schedule,captureLearning,mergeLearning,pendingLearning} from "./learning.mjs";
+import {newLearning,localDay,personalVerbs,addCatalogue,discoveries,introduce,todayVerbs,seen,vocabularyConfirmed,vocabularyLearned,vocabularyQuestions,reviewQuestions,dueQuestions,schedule,captureLearning,mergeLearning,pendingLearning} from "./learning.mjs";
 import {DISCOVERY} from "./discovery-data.mjs";
 import {studyGap} from "./adaptive.mjs";
 const $=id=>document.getElementById(id);
@@ -64,7 +64,7 @@ const programPool=()=>inProgram(data.learning,data.verbs,DISCOVERY,[...data.cust
 function category(v,s){return verbLevel(v,s)}
 function pool(){const s=stats();const ids=new Set(programPool().map(v=>v.id));return personal().filter(v=>ids.has(v.id)).filter(v=>!session.groups||session.groups.includes(v.groupe)).filter(v=>!session.topic||session.topic==="irregular"?["suru","kuru"].includes(v.romaji)||!session.topic:session.topic==="exceptions"?v.groupe===1&&(/(?:iru|eru)$/.test(v.romaji)||["iku","aru","irassharu","ossharu","kudasaru","nasaru","gozaru"].includes(v.romaji)):true).filter(v=>session.deck==="all"?true:session.deck==="essential"?v.essentiel||session.optimized||Boolean(data.learning.program):["new","learning","mastered"].includes(session.deck)?category(v,s)===session.deck:v.lecon==Number(session.deck))}
 function counter(){const len=session.length==="Libre"?"∞":session.length;$("counter").textContent="Question "+Math.min(total+(answered?0:1),len==="∞"?Infinity:Number(len))+" / "+len;$("score").textContent=hits+" bonne"+(hits===1?"":"s")+" réponse"+(hits===1?"":"s");$("bar").style.width=(len==="∞"?0:Math.min(100,total/Number(len)*100))+"%"}
-function end(text){current=null;$("mastery-actions").classList.add("hidden");$("word").classList.remove("one-line");$("word").style.removeProperty("font-size");$("source").textContent="Série";$("word").textContent=text;$("gloss").textContent=total?hits+" / "+total+" correctes":"";$("answerform").classList.add("hidden");$("accept").classList.add("hidden");$("again").classList.remove("hidden");$("again").textContent=session.guided?"Retour au vocabulaire":session.resume?"Découvrir de nouveaux verbes":session.daily?"Continuer en mode optimisé":session.review?"Choisir une série":"Nouvelle série";$("feedback").textContent="";$("feedback").className="";$("family-help").classList.add("hidden");counter()}
+function end(text){current=null;$("mastery-actions").classList.add("hidden");$("word").classList.remove("one-line");$("word").style.removeProperty("font-size");$("source").textContent="Série";$("word").textContent=text;$("gloss").textContent=total?hits+" / "+total+" correctes":"";$("answerform").classList.add("hidden");$("accept").classList.add("hidden");$("again").classList.remove("hidden");$("again").textContent=session.guided?"Retour au vocabulaire":session.resume?(remainingToday()?"Découvrir les nouveaux verbes":"Terminer la session"):session.daily?"Continuer en mode optimisé":session.review?"Choisir une série":"Nouvelle série";$("feedback").textContent="";$("feedback").className="";$("family-help").classList.add("hidden");counter()}
 function newSession(save=true){if(save){data.settings=qSettings();data.changed=Date.now();data.dirty=true;persist();sync()}
  session={forms:[...document.querySelectorAll("#forms input:checked")].map(x=>x.value),rate:Number($("vocab").value),length:$("length").value,mode:$("mode").value,deck:$("deck").value,errors:$("errors").checked,optimized:false,groups:selectedGroups()};
  reverse=Boolean(Object.entries(stats()).filter(([k])=>/\|(fr_ja|ja_fr)$/.test(k)).reduce((n,[k,x])=>n+x.ok+x.bad,0)%2);total=hits=0;recent=[];due=[];started=true;next();$("settings").open=false}
@@ -106,25 +106,40 @@ let fitFrame=0;function fitSoon(){cancelAnimationFrame(fitFrame);fitFrame=reques
 window.addEventListener("resize",fitSoon);
 if("ResizeObserver" in window){new ResizeObserver(fitSoon).observe(document.querySelector("main"))}
 function make(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
-let discoveryIndex=null,dailyDiscovery=false,learningScreen="home";
+let discoveryIndex=null,dailyDiscovery=false,learningScreen="home",discoveryCap=null,discoveryDay=null,discoveryBefore=new Set();
 function action(text,handler,secondary=false){const button=make("button",text,secondary?"secondary":undefined);button.type="button";button.onclick=handler;return button}
 function restoreExercise(){if($("exercise-shell").parentElement!==$("train"))$("train-exercise-anchor").before($("exercise-shell"))}
-function showLearning(screen){closeKanji();learningScreen=screen;const panels={home:"learning-home",setup:"learning-review-setup",preferences:"learning-pref-panel",discovery:"discovery-card",exercise:"learning-exercise"};for(const [k,id] of Object.entries(panels))$(id).hidden=k!==screen;$("learning-title").textContent={home:"Vocabulaire",setup:"Révision du vocabulaire",preferences:"Préférences",discovery:"Découvrir",exercise:"Révision"}[screen];$("learning-back").hidden=screen==="home";if(screen==="exercise")$("learning-exercise").append($("exercise-shell"));else restoreExercise();refreshLearning();window.scrollTo(0,0)}
-function refreshLearning(){refreshProgram();$("bank-count").textContent=personal().length;updateResume();const st=stats(),today=todayVerbs(data.learning,data.verbs);if(learningScreen==="home"){$("home-discovered").textContent=today.length+" / "+data.learning.limit;$("home-confirmed").textContent=data.verbs.filter(v=>vocabularyConfirmed(st,v)).length;$("home-due").textContent=new Set(dueQuestions(data.learning,programPool(),st).map(q=>q.v.id)).size;const remaining=discoveries(data.learning,programPool(),st,DISCOVERY).length;$("home-new").textContent=remaining+" nouveau"+(remaining>1?"x verbes":" verbe")+" aujourd’hui"}else if(learningScreen==="setup")updateReviewSetup();else if(learningScreen==="preferences")updatePreferences()}
-function updateResume(){const next=resumeVerbs(data.learning,data.verbs,stats()),prev=lastDiscovery(data.learning,data.verbs);$("resume-caption").textContent=next.length?`${next.length} verbes · ${next.length*2} questions dans les deux sens.`:"Découvre quelques verbes pour commencer.";$("learning-resume").disabled=!next.length;for(const id of ["learning-previous","learning-previous-setup"]){$(id).disabled=!prev.verbs.length;$(id).textContent=prev.day?`Dernière découverte · ${prev.day.slice(8)}/${prev.day.slice(5,7)} (${prev.verbs.length})`:"Dernière découverte"}}
-function startResume(){const q=recallQuestions(resumeVerbs(data.learning,data.verbs,stats()));if(!q.length){showLearning("discovery");renderDiscovery();return}startReview(q,false,true)}
+function showLearning(screen){closeKanji();learningScreen=screen;const panels={home:"learning-home",setup:"learning-review-setup",extra:"learning-discovery-setup",preferences:"learning-pref-panel",discovery:"discovery-card",exercise:"learning-exercise"};for(const [k,id] of Object.entries(panels))$(id).hidden=k!==screen;$("learning-title").textContent={home:"Vocabulaire",setup:"Révision du vocabulaire",extra:"Découvrir",preferences:"Préférences",discovery:"Découvrir",exercise:"Révision"}[screen];$("learning-back").hidden=screen==="home";if(screen==="exercise")$("learning-exercise").append($("exercise-shell"));else restoreExercise();refreshLearning();window.scrollTo(0,0)}
+function dailyQueue(){return dailyQuestions(data.learning,programPool(),stats())}
+function remainingToday(){return discoveries(data.learning,programPool(),stats(),DISCOVERY).length}
+function refreshLearning(){
+ refreshProgram();$("bank-count").textContent=personal().length;updateResume();
+ if(learningScreen==="home"){
+  const n=new Set(dailyQueue().map(q=>q.v.id)).size,remaining=remainingToday();
+  $("home-daily").textContent=n||remaining?n+" à revoir · "+remaining+" à découvrir":"Objectif du jour atteint";
+ }else if(learningScreen==="setup")updateReviewSetup();else if(learningScreen==="preferences")updatePreferences();
+}
+function updateResume(){const prev=lastDiscovery(data.learning,data.verbs),b=$("learning-previous-setup");b.disabled=!prev.verbs.length;b.textContent=prev.day?`Dernière découverte · ${prev.day.slice(8)}/${prev.day.slice(5,7)} (${prev.verbs.length})`:"Dernière découverte"}
+function batchHistory(){return todayVerbs(data.learning,data.verbs).filter(v=>!discoveryBefore.has(v.id))}
+function discoveryCandidates(){return discoveries(data.learning,programPool(),stats(),DISCOVERY,localDay(),discoveryDay===localDay()&&discoveryCap!==null?discoveryCap:data.learning.limit)}
+function openDiscovery(extra=null){
+ discoveryDay=localDay();discoveryBefore=new Set(todayVerbs(data.learning,data.verbs).map(v=>v.id));
+ discoveryCap=extra===null?null:discoveryBefore.size+extra;guidedDifficult.clear();
+ showLearning("discovery");renderDiscovery();
+}
+function startResume(){const q=dailyQueue();if(!q.length){openDiscovery();return}startReview(q,false,true)}
 function startPrevious(){const q=recallQuestions(lastDiscovery(data.learning,data.verbs).verbs);if(q.length)startReview(q)}
 function updateReviewSetup(){const dir=$("review-direction").value,scope=$("review-scope").value;$("direction-symbol").textContent={fr_ja:"A → あ",ja_fr:"あ → A",both:"A ↔ あ"}[dir];const n=vocabularyQuestions(data.learning,programPool(),stats(),dir,scope,null).length;$("review-scope-info").textContent={confirmed:"Au moins une traduction réussie, dans l’un des deux sens.",learned:"Verbes vus en découverte ou déjà confirmés.",due:"Verbes appris, à réviser dans le sens sélectionné.",all:"Inclut les verbes découverts ou dont le vocabulaire est connu."}[scope]+" · "+n+" question(s)";$("learning-start-review").disabled=!n;$("learning-today").disabled=!todayVerbs(data.learning,data.verbs).length}
 function updatePreferences(){const prior=$("discovery-priority"),saved=prior.value;prior.replaceChildren();const placeholder=make("option","Choisir un verbe");placeholder.value="";prior.append(placeholder);const st=stats();for(const v of data.verbs.filter(v=>!vocabularyLearned(data.learning,st,v)&&!data.learning.priority.includes(v.id)).sort((a,b)=>a.romaji.localeCompare(b.romaji))){const option=make("option",`${titleCase(v.romaji)} · ${titleCase(v.francais)}`);option.value=v.id;prior.append(option)}prior.value=[...prior.options].some(o=>o.value===saved)?saved:"";$("discovery-limit").value=String(data.learning.limit);$("prioritize").disabled=!prior.value;}
 function startReview(questions,daily=false,resume=false,guided=false){questions=questions.filter(questionEnabled);session={resume,guided,forms:CORE,rate:0,length:String(questions.length),mode:"dict",deck:"all",errors:false,review:questions,daily};total=hits=0;recent=[];due=[];started=true;showLearning("exercise");next()}
 function renderDiscovery(index=null){
- const history=todayVerbs(data.learning,data.verbs),candidates=discoveries(data.learning,programPool(),stats(),DISCOVERY);
+ const history=batchHistory(),candidates=discoveryCandidates();
  discoveryIndex=index===null?history.length:Math.max(0,Math.min(index,history.length));
  const box=$("discovery-card");closeKanji();box.replaceChildren();
  const reviewing=discoveryIndex<history.length,v=reviewing?history[discoveryIndex]:candidates[0];
  const buttons=make("div",undefined,"learning-actions");
- if(!v){box.append(make("h2","Les fiches du jour sont terminées"),make("p",history.length?"Retrouve maintenant les verbes sans aide, mélangés à quelques mots connus.":"Plus de nouveaux verbes disponibles pour aujourd’hui."));if(history.length)buttons.append(action("Verbe précédent",()=>renderDiscovery(history.length-1),true),action("Mémoriser les verbes du jour",practiceDiscovery));if(dailyDiscovery)buttons.append(action("Continuer la session quotidienne",()=>startReview(dueQuestions(data.learning,programPool(),stats()),true)));box.append(buttons);return}
- box.append(make("span",reviewing?`Verbe ${discoveryIndex+1} / ${history.length} · déjà découvert`:`${candidates.length} nouveaux verbes restants`,"eyebrow"));
+ if(!v){box.append(make("h2",history.length?"Découverte terminée":"Aucun nouveau verbe à découvrir"),make("p",history.length?"Retrouve maintenant ces verbes sans aide.":"Pas de nouvelle découverte prévue dans cette séance."));if(history.length)buttons.append(action("Verbe précédent",()=>renderDiscovery(history.length-1),true),action("Mémoriser ces verbes",practiceDiscovery));buttons.append(action("Retour au vocabulaire",()=>showLearning("home"),true));box.append(buttons);return}
+ box.append(make("span",reviewing?`Verbe ${discoveryIndex+1} / ${history.length} · déjà découvert`:`${candidates.length} nouveau${candidates.length>1?"x verbes restants":" verbe restant"}`,"eyebrow"));
  const word=make("h2");renderWritten(word,v,"dict");box.append(word,make("p",`${titleCase(v.romaji)} · ${hiragana(v.romaji)}`,"discovery-reading"));
  const japanese=make("p");renderKanji(japanese,v.japonais);box.append(japanese,make("h3",titleCase(v.francais)));
  const metadata=DISCOVERY[v.id];if(metadata){box.append(make("p",`${metadata.contexte} · ${metadata.difficulte}`,"eyebrow"));const example=make("p");renderKanji(example,metadata.exemple);box.append(example,make("p",metadata.traduction,"gloss"))}
@@ -137,12 +152,12 @@ function renderDiscovery(index=null){
 }
 const guidedDifficult=new Set();
 function practiceDiscovery(){
- const st=stats(),today=todayVerbs(data.learning,data.verbs),older=[...resumeVerbs(data.learning,data.verbs,st).filter(v=>vocabularyConfirmed(st,v)),...data.verbs.filter(v=>vocabularyConfirmed(st,v))];
- dailyDiscovery=false;startReview(mixedQuestions(today,older,guidedDifficult),false,false,true);
+ const st=stats(),today=batchHistory(),older=[...resumeVerbs(data.learning,data.verbs,st).filter(v=>vocabularyConfirmed(st,v)),...data.verbs.filter(v=>vocabularyConfirmed(st,v))];
+ dailyDiscovery=false;startReview(shuffleQuestions(mixedQuestions(today,older,guidedDifficult)),false,false,true);
 }
 function initialRecall(v){
  const coach=new RecallCoach(),box=$("discovery-card");
- const finish=()=>{introduce(data.learning,v);persist();renderDiscovery();sync()};
+ const finish=()=>{if(discoveryCandidates().some(x=>x.id===v.id))introduce(data.learning,v);persist();renderDiscovery();sync()};
  function render(){
   coach.reset();closeKanji();box.replaceChildren();
   box.append(make("span","Rappel actif","eyebrow"),make("h2",titleCase(v.francais)),make("p","Retrouve la forme dictionnaire, en romaji ou en japonais."));
@@ -421,17 +436,17 @@ $("discovery-limit").onchange=()=>{data.learning.limit=Number($("discovery-limit
 $("discovery-priority").onchange=()=>{$("prioritize").disabled=!$("discovery-priority").value};
 $("prioritize").onclick=()=>{const id=$("discovery-priority").value;if(id&&!data.learning.priority.includes(id)){data.learning.priority.push(id);persist();refreshLearning();sync()}};
 $("learning-back").onclick=()=>showLearning("home");$("learning-preferences").onclick=()=>showLearning("preferences");$("learning-setup").onclick=()=>showLearning("setup");
-$("learning-discover").onclick=()=>{dailyDiscovery=false;showLearning("discovery");renderDiscovery()};
+$("learning-discover").onclick=()=>showLearning("extra");
+$("learning-extra-start").onclick=()=>openDiscovery(Number($("learning-extra-count").value));
 $("learning-daily").onclick=()=>{dailyDiscovery=false;startResume()};
-$("learning-resume").onclick=()=>{dailyDiscovery=false;startResume()};
-$("learning-previous").onclick=$("learning-previous-setup").onclick=startPrevious;
+$("learning-previous-setup").onclick=startPrevious;
 $("learning-today").onclick=()=>{dailyDiscovery=false;startReview(reviewQuestions(todayVerbs(data.learning,data.verbs)))};
 $("learning-review").onclick=()=>{dailyDiscovery=false;startReview(dueQuestions(data.learning,programPool(),stats()))};
 $("review-direction").onchange=updateReviewSetup;$("review-scope").onchange=updateReviewSetup;
 $("learning-start-review").onclick=()=>{const length=$("review-length").value;startReview(vocabularyQuestions(data.learning,programPool(),stats(),$("review-direction").value,$("review-scope").value,length==="Tous"?null:Number(length)))};
 $("bank-sort").onchange=renderBank;$("bank-order").onclick=()=>{bankReverse=!bankReverse;$("bank-order").textContent=bankReverse?"↓":"↑";renderBank()};
 $("progress-sort").onchange=()=>{verbLimit=12;renderVerbProgress()};$("progress-order").onclick=()=>{progressReverse=!progressReverse;$("progress-order").textContent=progressReverse?"↓":"↑";verbLimit=12;renderVerbProgress()};
-$("again").onclick=()=>session.guided?showLearning("home"):session.resume?(dailyDiscovery=false,showLearning("discovery"),renderDiscovery()):session.daily?newOptimizedSession():session.review?showLearning("setup"):session.optimized?newOptimizedSession():newSession();
+$("again").onclick=()=>session.guided?showLearning("home"):session.resume?(remainingToday()?openDiscovery():showLearning("home")):session.daily?newOptimizedSession():session.review?showLearning("setup"):session.optimized?newOptimizedSession():newSession();
 $("accept").textContent="Valider quand même";
 $("accept").onclick=()=>{if(!latest||latest.ok||!current)return;const key=latest.verb+"|"+latest.form;if(priorReview)data.learning.reviews[key]=priorReview;else delete data.learning.reviews[key];schedule(data.learning,current.v,current.t,true);latest={...latest,ok:1,bad:0,streak:1,rev:1};queue(latest);hits++;due=due.filter(d=>d.id!==latest.verb||d.t!==latest.form);feedback(true,conjugate(current.v)[current.t],rule(current.v,current.t));$("accept").classList.add("hidden");counter()};
 $("targeted-start").onclick=startTargeted;

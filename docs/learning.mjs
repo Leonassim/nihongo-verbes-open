@@ -15,8 +15,8 @@ export function addCatalogue(learning,verbs,ids,personalIds=[],programIds=[]){
  learning.priority=learning.priority.filter(id=>!added.includes(id));return added.length;
 }
 export const todayVerbs=(learning,verbs,day=localDay())=>Object.keys(learning.introduced).filter(id=>learning.introduced[id]===day).map(id=>verbs.find(v=>v.id===id)).filter(Boolean);
-export function discoveries(learning,verbs,stats,metadata,day=localDay()){
- const remaining=Math.max(0,learning.limit-todayVerbs(learning,verbs,day).length);
+export function discoveries(learning,verbs,stats,metadata,day=localDay(),limit=learning.limit){
+ const remaining=Math.max(0,limit-Object.values(learning.introduced).filter(d=>d===day).length);
  const priority=id=>{const index=learning.priority.indexOf(id);return index<0?learning.priority.length:index};
  return verbs.filter(v=>!vocabularyLearned(learning,stats,v)&&(!learning.program||learning.program.forms.some(t=>enabled(learning,v,t)))).sort((a,b)=>priority(a.id)-priority(b.id)||(metadata[a.id]?.frequence||3)-(metadata[b.id]?.frequence||3)||b.essentiel-a.essentiel||a.lecon-b.lecon).slice(0,remaining);
 }

@@ -2745,7 +2745,7 @@ def main():
             pop=popup("Modifier la maîtrise",BG)
             pop.grab_set()
             panel=frame(pop);panel.pack(fill="both",expand=True,padx=18,pady=12)
-            label(panel,f"{len(words)} verbe(s) sélectionné(s)",size=17,bold=True).pack(anchor="w")
+            label(panel,f"{len(words)} "+("verbe sélectionné" if len(words)==1 else "verbes sélectionnés"),size=17,bold=True).pack(anchor="w")
             names=", ".join(roman_title(v.romaji) for v in words[:7])+("…" if len(words)>7 else "")
             label(panel,names,size=10,color=MUTED,wraplength=500,justify="left").pack(anchor="w",pady=(0,8))
             label(panel,"Cochée = ne plus réviser",bold=True).pack(anchor="w")

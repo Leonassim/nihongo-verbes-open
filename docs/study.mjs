@@ -286,7 +286,7 @@ function bulkSet(keys,value){for(const t of keys)bulkSetSkill(t,value);bulkRende
 function openBulk(ids){
  bulkIds=[...new Set(ids)];if(!bulkIds.length)return;
  const words=data.verbs.filter(v=>bulkIds.includes(v.id));
- $("bulk-title").textContent=words.length+" verbe(s) sélectionné(s)";
+ $("bulk-title").textContent=words.length+(words.length===1?" verbe sélectionné":" verbes sélectionnés");
  $("bulk-list").textContent=words.slice(0,7).map(v=>titleCase(v.romaji)).join(", ")+(words.length>7?"…":"");
  bulkInitial=masteryStates(data.learning,data.verbs,bulkIds,allowed);bulkChanges={};
  bulkRender();$("bulk-dialog").showModal();

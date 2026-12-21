@@ -22,6 +22,7 @@ import dashboard
 import retention
 import guided
 import program
+import insights
 from adaptive import adaptive_question, study_gap
 from datetime import date, timedelta, datetime
 from pathlib import Path
@@ -2399,13 +2400,14 @@ def main():
         label(title,"Mes verbes",size=22,bold=True).pack(side="left")
         count_label=label(title,f"{len(trainer.verbs)} verbes",color=MUTED); count_label.pack(side="right")
         summary=frame(content); summary.pack(fill="x",pady=(0,12))
-        summary_labels={}
-        for ix,(name,color) in enumerate((("Verbes à découvrir","#F4EFFB"),("Sens validé (≥ 1)","#E7F7F6"),("6 bases validées","#EEEFFF"))):
+        summary_labels={}; summary_details={}
+        for ix,(name,color) in enumerate((("Verbes à découvrir","#F4EFFB"),("Formes maîtrisées","#E7F7F6"),("À retravailler","#EEEFFF"))):
             box=frame(summary,color,highlightbackground=LINE,highlightthickness=1)
             box.pack(side="left",fill="x",expand=True,padx=(0,7 if ix<2 else 0))
             label(box,name,bg=color,color=MUTED,size=9).pack(anchor="w",padx=12,pady=(8,0))
             summary_labels[name]=label(box,"0",bg=color,bold=True,size=18,color=INK)
-            summary_labels[name].pack(anchor="w",padx=12,pady=(0,8))
+            summary_labels[name].pack(anchor="w",padx=12)
+            summary_details[name]=label(box,"",size=10,color=MUTED,bg=color,wraplength=250,justify="left");summary_details[name].pack(anchor="w",padx=12,pady=(0,8))
         tools=frame(content); tools.pack(fill="x",pady=(0,10))
         search=tk.StringVar(); filter_v=tk.StringVar(value="Tous les verbes")
         label(tools,"Rechercher",size=10,bold=True).pack(side="left",padx=(0,6))
@@ -2459,10 +2461,14 @@ def main():
             column=cols.index(sort_state[0])
             entries.sort(key=lambda row:(row[2][column],row[2][0]),reverse=sort_state[1])
             count_label.configure(text=f"{len(entries)} / {len(trainer.personal_verbs())} verbes personnels")
-            totals=(sum(not trainer.vocabulary_learned(v) for v in trainer.verbs.values()),
-                    sum(trainer.vocabulary_confirmed(v) for v in trainer.verbs.values()),
-                    sum(trainer.completion(v,CORE)[0]==len(CORE) for v in trainer.verbs.values()))
+            forms=[t for t in (trainer.learning.get("program") or {}).get("forms",FORMS) if t in FORMS and t!="group"]
+            r=insights.bank_insights(trainer.program_verbs(),trainer.personal_verbs(),forms,trainer.state["stats"],trainer.learning,allowed)
+            w=r["weak"]
+            totals=(r["remaining"],"—" if r["percent"] is None else f"{r['percent']} %",f"{FORMS[w[0]].split(' (')[0]} · G{w[1]}" if w else "—")
+            hints=("Dans ton programme",f"{r['done']} / {r['total']} formes · verbes connus",
+                   f"{w[2]} erreur(s) / {w[3]} essais"+(" · peu de recul" if w[3]<3 else "") if w else "Pas d’erreur à cibler")
             for widget,total in zip(summary_labels.values(),totals): widget.configure(text=str(total))
+            for widget,hint in zip(summary_details.values(),hints):widget.configure(text=hint)
             if entries==displayed:return
             previous=tree.selection(); x=tree.xview()[0]; y=tree.yview()[0]
             tree.delete(*tree.get_children())
@@ -2614,14 +2620,28 @@ def main():
         retention_panel=frame(dashboard_panel); retention_panel.pack(fill="x",pady=(0,12))
         label(retention_panel,"Ton apprentissage du vocabulaire",size=15,bold=True).pack(anchor="w",pady=(0,8))
         metrics=frame(retention_panel); metrics.pack(fill="x",pady=(0,10))
-        ret_values={}
-        for i,(key,title,color) in enumerate((("consolidated","Mémorisés durablement",PALE_GREEN),("known","2 sens réussis",PALE_BLUE),("learning","Vocabulaire en cours",PALE_ORANGE),("new","Pas encore étudiés","#F1F3F5"))):
+        ret_values={};ret_details={}
+        memory_level=tk.StringVar(value=trainer.state.get("progress_level") or next((l for l in program.LEVELS if l in (trainer.learning.get("program") or {}).get("levels",[])),"N5"))
+        if memory_level.get() not in program.LEVELS:memory_level.set("N5")
+        for i,(key,title,color) in enumerate((("consolidated","Mémorisés durablement",PALE_GREEN),("forecast","Dans 30 jours",PALE_BLUE),("level","Vocabulaire connu","#F4EFFB"))):
             metrics.columnconfigure(i,weight=1,uniform="memory")
             tile=frame(metrics,color,highlightbackground=LINE,highlightthickness=1)
-            tile.grid(row=0,column=i,sticky="nsew",padx=(0,6 if i<3 else 0))
-            label(tile,title,size=10,bg=color,color=MUTED).pack(anchor="w",padx=10,pady=(7,0))
+            tile.grid(row=0,column=i,sticky="nsew",padx=(0,6 if i<2 else 0))
+            top=frame(tile,color);top.pack(fill="x",padx=10,pady=(7,0))
+            label(top,title,size=10,bg=color,color=MUTED).pack(side="left")
+            if key=="level":
+                level_select=combo(top,memory_level,list(program.LEVELS),4);level_select.pack(side="right")
             ret_values[key]=label(tile,"—",size=23,bold=True,bg=color)
-            ret_values[key].pack(anchor="w",padx=10,pady=(0,7))
+            ret_values[key].pack(anchor="w",padx=10)
+            ret_details[key]=label(tile,"",size=10,bg=color,color=MUTED,wraplength=220,justify="left")
+            ret_details[key].pack(anchor="w",padx=10,pady=(0,7))
+        def refresh_level(_event=None):
+            level=memory_level.get();trainer.state["progress_level"]=level
+            r=insights.level_coverage(trainer.verbs.values(),trainer.discovery_metadata,level,trainer.state["stats"],trainer.learning.get("mastery",{}))
+            ret_values["level"].configure(text="—" if r["percent"] is None else f"{r['percent']} %")
+            ret_details["level"].configure(text=f"{r['known']} / {r['total']} verbes · 2 sens ou déclarés" if r["total"] else "Niveau non renseigné")
+            if _event is not None:trainer.save()
+        level_select.bind("<<ComboboxSelected>>",refresh_level)
         graph_panel=frame(retention_panel,WHITE,highlightbackground=LINE,highlightthickness=1)
         graph_panel.pack(fill="x",pady=(0,10))
         graph_head=frame(graph_panel,WHITE); graph_head.pack(fill="x",padx=12,pady=(8,0))
@@ -2637,8 +2657,19 @@ def main():
         button(next_panel,"Ouvrir le vocabulaire",lambda:switch("learning"),True).pack(anchor="w",padx=12,pady=8)
         memory_result=[None]
         def refresh_retention(_event=None):
-            result=trainer.retention_summary({"7 jours":7,"30 jours":30,"6 mois":183,"1 an":365}[memory_period.get()])
-            for k,v in ret_values.items(): v.configure(text=str(result["counts"][k]))
+            days={"7 jours":7,"30 jours":30,"6 mois":183,"1 an":365}[memory_period.get()]
+            result=trainer.retention_summary(days)
+            ret_values["consolidated"].configure(text=str(result["counts"]["consolidated"]))
+            ret_details["consolidated"].configure(text="2 jours réussis dans chaque sens")
+            month=result if days==30 else trainer.retention_summary(30)
+            now=datetime.now().timestamp()*1000
+            history=dashboard.merge_history(trainer.history,trainer.cloud["pending"])
+            vocab_history=[e for e in history if e["form"] in VOCAB and e["at"]<=now]
+            has_history=any(e["at"]<=now-7*86400000 for e in vocab_history) and any(e["at"]>=now-30*86400000 for e in vocab_history)
+            projection=insights.forecast(month["points"],len(trainer.verbs),has_history)
+            ret_values["forecast"].configure(text="—" if projection is None else str(projection))
+            ret_details["forecast"].configure(text="Pas assez de recul" if projection is None else "Mémorisés, à rythme constant")
+            refresh_level()
             n=len(trainer.resume_verbs())
             next_hint.configure(text=(f"{n} verbes à revoir dans les deux sens. Puis, si tu veux, de nouvelles découvertes." if n else "Découvre quelques verbes, à ton rythme."))
             memory_result[0]=result

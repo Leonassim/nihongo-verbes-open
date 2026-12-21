@@ -68,7 +68,7 @@ nomu	1	Quotidien	N5	水を飲む。	Boire de l’eau.
 kaeru	1	Quotidien	N5	家に帰る。	Rentrer chez soi.
 kau	1	Quotidien	N5	服を買う。	Acheter des vêtements.
 neru	1	Quotidien	N5	早く寝る。	Se coucher tôt.
-iru	1	Quotidien	N5	友達がいる。	Un ami est là.
+iru	0	Quotidien	N5	友達がいる。	Un ami est là.
 dekiru	1	Quotidien	N5	できる。	On peut le faire.
 tsukau	1	Quotidien	N5	これを使う。	Utiliser ceci.
 motsu	1	Quotidien	N5	かばんを持つ。	Porter un sac.
@@ -149,3 +149,4 @@ sawaru	1	Vie quotidienne	N4	犬に触る。	Toucher le chien.
 shimaru	1	Maison	N4	ドアが閉まる。	La porte se ferme.
 tasukeru	1	Conversation	N4	友達を助ける。	Aider un ami.
 kekkon	2	Vie quotidienne	N4	来年結婚する。	Se marier l’an prochain.
+aku	1	Vie quotidienne	N5	ドアが開く。	La porte s’ouvre.

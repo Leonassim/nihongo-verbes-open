@@ -13,7 +13,9 @@ class TestMnemos(unittest.TestCase):
             self.assertTrue(memory_tip(bank[id],curated_only=True))
             self.assertIn(row["kind"], {"Son-image","Repère","Rappel actif"})
             self.assertGreater(len(row["astuce"]), 40)
-        self.assertIn("À quelle heure",memory_tip(bank["akeru"])[1])
+        self.assertIn("DOA O AKERU",memory_tip(bank["akeru"])[1])
+        self.assertIn("DOA GA AKU",memory_tip(bank["aku"])[1])
+        self.assertTrue(bank["iru"].essentiel and bank["aru"].essentiel)
         self.assertEqual(memory_tip(bank["wasureru"])[0],"Rappel actif")
         v=bank["tateru"]
         self.assertIn("TATSU",memory_tip(v)[1])

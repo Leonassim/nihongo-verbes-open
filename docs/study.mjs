@@ -1,3 +1,4 @@
+import {bankInsights,levelCoverage,forecast} from "./insights.mjs";
 import {selected,inProgram,enabled,known,declare,LEVELS,VOCAB} from "./program.mjs";
 import {syncGit,parse,merge,empty} from "./git-progress.mjs";
 import {DEFAULT_REPO,setupLinks,composeConnection,pairingError} from "./pairing.mjs";
@@ -166,9 +167,11 @@ function completions(v,st){return {vocab:["fr_ja","ja_fr"].filter(t=>statsFor(st
 function compare(a,b){return typeof a==="number"?a-b:String(a??"").localeCompare(String(b??""),"fr")}
 function miniCompletion(label,n,total){const wrap=make("div",undefined,"mini-completion"),head=make("span",label+" · "+n+"/"+total),track=make("div",undefined,"mini-track"),fill=make("i");fill.style.width=n/total*100+"%";track.append(fill);wrap.append(head,track);return wrap}
 function renderBankSummary(st){
- const box=$("bank-summary"),verbs=data.verbs;box.replaceChildren();
- const metrics=[["Verbes à découvrir",verbs.filter(v=>!vocabularyLearned(data.learning,st,v)).length,"bank-new"],["Sens validé (≥ 1)",verbs.filter(v=>vocabularyConfirmed(st,v)).length,"bank-vocab"],["6 bases validées",verbs.filter(v=>CORE.every(t=>statsFor(st,v,t).streak>=3)).length,"bank-forms"]];
- for(const [label,n,cls] of metrics){const c=make("div",undefined,"activity-card "+cls);c.append(make("span",label),make("strong",String(n)));box.append(c)}
+ const box=$("bank-summary"),verbs=programPool();box.replaceChildren();
+ const forms=(data.learning.program?.forms||Object.keys(FORMS)).filter(t=>!["group",...VOCAB].includes(t));
+ const r=bankInsights(verbs,personal(),forms,st,data.learning,allowed),w=r.weak;
+ const metrics=[["Verbes à découvrir",r.remaining,"Dans ton programme","bank-new"],["Formes maîtrisées",r.percent===null?"—":r.percent+" %",r.done+" / "+r.total+" formes · verbes connus","bank-vocab"],["À retravailler",w?FORMS[w.form].split(" (")[0]+" · G"+w.group:"—",w?w.bad+" erreur(s) / "+w.total+" essais"+(w.total<3?" · peu de recul":""):"Pas d’erreur à cibler","bank-forms"]];
+ for(const [label,n,detail,cls] of metrics){const c=make("div",undefined,"activity-card "+cls);c.append(make("span",label),make("strong",String(n)),make("small",detail));box.append(c)}
 }
 function renderBank(){const query=$("search").value.toLowerCase().normalize("NFD").replace(/\p{M}/gu,""),list=$("verb-list"),st=stats(),key=$("bank-sort").value;renderBankSummary(st);closeKanji();list.replaceChildren();const rows=personal().filter(v=>(v.romaji+" "+v.japonais+" "+v.francais).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").includes(query)).map(v=>({v,...completions(v,st)}));rows.sort((a,b)=>(bankReverse?-1:1)*(compare(a[key]??a.v[key],b[key]??b.v[key])||compare(a.v.romaji,b.v.romaji)));for(const {v,vocab,conj} of rows){const row=make("div",undefined,"list-item bank-item"),left=make("div"),title=make("strong",undefined,"fit-verb"),completion=make("div",undefined,"row-completions");renderKanji(title,titleCase(v.romaji)+"  "+v.japonais);left.append(title,make("small",titleCase(v.francais)));completion.append(miniCompletion("Vocabulaire",vocab,2),miniCompletion("Bases",conj,CORE.length));const button=action("Fiche · G"+v.groupe,()=>detail(v),true);button.classList.add("bank-detail");row.append(left,completion,button);list.append(row)}if(!list.children.length)list.append(make("p","Aucun verbe trouvé.","empty"));fitSoon()}
 let detailedVerb=null;
@@ -225,8 +228,19 @@ function renderActivity(){
 }
 for(const b of document.querySelectorAll("[data-period]"))b.onclick=()=>{activityPeriod=b.dataset.period;for(const other of document.querySelectorAll("[data-period]"))other.setAttribute("aria-pressed",String(other===b));renderActivity()};
 function renderMemory(){
- const r=retention(mergeHistory(data.history,data.events),data.learning.introduced,data.verbs,stats(),Date.now(),Number($("memory-period").value)),box=$("memory-metrics");box.replaceChildren();
- for(const [key,label,cls] of [["consolidated","Mémorisés durablement","memory-retained"],["known","2 sens réussis","memory-known"],["learning","Vocabulaire en cours","memory-learning"],["new","Pas encore étudiés","memory-new"]]){const c=make("div",undefined,"activity-card "+cls);c.append(make("span",label),make("strong",String(r.counts[key])));box.append(c)}
+ const history=mergeHistory(data.history,data.events),st=stats(),now=Date.now(),days=Number($("memory-period").value);
+ const r=retention(history,data.learning.introduced,data.verbs,st,now,days),box=$("memory-metrics");box.replaceChildren();
+ const month=days===30?r:retention(history,data.learning.introduced,data.verbs,st,now,30);
+ const vocabHistory=history.filter(e=>VOCAB.includes(e.form)&&e.at<=now),hasHistory=vocabHistory.some(e=>e.at<=now-7*86400000)&&vocabHistory.some(e=>e.at>=now-30*86400000);
+ const projected=forecast(month.points,data.verbs.length,hasHistory);
+ for(const [label,value,detail,cls] of [["Mémorisés durablement",r.counts.consolidated,"2 jours réussis dans chaque sens","memory-retained"],["Dans 30 jours",projected===null?"—":projected,projected===null?"Pas assez de recul":"Mémorisés, à rythme constant","memory-known"]]){
+  const c=make("div",undefined,"activity-card "+cls);c.append(make("span",label),make("strong",String(value)),make("small",detail));box.append(c);
+ }
+ const level=LEVELS.includes(data.progressLevel)?data.progressLevel:LEVELS.find(l=>data.learning.program?.levels?.includes(l))||"N5";
+ const c=make("div",undefined,"activity-card memory-level"),line=make("div",undefined,"level-indicator-head"),selector=make("select");selector.setAttribute("aria-label","Niveau affiché");selector.id="memory-level";
+ for(const l of LEVELS){const o=make("option",l);o.value=l;selector.append(o)}selector.value=level;line.append(make("span","Vocabulaire connu"),selector);c.append(line);
+ const coverage=levelCoverage(data.verbs,DISCOVERY,level,st,data.learning.mastery),number=make("strong",coverage.percent===null?"—":coverage.percent+" %"),detail=make("small",coverage.total?coverage.known+" / "+coverage.total+" verbes · 2 sens ou déclarés":"Niveau non renseigné");c.append(number,detail);
+ selector.onchange=()=>{data.progressLevel=selector.value;persist();const v=levelCoverage(data.verbs,DISCOVERY,selector.value,st,data.learning.mastery);number.textContent=v.percent===null?"—":v.percent+" %";detail.textContent=v.total?v.known+" / "+v.total+" verbes · 2 sens ou déclarés":"Niveau non renseigné"};box.append(c);
  const graph=$("memory-chart");graph.replaceChildren();const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 480 158");svg.setAttribute("role","img");svg.setAttribute("aria-label","Évolution : "+r.points.map(p=>new Date(p.at).toLocaleDateString("fr-FR")+": "+p.count).join(", "));
  const node=(name,attrs,text)=>{const n=document.createElementNS(svg.namespaceURI,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;svg.append(n);return n};
  const max=Math.max(1,...r.points.map(p=>p.count)),left=34,right=460,top=17,bottom=128,xy=r.points.map((p,i)=>[left+(right-left)*i/6,bottom-(bottom-top)*p.count/max]);

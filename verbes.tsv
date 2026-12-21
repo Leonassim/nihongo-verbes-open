@@ -38,8 +38,8 @@ mousu	mousu	申す	dire / s'appeler (humble)	1	1	0
 kau	kau	買う	acheter	1	1	0
 morau	morau	もらう	recevoir	1	1	0
 naru	naru	なる	devenir	1	1	0
-iru	iru	いる	être présent (être vivant)	2	1	0
-aru	aru	ある	exister / avoir (chose)	1	1	0
+iru	iru	いる	être présent / être là (personne, animal)	2	1	1
+aru	aru	ある	exister / se trouver / avoir (chose)	1	1	1
 yomu	yomu	読む	lire	1	2	1
 tsukuru	tsukuru	作る	fabriquer / préparer	1	2	1
 tsukau	tsukau	使う	utiliser	1	2	1
@@ -219,3 +219,4 @@ furikaeru	furikaeru	振り返る	se retourner / revenir sur	1	8	0
 sasu	sasu	差す	ouvrir / tenir (un parapluie)	1	8	0
 sameru	sameru	冷める	refroidir (aliment / boisson)	2	8	0
 samasu	samasu	冷ます	faire refroidir	1	8	0
+aku	aku	開く	s’ouvrir	1	8	1

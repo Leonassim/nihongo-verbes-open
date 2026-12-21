@@ -39,6 +39,12 @@ try{
  await page.locator('button[data-view="progress"]').click();
  assert.equal(await page.evaluate(()=>document.querySelector("#progress").lastElementChild.id),"connection-panel");
  assert.equal(await page.locator("#form-chart").locator(".form-chart-row").count(),0);
+ await page.locator("#memory-level").selectOption("N4");
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).progressLevel),"N4");
+ await page.reload();
+ await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
+ await page.locator('button[data-view="progress"]').click();
+ assert.equal(await page.locator("#memory-level").inputValue(),"N4");
  await page.locator("#advanced-stats > summary").click();
  await page.waitForFunction(()=>document.querySelector("#form-chart").children.length>0);
  await page.locator("#advanced-stats > summary").click();

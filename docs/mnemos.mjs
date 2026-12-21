@@ -151,8 +151,8 @@ export const MNEMOS={
   },
   "shinu": {
     "japonais": "死ぬ",
-    "kind": "Son-image",
-    "astuce": "« Chez nous » : un fantôme apparaît dans ta maison. SHI-NU rappelle approximativement « chez nous » ; il est mort, SHINU = mourir."
+    "kind": "Rappel actif",
+    "astuce": "SHI-NU (しぬ) : imagine une pile dont l’énergie tombe à zéro ; INOCHI (vie) s’arrête. Cache SHINU et retrouve le verbe « mourir ». Pour parler poliment du décès de quelqu’un, on emploie souvent NAKUNARU."
   },
   "nakunaru": {
     "japonais": "亡くなる",
@@ -197,12 +197,12 @@ export const MNEMOS={
   "iru": {
     "japonais": "いる",
     "kind": "Repère",
-    "astuce": "Imagine un animal vivant dans une pièce : « IRU ». Retire l'animal, laisse la table : « ARU ». Cache les verbes et retrouve I pour l'être vivant, A pour l'objet."
+    "astuce": "I-RU (いる) : imagine un chat sous une table. NEKO GA IRU (il y a un chat). Cache IRU et retrouve-le. Dans la même scène, TSUKUE GA ARU (il y a une table) : vivant → IRU, objet → ARU."
   },
   "aru": {
     "japonais": "ある",
     "kind": "Repère",
-    "astuce": "Imagine un objet en forme de A sur une table : ARU, il est là. À côté un animal, IRU. Rappelle A pour l'objet, I pour le vivant."
+    "astuce": "A-RU (ある) : imagine une clé sur une table. KAGI GA ARU (il y a une clé). Cache ARU et retrouve-le. Si c’est un chat, NEKO GA IRU. Négatif de ARU : NAI, sans ARU."
   },
   "yomu": {
     "japonais": "読む",
@@ -316,8 +316,8 @@ export const MNEMOS={
   },
   "junbi": {
     "japonais": "準備する",
-    "kind": "Son-image",
-    "astuce": "« Jean, bien préparé ! » Jean aligne méticuleusement ses affaires. JAN-BI rappelle JUNBI, préparer."
+    "kind": "Rappel actif",
+    "astuce": "JUNBI SURU : demain tu pars en voyage ; tu prépares ta valise ce soir. RYOKOU NO JUNBI O SURU. JUNBI est la préparation. Cache JUNBI et retrouve « préparer le voyage »."
   },
   "hanashiau": {
     "japonais": "話し合う",
@@ -431,8 +431,8 @@ export const MNEMOS={
   },
   "koshou": {
     "japonais": "故障する",
-    "kind": "Son-image",
-    "astuce": "« Cochon » rappelle approximativement le son KOSHOU. Imagine un cochon assis sur ton robot, désormais en panne : KOSHOU SURU, tomber en panne."
+    "kind": "Rappel actif",
+    "astuce": "KOSHOU SURU (故障する) : ton robot s’arrête avec un voyant d’erreur, il est en panne. ROBOTTO GA KOSHOU SHITA. Cache KOSHOU et complète la phrase. KOWASU, casser soi-même quelque chose, est différent."
   },
   "utsuru": {
     "japonais": "映る",
@@ -516,8 +516,8 @@ export const MNEMOS={
   },
   "oku": {
     "japonais": "置く",
-    "kind": "Son-image",
-    "astuce": "« Au cou ! » Un collier si lourd que tu dois le poser sur la table au lieu de le mettre au cou. O-KU rappelle « au cou »."
+    "kind": "Rappel actif",
+    "astuce": "O-KU (おく) : pose ta clé sur la table. KAGI O TSUKUE NI OKU. Cache OKU, prends la clé et repose-la en retrouvant le mot. Ne confonds pas OKIRU, se lever."
   },
   "tetsudau": {
     "japonais": "手伝う",
@@ -556,8 +556,8 @@ export const MNEMOS={
   },
   "akeru": {
     "japonais": "開ける",
-    "kind": "Son-image",
-    "astuce": "« À quelle heure on ouvre ? » Tu attends devant un magasin fermé en regardant l'horloge. A-KE-RU rappelle approximativement « à quelle heure »."
+    "kind": "Repère",
+    "astuce": "A-KÉ-RU (あける) : imagine ta main qui ouvre la porte. DOA O AKERU. La porte s’ouvre toute seule : DOA GA AKU. Cache AKERU, puis retrouve « j’ouvre la porte » ; l’opposé est SHIMERU (fermer)."
   },
   "yasumu": {
     "japonais": "休む",
@@ -576,8 +576,8 @@ export const MNEMOS={
   },
   "tasukeru": {
     "japonais": "助ける",
-    "kind": "Son-image",
-    "astuce": "« Tas de secours ! » Un sauveteur surgit d'un tas de matériel de secours : TA-SU-KE rappelle TASUKERU."
+    "kind": "Rappel actif",
+    "astuce": "TA-SU-KE-RU (たすける) : imagine un ami encerclé par des cartons trop lourds et toi qui viens l’aider. TOMODACHI O TASUKERU. Cache TASUKERU et demande-toi quel verbe signifie porter secours."
   },
   "tanoshimu": {
     "japonais": "楽しむ",
@@ -601,13 +601,13 @@ export const MNEMOS={
   },
   "taoreru": {
     "japonais": "倒れる",
-    "kind": "Son-image",
-    "astuce": "« Ta tour ! » Une tour entière s'écroule devant toi. TA-O-R rappelle approximativement TAORERU."
+    "kind": "Repère",
+    "astuce": "TAORERU (たおれる) : imagine un arbre debout qui tombe d’un seul bloc. KI GA TAORERU. Cache le verbe ; à distinguer de KOROBU, trébucher ou tomber en marchant."
   },
   "sawaru": {
     "japonais": "触る",
-    "kind": "Son-image",
-    "astuce": "« Ça va, roue ? » Tu touches une roue de vélo pour vérifier qu'elle tourne. SA-WA-RU rappelle « ça va, roue »."
+    "kind": "Rappel actif",
+    "astuce": "SA-WA-RU : pose doucement ta main sur un objet pour le toucher. TE DE SAWARU. Cache SAWARU puis fais le geste et rappelle le mot."
   },
   "shimeru": {
     "japonais": "閉める",
@@ -746,8 +746,8 @@ export const MNEMOS={
   },
   "hiraku": {
     "japonais": "開く",
-    "kind": "Rappel actif",
-    "astuce": "HIRAKU : HON O HIRAKU (ouvrir un livre). Ouvre ton livre et retrouve HON O ___. AKERU convient notamment à une porte ou une fenêtre."
+    "kind": "Repère",
+    "astuce": "HI-RA-KU (ひらく) : imagine les deux pages d’un livre qui s’écartent. HON O HIRAKU (ouvrir un livre). Pour une porte qu’on déverrouille ou ouvre, DOA O AKERU. Cache HIRAKU et retrouve le verbe en ouvrant un livre."
   },
   "torikaeru": {
     "japonais": "取り替える",
@@ -766,8 +766,8 @@ export const MNEMOS={
   },
   "harau": {
     "japonais": "払う",
-    "kind": "Son-image",
-    "astuce": "« À raquer ! » On te demande de payer une facture absurde et tu dois raquer. A-RA rappelle HARAU."
+    "kind": "Rappel actif",
+    "astuce": "HA-RA-U : imagine que tu passes ta carte bancaire à la caisse et que la facture disparaît. OKANE O HARAU (payer de l’argent). Cache HARAU et retrouve-le."
   },
   "kariru": {
     "japonais": "借りる",
@@ -776,8 +776,8 @@ export const MNEMOS={
   },
   "kasu": {
     "japonais": "貸す",
-    "kind": "Son-image",
-    "astuce": "« Casse pas ! » Tu prêtes ton outil en demandant de ne pas le casser. KA-S rappelle KASU, prêter (pas casser en japonais)."
+    "kind": "Repère",
+    "astuce": "KA-SU : tu prêtes ta clé à un ami, elle quitte ta main. KAGI O KASU. KARI-RU : tu empruntes sa clé. Cache les deux mots et retrouve celui correspondant à chaque flèche."
   },
   "kaesu": {
     "japonais": "返す",
@@ -801,8 +801,8 @@ export const MNEMOS={
   },
   "ukabu": {
     "japonais": "浮かぶ",
-    "kind": "Son-image",
-    "astuce": "« Où, cabane ? » Une cabane flotte sur l'eau. U-KA-B rappelle UKABU ; une idée peut aussi surgir à l'esprit."
+    "kind": "Repère",
+    "astuce": "UKABU : imagine une feuille qui flotte sur l’eau, puis une idée qui surgit dans ta tête. IDEA GA UKABU. Cache UKABU et retrouve les deux sens : flotter, venir à l’esprit."
   },
   "ukaberu": {
     "japonais": "浮かべる",
@@ -856,8 +856,8 @@ export const MNEMOS={
   },
   "kangaeru": {
     "japonais": "考える",
-    "kind": "Son-image",
-    "astuce": "« Quand ? Gare ? » Tu réfléchis à quelle gare choisir et quand partir. KAN-GA rappelle KANGAERU."
+    "kind": "Rappel actif",
+    "astuce": "KAN-GA-E-RU : tu te demandes quelle solution choisir. HOUHOU O KANGAERU (réfléchir à une méthode). Cache KANGAERU et retrouve le mot. OMOU, penser / avoir une opinion, est différent."
   },
   "shiru": {
     "japonais": "知る",
@@ -896,8 +896,8 @@ export const MNEMOS={
   },
   "ageru": {
     "japonais": "あげる",
-    "kind": "Son-image",
-    "astuce": "« À Gérard ! » Offre un énorme cadeau à Gérard : A-GE-R rappelle AGERU, donner à quelqu'un."
+    "kind": "Repère",
+    "astuce": "A-GE-RU : imagine que le cadeau monte de ta main vers la main de ton ami. PRESENTO O AGERU. KURERU : le cadeau vient vers toi. MORAU : tu le reçois."
   },
   "kureru": {
     "japonais": "くれる",
@@ -1098,6 +1098,11 @@ export const MNEMOS={
     "japonais": "冷ます",
     "kind": "Rappel actif",
     "astuce": "SAMASU : tu souffles sur une soupe pour la refroidir. SAMERU : elle refroidit. Imagine la vapeur qui disparaît."
+  },
+  "aku": {
+    "japonais": "開く",
+    "kind": "Repère",
+    "astuce": "A-KU (あく) : imagine la porte automatique qui s’ouvre sans que tu la touches. DOA GA AKU. Si tu ouvres la porte toi-même : DOA O AKERU. Cache les mots et rappelle chaque action."
   }
 };
 export function memoryTip(v,metadata,extra){const m=MNEMOS[v.id];if(m&&m.japonais!==v.japonais)return null;if(m?.japonais===v.japonais)return {label:m.kind==="Son-image"?"Mnémotechnique":m.kind==="Repère"?"Repère de mémoire":"Rappel actif",text:m.astuce};if(metadata)return {label:"Exemple",text:metadata.exemple+" — "+metadata.traduction};if(extra)return {label:"Exemple et usages",text:extra.note};return null}

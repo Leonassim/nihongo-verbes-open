@@ -29,7 +29,7 @@ dekiru	できる	Rappel actif	DEKIRU : DEKITA ! (« j'ai réussi ! / c'est fait 
 hikkosu	引っ越す	Repère	HIKKOSHI (déménagement) est la forme nominale liée à HIKKOSU. Imagine le camion marqué HIKKOSHI et retrouve HIKKOSU dans ATARASHII IE NI HIKKOSU (déménager dans une nouvelle maison).
 hikkoshi	引っ越しする	Repère	HIKKOSHI est le déménagement, dérivé de HIKKOSU. Le camion porte HIKKOSHI ; ajoute SURU pour faire l'action.
 rikon	離婚する	Repère	RI (séparation) + KON (mariage) : deux alliances qui se séparent. RIKON = divorce, à l'opposé de KEKKON.
-shinu	死ぬ	Son-image	« Chez nous » : un fantôme apparaît dans ta maison. SHI-NU rappelle approximativement « chez nous » ; il est mort, SHINU = mourir.
+shinu	死ぬ	Rappel actif	SHI-NU (しぬ) : imagine une pile dont l’énergie tombe à zéro ; INOCHI (vie) s’arrête. Cache SHINU et retrouve le verbe « mourir ». Pour parler poliment du décès de quelqu’un, on emploie souvent NAKUNARU.
 nakunaru	亡くなる	Repère	NAKU (forme adverbiale de NAI, absent) + NARU (devenir) : quelqu'un n'est plus là. NAKUNARU est une façon plus douce de dire décéder.
 senkou	専攻する	Repère	SEN (spécialité) + KOU (étude approfondie ici) : un étudiant enferme tous ses cours dans une seule spécialité SENKOU.
 shuuryou	修了する	Repère	RYOU (achèvement dans ce mot) : contraste SHUURYOU, terminer une formation, et SOTSUGYOU, obtenir son diplôme. Rappelle le bloc SHUURYOU SURU.
@@ -38,8 +38,8 @@ mousu	申す	Rappel actif	MOUSU : REO TO MOUSHIMASU (je m'appelle Léo, humbleme
 kau	買う	Rappel actif	KAU : PAN O KAU (acheter du pain). Au konbini, imagine sortir ton portefeuille et complète PAN O ___. KATTA = j'ai acheté.
 morau	もらう	Rappel actif	MORAU : PRESENTO O MORAU (recevoir un cadeau). Imagine que le cadeau entre dans tes mains. Cache MORAU, puis complète PRESENTO O ___. AGERU donne à l'autre.
 naru	なる	Son-image	« Naruto devient Hokage » : NARU est le début de Naruto. Visualise sa transformation, le mot signifie devenir.
-iru	いる	Repère	Imagine un animal vivant dans une pièce : « IRU ». Retire l'animal, laisse la table : « ARU ». Cache les verbes et retrouve I pour l'être vivant, A pour l'objet.
-aru	ある	Repère	Imagine un objet en forme de A sur une table : ARU, il est là. À côté un animal, IRU. Rappelle A pour l'objet, I pour le vivant.
+iru	いる	Repère	I-RU (いる) : imagine un chat sous une table. NEKO GA IRU (il y a un chat). Cache IRU et retrouve-le. Dans la même scène, TSUKUE GA ARU (il y a une table) : vivant → IRU, objet → ARU.
+aru	ある	Repère	A-RU (ある) : imagine une clé sur une table. KAGI GA ARU (il y a une clé). Cache ARU et retrouve-le. Si c’est un chat, NEKO GA IRU. Négatif de ARU : NAI, sans ARU.
 yomu	読む	Son-image	« Yo, mon bouquin ! » Tu lis un livre géant qui t'interpelle : YO-M rappelle YOMU.
 tsukuru	作る	Rappel actif	TSUKURU : RYOURI O TSUKURU (préparer un plat), ROBOTTO O TSUKURU (fabriquer un robot). Cache le verbe et retrouve celui commun aux deux créations.
 tsukau	使う	Rappel actif	TSUKAU : PASOKON O TSUKAU (utiliser un ordinateur). Cache le verbe, complète PASOKON O ___ ; puis compare TSUKAERU (pouvoir utiliser).
@@ -62,7 +62,7 @@ hakaru	測る	Son-image	« À carreaux » : mesure une pièce sur du papier à c
 kuraberu	比べる	Repère	Compare deux colonnes sur lesquelles tu écris KURABERU. Rappelle le bloc FUTATSU O KURABERU (comparer deux choses), puis cache KURABERU et complète.
 houkoku	報告する	Repère	HOU (information) + KOKU (annoncer) : tu déposes un rapport au chef. HOUKOKU SURU.
 setsumei	説明する	Repère	SETSU (expliquer) + MEI (clair) : une idée obscure devient claire sur le tableau. SETSUMEI SURU = expliquer.
-junbi	準備する	Son-image	« Jean, bien préparé ! » Jean aligne méticuleusement ses affaires. JAN-BI rappelle JUNBI, préparer.
+junbi	準備する	Rappel actif	JUNBI SURU : demain tu pars en voyage ; tu prépares ta valise ce soir. RYOKOU NO JUNBI O SURU. JUNBI est la préparation. Cache JUNBI et retrouve « préparer le voyage ».
 hanashiau	話し合う	Repère	HANASHI (parler, forme de HANASU) + AU (ensemble/réciproquement ici) : deux personnes se parlent pour discuter ensemble.
 happyou	発表する	Rappel actif	HAPPYOU SURU : KEKKA O HAPPYOU SURU (présenter les résultats). Imagine ta prochaine présentation au laboratoire et retrouve le verbe dans KEKKA O ___.
 soudan	相談する	Son-image	« Soudain, un conseil ! » Tu vas demander conseil à quelqu'un quand un problème survient. SOU-DAN rappelle SOUDAN.
@@ -85,7 +85,7 @@ susumu	進む	Rappel actif	SUSUMU : MAE NI SUSUMU (avancer). Imagine un robot qu
 komaru	困る	Son-image	« Cauchemar » contient un son proche de KOMARU. Imagine être coincé dans un ascenseur et ne pas savoir quoi faire : KOMARU, être en difficulté.
 henkou	変更する	Repère	HEN (changer) + KOU (changer/remplacer) : un plan avant/après avec un élément remplacé. HENKOU SURU, modifier.
 tenken	点検する	Repère	TEN (point) + KEN (examiner) : tu inspectes chaque point d'une checklist. TENKEN SURU.
-koshou	故障する	Son-image	« Cochon » rappelle approximativement le son KOSHOU. Imagine un cochon assis sur ton robot, désormais en panne : KOSHOU SURU, tomber en panne.
+koshou	故障する	Rappel actif	KOSHOU SURU (故障する) : ton robot s’arrête avec un voyant d’erreur, il est en panne. ROBOTTO GA KOSHOU SHITA. Cache KOSHOU et complète la phrase. KOWASU, casser soi-même quelque chose, est différent.
 utsuru	映る	Repère	Rappelle le bloc GAMEN NI UTSURU (apparaître à l'écran) : cache UTSURU, puis complète. Compare UTSURU (image affichée) à MIRU (action de regarder).
 ganbaru	頑張る	Rappel actif	GANBARU : GANBATTE ! est l'encouragement que tu entends au sport (« courage ! »). Retrouve la forme du dictionnaire GANBARU et imagine faire ton maximum.
 wakaru	分かる	Repère	WAKA- comme WAKERU (séparer) : tu sépares un problème en morceaux et tu comprends enfin. WAKARU. Rappelle WAKATTA ! (j'ai compris !).
@@ -102,7 +102,7 @@ iu	言う	Repère	« IU » dans TO IU (qui s'appelle/dit) : imagine une bulle de
 dasu	出す	Repère	Le D de DASU reprend le D de DERU : DERU, je sors moi-même ; DASU, je fais sortir un objet. Rappelle GOMI O DASU (sortir les poubelles).
 yoyaku	予約する	Repère	YO (à l'avance) + YAKU (engagement/promesse) : tu réserves une place avant le voyage. YOYAKU SURU.
 seiri	整理する	Repère	SEI (ordonner) + RI (organisation) : chaque pièce de robot dans un compartiment étiqueté SEIRI. SEIRI SURU, organiser/trier.
-oku	置く	Son-image	« Au cou ! » Un collier si lourd que tu dois le poser sur la table au lieu de le mettre au cou. O-KU rappelle « au cou ».
+oku	置く	Rappel actif	O-KU (おく) : pose ta clé sur la table. KAGI O TSUKUE NI OKU. Cache OKU, prends la clé et repose-la en retrouvant le mot. Ne confonds pas OKIRU, se lever.
 tetsudau	手伝う	Repère	TE (main) est un début utile : imagine une main qui vient soutenir la tienne. Rappelle TETSUDAU avec SHIGOTO O TETSUDAU (aider au travail), en cachant le verbe.
 okureru	遅れる	Rappel actif	OKURERU : JUGYOU NI OKURERU (être en retard en cours). Imagine t'excuser avec OKURETE SUMIMASEN (désolé du retard) ; retrouve OKURERU.
 matsu	待つ	Rappel actif	MATSU : CHOTTO MATTE (attends un peu). Imagine un coéquipier qui te demande d'attendre, puis retrouve la forme MATSU à partir de MATTE.
@@ -110,17 +110,17 @@ nigeru	逃げる	Son-image	« Ni guerre ! » Un personnage s'enfuit pour éviter
 noru	乗る	Son-image	« Nord ! » Tu montes dans un train vers le Nord. NOR rappelle NORU, monter dans un véhicule.
 aruku	歩く	Rappel actif	ARUKU : EKI MADE ARUKU (marcher jusqu'à la gare). Imagine faire ce trajet à pied et complète EKI MADE ___.
 oriru	降りる	Rappel actif	ORIRU : DENSHA O ORIRU (descendre du train). Imagine sortir à Tsukuba et complète DENSHA O ___. NORU, monter dans le train.
-akeru	開ける	Son-image	« À quelle heure on ouvre ? » Tu attends devant un magasin fermé en regardant l'horloge. A-KE-RU rappelle approximativement « à quelle heure ».
+akeru	開ける	Repère	A-KÉ-RU (あける) : imagine ta main qui ouvre la porte. DOA O AKERU. La porte s’ouvre toute seule : DOA GA AKU. Cache AKERU, puis retrouve « j’ouvre la porte » ; l’opposé est SHIMERU (fermer).
 yasumu	休む	Rappel actif	YASUMU : YASUMI signifie repos ou congé. Imagine ta journée de repos et retrouve YASUMU. KYOU WA YASUMU (aujourd'hui je me repose / je prends congé).
 chuui	注意する	Repère	CHUU (porter/diriger son attention) + I (esprit/intention) : un panneau Attention ! CHUUI SURU.
 hanasu	話す	Rappel actif	HANASU : NIHONGO O HANASU (parler japonais). Imagine parler avec tes collègues et retrouve le verbe dans NIHONGO O ___. HANASHI, conversation/récit, appartient à la même famille.
-tasukeru	助ける	Son-image	« Tas de secours ! » Un sauveteur surgit d'un tas de matériel de secours : TA-SU-KE rappelle TASUKERU.
+tasukeru	助ける	Rappel actif	TA-SU-KE-RU (たすける) : imagine un ami encerclé par des cartons trop lourds et toi qui viens l’aider. TOMODACHI O TASUKERU. Cache TASUKERU et demande-toi quel verbe signifie porter secours.
 tanoshimu	楽しむ	Repère	TANOSHII (agréable/amusant) et TANOSHIMU (profiter/s'amuser) partagent TANOSHI. Imagine un match TANOSHII que tu apprécies.
 tsukeru	つける	Rappel actif	DENKI O TSUKERU (allumer la lumière). Cache TSUKERU puis complète DENKI O ___ ; inverse avec DENKI O KESU (éteindre). TSUKERU s'utilise aussi pour attacher.
 tsukareru	疲れる	Rappel actif	TSUKARERU : après le volley tu dis TSUKARETA ! (« je suis fatigué »). Pars de ce mot entendu dans la vie, puis retrouve TSUKARERU.
 korobu	転ぶ	Son-image	« Corbeau ! » Tu trébuches sur un corbeau et tombes. KO-RO-B rappelle le mot corbeau.
-taoreru	倒れる	Son-image	« Ta tour ! » Une tour entière s'écroule devant toi. TA-O-R rappelle approximativement TAORERU.
-sawaru	触る	Son-image	« Ça va, roue ? » Tu touches une roue de vélo pour vérifier qu'elle tourne. SA-WA-RU rappelle « ça va, roue ».
+taoreru	倒れる	Repère	TAORERU (たおれる) : imagine un arbre debout qui tombe d’un seul bloc. KI GA TAORERU. Cache le verbe ; à distinguer de KOROBU, trébucher ou tomber en marchant.
+sawaru	触る	Rappel actif	SA-WA-RU : pose doucement ta main sur un objet pour le toucher. TE DE SAWARU. Cache SAWARU puis fais le geste et rappelle le mot.
 shimeru	閉める	Rappel actif	SHIMERU : DOA O SHIMERU (fermer la porte). Retrouve le verbe dans DOA O ___ ; AKERU, ouvrir. SHIMARU, la porte se ferme.
 kesu	消す	Rappel actif	KESU : DENKI O KESU (éteindre la lumière), MOJI O KESU (effacer des lettres). Cache KESU et retrouve le mot commun aux deux actions.
 suu	吸う	Son-image	« Souuu » : aspire par une paille gigantesque en imaginant ce son. SUU, aspirer/fumer.
@@ -148,18 +148,18 @@ oshaberi	おしゃべりする	Repère	SHABERU (bavarder) → OSHABERI (bavardag
 erabu	選ぶ	Rappel actif	ERABU : HITOTSU ERABU (en choisir un). Trois objets sont devant toi : choisis-en un. Cache le verbe après avoir dit HITOTSU ERABU.
 wasureru	忘れる	Rappel actif	WASURERU : WASURETA ! (« j'ai oublié ! »). Imagine tes clés laissées au labo ; retrouve la forme du dictionnaire à partir de ce cri.
 otosu	落とす	Rappel actif	OTOSU : SAIFU O OTOSU (faire tomber/perdre son portefeuille). Imagine le portefeuille tombant de ta poche et complète SAIFU O ___ sans regarder.
-hiraku	開く	Rappel actif	HIRAKU : HON O HIRAKU (ouvrir un livre). Ouvre ton livre et retrouve HON O ___. AKERU convient notamment à une porte ou une fenêtre.
+hiraku	開く	Repère	HI-RA-KU (ひらく) : imagine les deux pages d’un livre qui s’écartent. HON O HIRAKU (ouvrir un livre). Pour une porte qu’on déverrouille ou ouvre, DOA O AKERU. Cache HIRAKU et retrouve le verbe en ouvrant un livre.
 torikaeru	取り替える	Repère	TORI (prendre, de TORU) + KAERU (changer/remplacer dans ce composé) : prends l'ancienne pile et remplace-la par une neuve.
 arau	洗う	Rappel actif	ARAU : TE O ARAU (se laver les mains). Quand tu te laves les mains, rappelle TE O ___ sans aide. HA O MIGAKU, se brosser les dents.
 tsutsumu	包む	Son-image	« Tout sous mousse » : tu emballes un robot entièrement sous de la mousse protectrice. TSU-TSU-MU rappelle « tout sous mousse ».
-harau	払う	Son-image	« À raquer ! » On te demande de payer une facture absurde et tu dois raquer. A-RA rappelle HARAU.
+harau	払う	Rappel actif	HA-RA-U : imagine que tu passes ta carte bancaire à la caisse et que la facture disparaît. OKANE O HARAU (payer de l’argent). Cache HARAU et retrouve-le.
 kariru	借りる	Rappel actif	KARIRU : HON O KARIRU (emprunter un livre). Le livre vient vers toi. Complète HON O ___ ; KASU, prêter ; KAESU, rendre.
-kasu	貸す	Son-image	« Casse pas ! » Tu prêtes ton outil en demandant de ne pas le casser. KA-S rappelle KASU, prêter (pas casser en japonais).
+kasu	貸す	Repère	KA-SU : tu prêtes ta clé à un ami, elle quitte ta main. KAGI O KASU. KARI-RU : tu empruntes sa clé. Cache les deux mots et retrouve celui correspondant à chaque flèche.
 kaesu	返す	Repère	KAE- dans KAERU (rentrer/revenir) et KAESU (rendre). Imagine un livre qui retourne chez son propriétaire : KAESU.
 todoku	届く	Son-image	« Ton doc ! » Ton document arrive enfin dans ta boîte aux lettres. TO-DO-K rappelle TODOKU.
 todokeru	届ける	Repère	TODO- comme TODOKU (arriver) : TODOKERU, le livreur fait arriver le document ; TODOKU, le document arrive.
 maniau	間に合う	Repère	MANIAU : MA (intervalle/temps) + NI + AU (convenir). JIKAN NI MANIAU, être à temps. Imagine les portes du train qui se ferment juste après toi.
-ukabu	浮かぶ	Son-image	« Où, cabane ? » Une cabane flotte sur l'eau. U-KA-B rappelle UKABU ; une idée peut aussi surgir à l'esprit.
+ukabu	浮かぶ	Repère	UKABU : imagine une feuille qui flotte sur l’eau, puis une idée qui surgit dans ta tête. IDEA GA UKABU. Cache UKABU et retrouve les deux sens : flotter, venir à l’esprit.
 ukaberu	浮かべる	Repère	UKA- comme UKABU (flotter) : UKABERU, faire flotter un bateau ; UKABU, le bateau flotte. Imagine la main qui le met à l'eau.
 mazeru	混ぜる	Rappel actif	MAZERU : TAMAGO O MAZERU (mélanger les œufs). Imagine préparer une omelette et compléter TAMAGO O ___ en remuant.
 yaku	焼く	Son-image	Un YAK (animal) fait griller des légumes au barbecue : YAK-U, griller/cuire.
@@ -170,7 +170,7 @@ okiru	起きる	Son-image	« OK, debout ! » Ton réveil crie OK jusqu'à ce que
 tateru_build	建てる	Repère	TATERU : IE O TATERU (construire une maison). Même son que 立てる (dresser) ; imagine la structure d'une maison qui s'élève. Ici le kanji est 建.
 mieru	見える	Repère	MI (voir, comme MIRU) + ERU : la montagne est visible depuis ta fenêtre. MIRU, tu regardes ; MIERU, elle est visible.
 chigau	違う	Rappel actif	CHIGAU ! est la réaction « ce n'est pas ça ! ». Imagine essayer le mauvais connecteur, dire CHIGAU ! puis retrouve ce mot à partir de « différent ».
-kangaeru	考える	Son-image	« Quand ? Gare ? » Tu réfléchis à quelle gare choisir et quand partir. KAN-GA rappelle KANGAERU.
+kangaeru	考える	Rappel actif	KAN-GA-E-RU : tu te demandes quelle solution choisir. HOUHOU O KANGAERU (réfléchir à une méthode). Cache KANGAERU et retrouve le mot. OMOU, penser / avoir une opinion, est différent.
 shiru	知る	Rappel actif	SHIRU : SHITTE IRU (je sais déjà). Retrouve SHIRU, le verbe qui signifie apprendre une information ; SHITTE IRU, la connaître.
 au	会う	Son-image	« Au rendez-vous ! » Tu vas AU café rencontrer un ami. AU rappelle AU, rencontrer.
 kimeru	決める	Rappel actif	KIMERU : JIKAN O KIMERU (fixer l'heure). Pour organiser le volley, retrouve JIKAN O ___. KIMARU : l'heure est fixée.
@@ -178,7 +178,7 @@ kimaru	決まる	Repère	KI-MA comme KIMERU (décider) : KIMARU, l'heure se fixe
 ireru	入れる	Repère	I- comme dans IRIGUCHI (entrée) : tu mets un livre dedans. Rappelle HON O IRERU (insérer le livre). HAIRU = entrer soi-même.
 tsuku_arrive	着く	Son-image	« Tsukuba ! » Ton train arrive à Tsukuba ; TSUKU est le début du nom TSUKUBA, arriver.
 suwaru	座る	Rappel actif	SUWARU : ISU NI SUWARU (s'asseoir sur une chaise). Cache SUWARU et complète ISU NI ___ ; opposition TATSU, se lever.
-ageru	あげる	Son-image	« À Gérard ! » Offre un énorme cadeau à Gérard : A-GE-R rappelle AGERU, donner à quelqu'un.
+ageru	あげる	Repère	A-GE-RU : imagine que le cadeau monte de ta main vers la main de ton ami. PRESENTO O AGERU. KURERU : le cadeau vient vers toi. MORAU : tu le reçois.
 kureru	くれる	Rappel actif	KURERU : TOMODACHI GA KURERU (un ami me donne quelque chose). Le début KURE rappelle KURU (venir vers moi, association et non étymologie). Retrouve le mot quand le cadeau vient vers toi.
 agaru	上がる	Repère	AGARU : NEDAN GA AGARU (le prix augmente). A comme ascension ; imagine la courbe vers le haut. SAGARU : elle descend.
 sagaru	下がる	Repère	SAGARU : NEDAN GA SAGARU (le prix baisse). S comme s'abaisser ; retrouve SAGARU face à une courbe descendante. AGARU, monter.
@@ -219,3 +219,4 @@ furikaeru	振り返る	Rappel actif	FURIKAERU contient KAERU, l’idée de retou
 sasu	差す	Rappel actif	KASA O SASU : imagine que tu tiens le parapluie ouvert sous la pluie, puis retrouve SASU avec KASA O ___.
 sameru	冷める	Rappel actif	SAMERU : pense au thé chaud que tu oublies sur la table ; il devient froid. SAMASU : faire refroidir.
 samasu	冷ます	Rappel actif	SAMASU : tu souffles sur une soupe pour la refroidir. SAMERU : elle refroidit. Imagine la vapeur qui disparaît.
+aku	開く	Repère	A-KU (あく) : imagine la porte automatique qui s’ouvre sans que tu la touches. DOA GA AKU. Si tu ouvres la porte toi-même : DOA O AKERU. Cache les mots et rappelle chaque action.

@@ -553,7 +553,7 @@ export const DISCOVERY={
   },
   "iru": {
     "id": "iru",
-    "frequence": "1",
+    "frequence": "0",
     "contexte": "Quotidien",
     "difficulte": "N5",
     "exemple": "友達がいる。",
@@ -1198,5 +1198,13 @@ export const DISCOVERY={
     "difficulte": "N4",
     "exemple": "来年結婚する。",
     "traduction": "Se marier l’an prochain."
+  },
+  "aku": {
+    "id": "aku",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N5",
+    "exemple": "ドアが開く。",
+    "traduction": "La porte s’ouvre."
   }
 };

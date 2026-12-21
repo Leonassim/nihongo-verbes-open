@@ -1,5 +1,5 @@
-const prefix="nihongo-open-"+self.registration.scope+"-",CACHE=prefix+"v5";
-const assets=["./","index.html","study.html","study.css","study.mjs","engine.mjs","progress.mjs","dashboard.mjs","kanji.mjs","kanji-data.mjs","writing.mjs","learning.mjs","program.mjs","adaptive.mjs","discovery-data.mjs","senses.mjs","retention.mjs","guided.mjs","mnemos.mjs","catalogue.mjs","git-progress.mjs","pairing.mjs","manifest.webmanifest","icon-192.png","icon-512.png"].map(p=>new URL(p,self.registration.scope).href);
+const prefix="nihongo-open-"+self.registration.scope+"-",CACHE=prefix+"v6";
+const assets=["./","index.html","study.html","study.css","study.mjs","engine.mjs","progress.mjs","dashboard.mjs","kanji.mjs","kanji-data.mjs","writing.mjs","learning.mjs","program.mjs","insights.mjs","adaptive.mjs","discovery-data.mjs","senses.mjs","retention.mjs","guided.mjs","mnemos.mjs","catalogue.mjs","git-progress.mjs","pairing.mjs","manifest.webmanifest","icon-192.png","icon-512.png"].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(assets);await self.skipWaiting()})()));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(prefix)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||!assets.includes(e.request.url))return;e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(e.request.url)||fetch(e.request)})())});

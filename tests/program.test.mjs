@@ -5,7 +5,7 @@ import {CATALOGUE} from "../docs/catalogue.mjs";
 import {DISCOVERY} from "../docs/discovery-data.mjs";
 import {selected,inProgram,enabled,known,declare} from "../docs/program.mjs";
 import {conjugate,allowed,choose,chooseOptimized} from "../docs/engine.mjs";
-import {newLearning,personalVerbs,introduce,addCatalogue,bulkMastery,vocabularyQuestions,todayVerbs,captureLearning,mergeLearning,pendingLearning,discoveries} from "../docs/learning.mjs";
+import {newLearning,personalVerbs,introduce,addCatalogue,bulkMastery,masteryStates,editMastery,vocabularyQuestions,todayVerbs,captureLearning,mergeLearning,pendingLearning,discoveries} from "../docs/learning.mjs";
 test("selection and mastery remain independent of answer history",()=>{
  const learning=newLearning(),v=CATALOGUE.find(v=>v.id==="hataraku");
  assert.equal(selected(CATALOGUE,DISCOVERY,"beginner").length,100);
@@ -88,4 +88,18 @@ test("bulk mastery adds only selected verbs without fake history or discoveries"
  captureLearning(a,records,10);mergeLearning(b,other,pendingLearning(records));assert.deepEqual(a.mastery,b.mastery);assert.deepEqual(a.added,b.added);
  assert.deepEqual(bulkMastery(a,CATALOGUE,ids,["te"],false,allowed),{words:3,changed:3});
  assert.equal(a.mastery["hiraku|te"],false);assert.equal(a.mastery["hiraku|masu"],true);assert.equal(a.added.hiraku,true);
+});
+
+test("mastery editor exposes mixed states and changes only edited skills",()=>{
+ const a=newLearning(),ids=["hiraku","sasou"];
+ bulkMastery(a,CATALOGUE,ids,["masu"],true,allowed);
+ bulkMastery(a,CATALOGUE,["hiraku"],["te"],true,allowed);
+ let states=masteryStates(a,CATALOGUE,ids,allowed);
+ assert.equal(states.te,null);assert.equal(states.masu,true);assert.equal(states.nai,false);
+ assert.equal(masteryStates(a,CATALOGUE,["aru"],allowed).pot,undefined);
+ assert.deepEqual(editMastery(a,CATALOGUE,ids,{masu:false,nai:true,te:null},allowed),{words:2,changed:4});
+ states=masteryStates(a,CATALOGUE,ids,allowed);assert.equal(states.te,null);assert.equal(states.masu,false);assert.equal(states.nai,true);
+ assert.equal(a.mastery["hiraku|te"],true);assert.equal(a.mastery["sasou|te"],undefined);
+ assert.deepEqual(a.introduced,{});assert.deepEqual(a.reviews,{});
+ assert.deepEqual(Object.keys(a.added).sort(),ids);
 });

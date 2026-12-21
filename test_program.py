@@ -87,6 +87,28 @@ class ProgramTests(unittest.TestCase):
             self.assertFalse(trainer.enabled(trainer.verbs["hiraku"],"masu"))
             self.assertTrue(trainer.learning["added"]["hiraku"])
 
+    def test_mastery_editor_preserves_mixed_skills(self):
+        with tempfile.TemporaryDirectory() as temp:
+            trainer=Trainer(Path(temp)/"progress.json")
+            ids=["hiraku","sasou"]
+            trainer.bulk_mastery(ids,["masu"],True)
+            trainer.bulk_mastery(["hiraku"],["te"],True)
+            states=trainer.mastery_states(ids)
+            self.assertIsNone(states["te"])
+            self.assertIs(states["masu"],True)
+            self.assertIs(states["nai"],False)
+            self.assertNotIn("pot",trainer.mastery_states(["aru"]))
+            self.assertEqual(trainer.edit_mastery(ids,{"masu":False,"nai":True,"te":None}),(2,4))
+            states=trainer.mastery_states(ids)
+            self.assertIsNone(states["te"])
+            self.assertIs(states["masu"],False)
+            self.assertIs(states["nai"],True)
+            self.assertIs(trainer.learning["mastery"]["hiraku|te"],True)
+            self.assertNotIn("sasou|te",trainer.learning["mastery"])
+            self.assertEqual(trainer.state["stats"],{})
+            self.assertEqual(trainer.learning["introduced"],{})
+            self.assertEqual(set(trainer.learning["added"]),set(ids))
+
     def test_records_merge_independently_and_reactivation(self):
         l={"limit":3,"priority":[],"introduced":{},"reviews":{},"mastery":{"a|te":True},"program":{"preset":"all","forms":["te"],"levels":[]}}
         records={};learning_sync.capture(l,records,10)

@@ -258,3 +258,5 @@ button.kanji-tap{min-height:0;touch-action:manipulation}
 @media(max-width:480px){.learning-tiles{grid-template-columns:1fr}.daily-tile .today-list{grid-template-columns:1fr}.today-word{display:flex;justify-content:space-between;gap:10px;align-items:center}.today-word small{text-align:right}}
 
 #bulk-dialog{width:min(570px,calc(100vw - 24px));max-height:90dvh;overflow:auto}#bulk-dialog .scope-info{margin:0}#bulk-dialog .forms label{font-size:.88rem} .bank-tools label:has(#bank-level){min-width:82px}
+
+.bank-selectable{cursor:pointer}#bulk-forms .mixed-skill{color:var(--muted)}#bulk-forms .mixed-skill::after{content:"mixte";font-size:.7rem;color:var(--muted)}

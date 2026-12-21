@@ -102,7 +102,7 @@ try{
  assert.match(await page.locator("#bulk-title").textContent(),/2 verbes/);
  await page.locator("#bulk-none").click();
  for(const t of ["dict","masu","te","fr_ja","ja_fr"])await page.locator('#bulk-forms input[value="'+t+'"]').check();
- assert.equal(await page.locator("#bulk-count").textContent(),"10 compétences sélectionnées");
+ assert.equal(await page.locator("#bulk-count").textContent(),"10 compétence(s) à modifier");
  await page.locator("#bulk-apply").click();
  await page.waitForFunction(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["tateru_build|te"]===true);
  await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
@@ -113,11 +113,32 @@ try{
  await page.locator("#bank-personal").click();
  await page.locator('input[data-verb="tateru_build"]').check();
  await page.locator("#bank-mastery-selected").click();
- await page.locator("#bulk-none").click();
- await page.locator('#bulk-forms input[value="te"]').check();
- await page.locator("#bulk-reactivate").click();
+ assert.equal(await page.locator('#bulk-forms input[value="te"]').isChecked(),true);
+ await page.locator('#bulk-forms input[value="te"]').uncheck();
+ await page.locator("#bulk-apply").click();
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["tateru_build|te"]),false);
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["tateru_build|masu"]),true);
+ // Editing a mixed selection must preserve untouched differences.
+ await page.locator('input[data-verb="tateru_build"]').check();
+ await page.locator("#search").fill("hiraku");
+ await page.locator('input[data-verb="hiraku"]').check();
+ await page.locator("#bank-mastery-selected").click();
+ assert.equal(await page.locator('#bulk-forms input[value="te"]').evaluate(el=>el.indeterminate),true);
+ assert.equal(await page.locator('#bulk-forms input[value="masu"]').isChecked(),true);
+ await page.locator('#bulk-forms input[value="nai"]').check();
+ await page.locator("#bulk-apply").click();
+ const mastery=await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery);
+ assert.equal(mastery["hiraku|te"],true);assert.equal(mastery["tateru_build|te"],false);
+ assert.equal(mastery["hiraku|nai"],true);assert.equal(mastery["tateru_build|nai"],true);
+ // All N5 results in one click, no mutation until saving.
+ await page.locator("#bank-catalogue").click();
+ await page.locator("#search").fill("");
+ await page.locator("#bank-level").selectOption("N5");
+ const n5count=await page.locator("#verb-list .bank-item").count();assert.ok(n5count>20);
+ await page.locator("#bank-select-all").click();
+ assert.equal(await page.locator("#verb-list input:checked").count(),n5count);
+ assert.equal(await page.locator("#bank-mastery-selected").textContent(),"Maîtrise ("+n5count+")");
+ await page.locator("#bank-clear").click();
  // Display settings: no French hint except explicit French mode, and never for JP → FR.
  const displayContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  const displayPage=await displayContext.newPage();displayPage.on("pageerror",e=>errors.push(e.message));

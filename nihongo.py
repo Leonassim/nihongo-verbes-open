@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.8.0-open-beta"
+APP_VERSION = "5.8.1-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -727,26 +727,40 @@ class Trainer:
         self.save()
         return len(selected)
 
-    def bulk_mastery(self, ids, targets, value=True):
-        """Add a batch to the personal deck and change only selected skills."""
-        targets=set(targets)&(set(QUESTION_LABELS)-{"group"})
+    def mastery_states(self, ids):
+        """True/False when a skill agrees across the selection; None when mixed."""
+        ids=set(ids);words=[v for v in self.verbs.values() if v.id in ids]
+        records=self.learning.get("mastery",{})
+        result={}
+        for t in QUESTION_LABELS:
+            if t=="group":continue
+            values={bool(records.get(v.id+"|"+t,False)) for v in words if allowed(v,t)}
+            if values:result[t]=next(iter(values)) if len(values)==1 else None
+        return result
+
+    def edit_mastery(self, ids, changes):
+        """Apply only explicitly edited skills, retaining all untouched mixed states."""
+        changes={t:value for t,value in changes.items() if t in QUESTION_LABELS and t!="group" and isinstance(value,bool)}
         ids=set(ids)
-        words=[v for v in self.verbs.values() if v.id in ids and any(allowed(v,t) for t in targets)]
+        words=[v for v in self.verbs.values() if v.id in ids and any(allowed(v,t) for t in changes)]
         if not words:return 0,0
         records=self.learning.setdefault("mastery",{})
         changed=0
-        if value:
+        selected={v.id for v in words if any(value and allowed(v,t) for t,value in changes.items())}
+        if selected:
             added=self.learning.setdefault("added",{})
-            selected={v.id for v in words}
             for ident in selected:added[ident]=True
             self.learning["priority"]=[ident for ident in self.learning["priority"] if ident not in selected]
         for v in words:
-            for t in targets:
+            for t,value in changes.items():
                 key=v.id+"|"+t
-                if allowed(v,t) and bool(records.get(key,False))!=bool(value):
-                    records[key]=bool(value);changed+=1
+                if allowed(v,t) and bool(records.get(key,False))!=value:
+                    records[key]=value;changed+=1
         self.save()
         return len(words),changed
+
+    def bulk_mastery(self, ids, targets, value=True):
+        return self.edit_mastery(ids,{t:bool(value) for t in targets})
 
     def enabled(self,v,t):
         return program.enabled(self.learning,v,t)
@@ -2676,7 +2690,7 @@ def main():
             visible[:]=[row[0] for row in entries]
             n_add=len(checked&eligible)
             add_selected.configure(text=f"Ajouter ({n_add})",state="normal" if n_add else "disabled")
-            mastery_selected.configure(text=f"Maîtrise ({len(checked)})",state="normal" if checked else "disabled")
+            update_mastery_button()
             select_all.configure(state="normal" if any(i not in checked for i in visible) else "disabled")
             clear_checks.configure(state="normal" if checked else "disabled")
             forms=[t for t in (trainer.learning.get("program") or {}).get("forms",FORMS) if t in FORMS and t!="group"]
@@ -2696,6 +2710,7 @@ def main():
                 tree.insert("","end",iid=ident,values=values,tags=(tag,) if tag else ())
             displayed=entries
             if previous and tree.exists(previous[0]):tree.selection_set(previous[0])
+            update_mastery_button()
             tree.xview_moveto(x);tree.yview_moveto(y)
         sort_state=sortable_headers(tree,cols,headings,"romaji",refresh)
         def check_row(event):
@@ -2715,44 +2730,67 @@ def main():
             added_label.configure(text=f"{n} verbe(s) ajouté(s)")
             if n:root.after(100,start_cloud)
 
-        def batch_dialog():
-            ids=set(checked)
+        def chosen_ids():
+            return set(checked) or set(tree.selection())
+        def update_mastery_button(_event=None):
+            n=len(chosen_ids())
+            mastery_selected.configure(text=f"Maîtrise ({n})",state="normal" if n else "disabled")
+        tree.bind("<<TreeviewSelect>>",update_mastery_button,add="+")
+
+        def batch_dialog(ids=None):
+            ids=set(ids) if ids is not None else chosen_ids()
             if not ids:return
             words=[v for v in trainer.verbs.values() if v.id in ids]
-            pop=popup("Maîtrise groupée",BG)
+            initial=trainer.mastery_states(ids)
+            pop=popup("Modifier la maîtrise",BG)
             pop.grab_set()
             panel=frame(pop);panel.pack(fill="both",expand=True,padx=18,pady=12)
-            label(panel,f"{len(words)} verbes sélectionnés",size=17,bold=True).pack(anchor="w")
+            label(panel,f"{len(words)} verbe(s) sélectionné(s)",size=17,bold=True).pack(anchor="w")
             names=", ".join(roman_title(v.romaji) for v in words[:7])+("…" if len(words)>7 else "")
             label(panel,names,size=10,color=MUTED,wraplength=500,justify="left").pack(anchor="w",pady=(0,8))
-            label(panel,"Quelles compétences connais-tu déjà ?",bold=True).pack(anchor="w")
+            label(panel,"Cochée = ne plus réviser",bold=True).pack(anchor="w")
             keys=[*VOCAB,*[t for t in FORMS if t!="group"]]
             names={**FORMS,"fr_ja":"Français → japonais","ja_fr":"Japonais → français"}
-            choices={t:tk.BooleanVar(value=t in (*VOCAB,"dict")) for t in keys}
+            choices={t:tk.BooleanVar(value=initial.get(t) is True) for t in keys}
+            controls={};changes={}
+            def set_skill(t,value):
+                if t not in initial:return
+                if value is initial[t]:changes.pop(t,None)
+                else:changes[t]=value
+                choices[t].set(value)
+                controls[t].state(["!alternate"])
+                controls[t].configure(text=names[t])
+            def on_toggle(t):
+                # A mixed box first becomes checked, then behaves as an ordinary checkbox.
+                value=True if initial.get(t) is None and t not in changes else bool(choices[t].get())
+                set_skill(t,value);update()
+            def choose_keys(targets,value):
+                for t in targets:set_skill(t,value)
+                update()
             row=frame(panel);row.pack(fill="x",pady=5)
-            def choose_keys(keys):
-                for t,var in choices.items():var.set(t in keys)
-            for name,targets in (("Vocabulaire",VOCAB),("Bases",(*CORE,*VOCAB)),("Tout",keys),("Aucune",())):
-                button(row,name,lambda ts=targets:choose_keys(ts)).pack(side="left",padx=(0,4))
+            for name,targets,value in (("Vocabulaire",VOCAB,True),("Bases",(*CORE,*VOCAB),True),("Tout maîtriser",keys,True),("Tout réviser",keys,False)):
+                button(row,name,lambda ts=targets,v=value:choose_keys(ts,v)).pack(side="left",padx=(0,4))
             grid=frame(panel);grid.pack(fill="x")
-            for i,t in enumerate(keys):check(grid,names[t],choices[t]).grid(row=i//2,column=i%2,sticky="w",padx=(0,10))
+            for i,t in enumerate(keys):
+                w=check(grid,names[t]+(" · Mixte" if t in initial and initial[t] is None else ""),choices[t],command=lambda t=t:on_toggle(t))
+                controls[t]=w;w.grid(row=i//2,column=i%2,sticky="w",padx=(0,10))
+                if t not in initial:w.state(["disabled"])
+                elif initial[t] is None:w.state(["alternate"])
             info=label(panel,"",size=10,color=MUTED);info.pack(anchor="w",pady=5)
-            def chosen():return [t for t,var in choices.items() if var.get()]
-            def update(*_):
-                n=sum(allowed(v,t) for v in words for t in chosen())
-                info.configure(text=f"{n} compétences sélectionnées · aucune réponse fictive")
-                apply_master.configure(state="normal" if n else "disabled")
-                reactivate.configure(state="normal" if n else "disabled")
-            def apply(value):
-                n,changed=trainer.bulk_mastery(ids,chosen(),value)
+            def update():
+                n=sum(allowed(v,t) and bool(trainer.learning.get("mastery",{}).get(v.id+"|"+t))!=value for v in words for t,value in changes.items())
+                info.configure(text=f"{n} compétence(s) à modifier")
+                apply_master.configure(state="normal" if changes else "disabled")
+            def apply():
+                n,changed=trainer.edit_mastery(ids,changes)
                 checked.clear();pop.destroy();refresh()
-                added_label.configure(text=f"{n} verbes · {changed} compétences "+("maîtrisées" if value else "réactivées"))
+                added_label.configure(text=f"{n} verbes · {changed} compétences modifiées")
                 root.after(100,start_cloud)
-            label(panel,"Les verbes validés rejoignent ton deck sans utiliser le quota du jour.",size=10,color=MUTED,wraplength=500,justify="left").pack(anchor="w")
+            label(panel,"Mixte : certains verbes seulement. Les cases non modifiées restent intactes.",size=10,color=MUTED,wraplength=500,justify="left").pack(anchor="w")
+            label(panel,"Seules les exclusions déclarées sont affichées ; les réussites restent conservées.",size=10,color=MUTED,wraplength=500,justify="left").pack(anchor="w")
             row=frame(panel);row.pack(fill="x",pady=6)
-            reactivate=button(row,"Réactiver",lambda:apply(False));reactivate.pack(side="left")
-            apply_master=button(row,"Valider comme maîtrisées",lambda:apply(True),True);apply_master.pack(side="right")
-            for var in choices.values():var.trace_add("write",update)
+            button(row,"Annuler",pop.destroy).pack(side="left")
+            apply_master=button(row,"Enregistrer",apply,True);apply_master.pack(side="right")
             update();pop.bind("<Escape>",lambda e:pop.destroy())
 
         def selected():
@@ -2786,11 +2824,9 @@ def main():
             def mastery_status():
                 active=[QUESTION_LABELS[t] for t in targets if trainer.learning.get("mastery",{}).get(v.id+"|"+t)]
                 status.configure(text="Déclarées maîtrisées : "+" · ".join(active) if active else "Aucune compétence déclarée maîtrisée.")
-            def set_mastery(value):
-                if value and not messagebox.askyesno("Tout maîtrisé","Déclarer le vocabulaire et toutes les formes de ce verbe maîtrisés ?",parent=pop):return
-                trainer.declare([v],targets,value);mastery_status();refresh();root.after(100,start_cloud)
-            button(mastery,"Tout maîtrisé",lambda:set_mastery(True)).pack(side="left")
-            button(mastery,"Réactiver ce verbe",lambda:set_mastery(False)).pack(side="left",padx=5)
+            def edit_skills():
+                pop.destroy();batch_dialog([v.id])
+            button(mastery,"Modifier la maîtrise",edit_skills).pack(side="left")
             mastery_status()
             extra=extra_senses(v)
             if extra:

@@ -15,20 +15,31 @@ export function addCatalogue(learning,verbs,ids,personalIds=[],programIds=[]){
  learning.added??={};for(const id of added)learning.added[id]=true;
  learning.priority=learning.priority.filter(id=>!added.includes(id));return added.length;
 }
-export function bulkMastery(learning,verbs,ids,targets,value,allowed){
- const picked=new Set(ids),skills=[...new Set(targets)].filter(t=>t!=="group"&&Object.hasOwn(FORMS,t)),words=verbs.filter(v=>picked.has(v.id)&&skills.some(t=>allowed(v,t)));
+export function masteryStates(learning,verbs,ids,allowed){
+ const picked=new Set(ids),words=verbs.filter(v=>picked.has(v.id)),result={};
+ for(const t of Object.keys(FORMS).filter(t=>t!=="group")){
+  const values=new Set(words.filter(v=>allowed(v,t)).map(v=>Boolean(learning.mastery?.[v.id+"|"+t])));
+  if(values.size)result[t]=values.size===1?[...values][0]:null;
+ }
+ return result;
+}
+export function editMastery(learning,verbs,ids,changes,allowed){
+ const picked=new Set(ids),skills=Object.entries(changes).filter(([t,v])=>t!=="group"&&Object.hasOwn(FORMS,t)&&typeof v==="boolean"),words=verbs.filter(v=>picked.has(v.id)&&skills.some(([t])=>allowed(v,t)));
  if(!words.length)return {words:0,changed:0};
- if(value){
-  learning.added??={};const selected=new Set(words.map(v=>v.id));
-  for(const id of selected)learning.added[id]=true;
+ const selected=new Set(words.filter(v=>skills.some(([t,value])=>value&&allowed(v,t))).map(v=>v.id));
+ if(selected.size){
+  learning.added??={};for(const id of selected)learning.added[id]=true;
   learning.priority=learning.priority.filter(id=>!selected.has(id));
  }
  learning.mastery??={};let changed=0;
- for(const v of words)for(const t of skills){
+ for(const v of words)for(const [t,value] of skills){
   const key=v.id+"|"+t;
-  if(allowed(v,t)&&Boolean(learning.mastery[key])!==Boolean(value)){learning.mastery[key]=Boolean(value);changed++}
+  if(allowed(v,t)&&Boolean(learning.mastery[key])!==value){learning.mastery[key]=value;changed++}
  }
  return {words:words.length,changed};
+}
+export function bulkMastery(learning,verbs,ids,targets,value,allowed){
+ return editMastery(learning,verbs,ids,Object.fromEntries(targets.map(t=>[t,Boolean(value)])),allowed);
 }
 export const todayVerbs=(learning,verbs,day=localDay())=>Object.keys(learning.introduced).filter(id=>learning.introduced[id]===day).map(id=>verbs.find(v=>v.id===id)).filter(Boolean);
 export function discoveries(learning,verbs,stats,metadata,day=localDay(),limit=learning.limit){

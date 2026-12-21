@@ -6,6 +6,10 @@ import learning_sync
 import program
 
 class ProgramTests(unittest.TestCase):
+    def test_web_entrypoints_match(self):
+        docs=Path(__file__).parent/"docs"
+        self.assertEqual((docs/"index.html").read_bytes(),(docs/"study.html").read_bytes())
+
     def test_presets_and_declarations_keep_history(self):
         with tempfile.TemporaryDirectory() as temp:
             trainer=Trainer(Path(temp)/"progress.json")

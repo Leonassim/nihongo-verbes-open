@@ -134,3 +134,82 @@ hajimaru	始まる	commencer / s’ouvrir (un événement)	授業が始まる : 
 aruku	歩く	aller à pied / se déplacer à pied	駅まで歩く : aller à pied jusqu’à la gare.
 taishoku	退職する	démissionner / prendre sa retraite (selon le contexte)	会社を退職する : quitter son entreprise.
 senkou	専攻する	étudier (comme spécialité)	大学で工学を専攻する : étudier l’ingénierie comme spécialité à l’université.
+yobu	呼ぶ	appeler un taxi	タクシーを呼ぶ : Appeler un taxi.
+modoru	戻る	revenir à l’état initial	元に戻る : Revenir à l’état initial.
+modosu	戻す	revenir en arrière dans le temps	時間を戻す : Revenir en arrière dans le temps.
+kaeru_change	変える	changer d’avis	考えを変える : Changer d’avis.
+kawaru	変わる	les temps changent	時代が変わる : Les temps changent.
+kanjiru	感じる	sentir la différence	違いを感じる : Sentir la différence.
+ikiru	生きる	vivre en restant soi-même	自分らしく生きる : Vivre en restant soi-même.
+okonau	行う	mener une enquête	調査を行う : Mener une enquête.
+ataeru	与える	donner une occasion	機会を与える : Donner une occasion.
+motomeru	求める	chercher une réponse	答えを求める : Chercher une réponse.
+shimesu	示す	manifester de l’intérêt	興味を示す : Manifester de l’intérêt.
+tomeru	止める	arrêter la musique	音楽を止める : Arrêter la musique.
+tomaru_stop	止まる	la montre s’arrête	時計が止まる : La montre s’arrête.
+tomaru_stay	泊まる	dormir chez un ami	友達の家に泊まる : Dormir chez un ami.
+tomeru_stay	泊める	héberger un client	客を泊める : Héberger un client.
+tsukamaru	捕まる	se tenir à une poignée suspendue	つり革につかまる : Se tenir à une poignée suspendue.
+tsukamaeru	捕まえる	arrêter un coupable	犯人を捕まえる : Arrêter un coupable.
+hirou	拾う	ramasser des déchets	ごみを拾う : Ramasser des déchets.
+suteru	捨てる	jeter de vieux vêtements	古い服を捨てる : Jeter de vieux vêtements.
+nakusu	なくす	éliminer le gaspillage	無駄をなくす : Éliminer le gaspillage.
+nakunaru_loss	なくなる	le stock s’épuise	在庫がなくなる : Le stock s’épuise.
+arawareru	現れる	un problème apparaît	問題が現れる : Un problème apparaît.
+arawasu	表す	représenter par des chiffres	数字で表す : Représenter par des chiffres.
+kikoeru	聞こえる	on entend de la musique	音楽が聞こえる : On entend de la musique.
+mitsukaru	見つかる	trouver un emploi	仕事が見つかる : Trouver un emploi.
+sugosu	過ごす	passer un bon moment	楽しい時間を過ごす : Passer un bon moment.
+sugiru	過ぎる	dépasser trois heures	三時を過ぎる : Dépasser trois heures.
+kawaku	乾く	la serviette sèche	タオルが乾く : La serviette sèche.
+kawakasu	乾かす	faire sécher le linge	洗濯物を乾かす : Faire sécher le linge.
+nureru	濡れる	les cheveux sont mouillés	髪が濡れる : Les cheveux sont mouillés.
+nurasu	濡らす	se mouiller les mains	手を濡らす : Se mouiller les mains.
+wareru	割れる	les avis divergent	意見が割れる : Les avis divergent.
+waru	割る	diviser par deux	二で割る : Diviser par deux.
+yogoreru	汚れる	les mains se salissent	手が汚れる : Les mains se salissent.
+yogosu	汚す	salir la pièce	部屋を汚す : Salir la pièce.
+saku	咲く	les fleurs s’épanouissent	花が咲く : Les fleurs s’épanouissent.
+shimeru_occupy	占める	occuper de la place	場所を占める : Occuper de la place.
+tsumu	積む	acquérir de l’expérience	経験を積む : Acquérir de l’expérience.
+fukuramu	膨らむ	les attentes grandissent	期待が膨らむ : Les attentes grandissent.
+nobiru	伸びる	les résultats s’améliorent	成績が伸びる : Les résultats s’améliorent.
+nobasu	伸ばす	développer ses capacités	能力を伸ばす : Développer ses capacités.
+tadoru	たどる	remonter le fil de ses souvenirs	記憶をたどる : Remonter le fil de ses souvenirs.
+kooru	凍る	la route gèle	道が凍る : La route gèle.
+tokeru	溶ける	le sucre se dissout	砂糖が溶ける : Le sucre se dissout.
+tokasu	溶かす	faire fondre le chocolat	チョコレートを溶かす : Faire fondre le chocolat.
+furu_shake	振る	saupoudrer de sel	塩を振る : Saupoudrer de sel.
+kazaru	飾る	exposer une photo	写真を飾る : Exposer une photo.
+tsuru	釣る	pêcher dans la rivière	川で釣る : Pêcher dans la rivière.
+nugu	脱ぐ	enlever son manteau	コートを脱ぐ : Enlever son manteau.
+kaburu	かぶる	recevoir de l’eau sur soi	水をかぶる : Recevoir de l’eau sur soi.
+kagu	嗅ぐ	sentir un arôme	香りを嗅ぐ : Sentir un arôme.
+ajiwau	味わう	éprouver de la joie	喜びを味わう : Éprouver de la joie.
+kusaru	腐る	le bois pourrit	木が腐る : Le bois pourrit.
+kowagaru	怖がる	avoir peur des endroits sombres	暗い場所を怖がる : Avoir peur des endroits sombres.
+yorokobu	喜ぶ	se réjouir d’une nouvelle	知らせを喜ぶ : Se réjouir d’une nouvelle.
+okoru_anger	怒る	se fâcher contre un enfant	子どもに怒る : Se fâcher contre un enfant.
+okoru_happen	起こる	un problème survient	問題が起こる : Un problème survient.
+okosu	起こす	provoquer un problème	問題を起こす : Provoquer un problème.
+nemuru	眠る	dormir paisiblement	静かに眠る : Dormir paisiblement.
+mezameru	目覚める	découvrir un nouvel intérêt	新しい興味に目覚める : Découvrir un nouvel intérêt.
+ayamaru	謝る	s’excuser de son retard	遅刻を謝る : S’excuser de son retard.
+azukeru	預ける	déposer de l’argent à la banque	銀行にお金を預ける : Déposer de l’argent à la banque.
+azukaru	預かる	prendre des bagages en dépôt	荷物を預かる : Prendre des bagages en dépôt.
+uketoru	受け取る	recevoir un courriel	メールを受け取る : Recevoir un courriel.
+uketsukeru	受け付ける	accepter les inscriptions	申し込みを受け付ける : Accepter les inscriptions.
+kotowaru	断る	refuser une demande	依頼を断る : Refuser une demande.
+yurusu	許す	autoriser l’utilisation	使用を許す : Autoriser l’utilisation.
+tachiyoru	立ち寄る	passer chez un ami	友達の家に立ち寄る : Passer chez un ami.
+torikumu	取り組む	travailler sur un problème	問題に取り組む : Travailler sur un problème.
+minaosu	見直す	revoir quelqu’un sous un meilleur jour	相手を見直す : Revoir quelqu’un sous un meilleur jour.
+mimamoru	見守る	suivre attentivement la croissance	成長を見守る : Suivre attentivement la croissance.
+sasaeru	支える	soutenir le corps	体を支える : Soutenir le corps.
+motarasu	もたらす	générer un bénéfice	利益をもたらす : Générer un bénéfice.
+unagasu	促す	favoriser la croissance	成長を促す : Favoriser la croissance.
+sokonau	損なう	nuire à la santé	健康を損なう : Nuire à la santé.
+tazusawaru	携わる	travailler dans le développement	開発に携わる : Travailler dans le développement.
+todokooru	滞る	les paiements sont en retard	支払いが滞る : Les paiements sont en retard.
+kanau	叶う	un souhait est exaucé	願いが叶う : Un souhait est exaucé.
+kanaeru	叶える	exaucer un souhait	願いを叶える : Exaucer un souhait.

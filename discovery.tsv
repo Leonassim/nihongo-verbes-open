@@ -150,3 +150,152 @@ shimaru	1	Maison	N4	ドアが閉まる。	La porte se ferme.
 tasukeru	1	Conversation	N4	友達を助ける。	Aider un ami.
 kekkon	2	Vie quotidienne	N4	来年結婚する。	Se marier l’an prochain.
 aku	1	Vie quotidienne	N5	ドアが開く。	La porte s’ouvre.
+nyuugaku	2	Études	N4	四月に大学に入学する。	Entrer à l’université en avril.
+sotsugyou	2	Études	N4	来年大学を卒業する。	Obtenir son diplôme universitaire l’année prochaine.
+ukeru	1	Études	N4	日本語の試験を受ける。	Passer un examen de japonais.
+shuushoku	2	Travail	N3	卒業してから就職する。	Commencer à travailler après ses études.
+tenshoku	2	Travail	N2	来月転職する。	Changer d’emploi le mois prochain.
+taishoku	2	Travail	N2	今年会社を退職する。	Quitter son entreprise cette année.
+yameru	1	Travail	N4	仕事を辞める。	Quitter son travail.
+konyaku	3	Relations	N2	二人は婚約した。	Ils se sont fiancés.
+hikkosu	1	Maison	N4	来月東京に引っ越す。	Déménager à Tokyo le mois prochain.
+hikkoshi	2	Maison	N4	来週引っ越しをする。	Faire son déménagement la semaine prochaine.
+rikon	2	Relations	N3	二人は去年離婚した。	Ils ont divorcé l’an dernier.
+nakunaru	2	Relations	N4	祖父は去年亡くなった。	Mon grand-père est décédé l’an dernier.
+senkou	3	Études	N2	大学で工学を専攻する。	Étudier l’ingénierie comme spécialité à l’université.
+shuuryou	3	Études	N2	研修を修了する。	Achever une formation.
+oubo	2	Travail	N2	仕事に応募する。	Postuler à un emploi.
+mousu	2	Conversation	N4	田中と申します。	Je m’appelle Tanaka (formule humble).
+matomeru	1	Travail	N3	会議の内容をまとめる。	Résumer le contenu de la réunion.
+tateru	1	Vie quotidienne	N4	旅行の計画を立てる。	Faire un plan de voyage.
+jikken	2	Recherche	N3	明日実験する。	Faire une expérience demain.
+kenkyuu	2	Recherche	N4	大学でロボットを研究する。	Faire de la recherche sur les robots à l’université.
+mamoru	1	Vie quotidienne	N3	約束を守る。	Tenir sa promesse.
+tameru	1	Achats	N3	お金をためる。	Mettre de l’argent de côté.
+risaikuru	3	Maison	N3	紙をリサイクルする。	Recycler du papier.
+sanpo	1	Loisirs	N5	公園を散歩する。	Se promener dans le parc.
+chokin	2	Achats	N3	毎月貯金する。	Économiser chaque mois.
+kaihatsu	2	Travail	N2	新しい製品を開発する。	Développer un nouveau produit.
+hakaru	2	Santé	N3	長さを測る。	Mesurer la longueur.
+kuraberu	1	Achats	N4	二つの値段を比べる。	Comparer les deux prix.
+houkoku	2	Travail	N3	結果を報告する。	Communiquer les résultats.
+setsumei	1	Conversation	N4	使い方を説明する。	Expliquer le mode d’emploi.
+junbi	1	Vie quotidienne	N4	出発の準備をする。	Préparer le départ.
+hanashiau	2	Conversation	N3	みんなで話し合う。	Discuter tous ensemble.
+happyou	2	Travail	N3	結果を発表する。	Présenter les résultats.
+soudan	1	Conversation	N3	先生に相談する。	Demander conseil au professeur.
+kakunin	1	Vie quotidienne	N3	時間を確認する。	Vérifier l’heure.
+ryokou	1	Voyage	N5	北海道を旅行する。	Voyager à Hokkaidō.
+kengaku	2	Loisirs	N3	工場を見学する。	Visiter une usine pour l’observer.
+undou	1	Sport	N4	毎日運動する。	Faire du sport tous les jours.
+kowareru	1	Maison	N4	洗濯機が壊れた。	Le lave-linge est tombé en panne.
+kowasu	1	Maison	N4	おもちゃを壊す。	Casser un jouet.
+oeru	2	Travail	N3	仕事を終える。	Achever son travail.
+susumu	1	Travail	N3	仕事が順調に進む。	Le travail avance bien.
+henkou	2	Vie quotidienne	N3	予約を変更する。	Modifier une réservation.
+tenken	3	Travail	N2	車を点検する。	Inspecter la voiture.
+koshou	2	Maison	N3	エアコンが故障した。	La climatisation est tombée en panne.
+utsuru	2	Technologie	N3	画面に顔が映る。	Un visage apparaît à l’écran.
+ganbaru	1	Conversation	N4	明日も頑張る。	Faire de son mieux demain aussi.
+shitsumon	1	Études	N4	先生に質問する。	Poser une question au professeur.
+kakaru	1	Déplacements	N5	駅まで十分かかる。	Il faut dix minutes pour aller à la gare.
+hazusu	1	Maison	N3	眼鏡を外す。	Enlever ses lunettes.
+dasu	1	Vie quotidienne	N5	ごみを出す。	Sortir les poubelles.
+yoyaku	1	Vie quotidienne	N4	ホテルを予約する。	Réserver un hôtel.
+seiri	2	Maison	N3	書類を整理する。	Ranger les documents.
+nigeru	2	Vie quotidienne	N4	犬が逃げた。	Le chien s’est enfui.
+chuui	1	Vie quotidienne	N3	車に注意する。	Faire attention aux voitures.
+tanoshimu	1	Loisirs	N3	旅行を楽しむ。	Profiter du voyage.
+tsukeru	1	Maison	N5	電気をつける。	Allumer la lumière.
+korobu	2	Santé	N3	道で転んだ。	Tomber dans la rue.
+taoreru	2	Santé	N3	強い風で木が倒れた。	Un arbre est tombé à cause du vent fort.
+souji	1	Maison	N5	部屋を掃除する。	Nettoyer la chambre.
+tobu	2	Sport	N4	高く跳ぶ。	Sauter haut.
+utsu	1	Sport	N3	ボールを打つ。	Frapper le ballon.
+katsu	1	Sport	N4	試合に勝つ。	Gagner un match.
+makeru	1	Sport	N4	試合に負ける。	Perdre un match.
+noboru	1	Loisirs	N4	山に登る。	Gravir une montagne.
+tsukaeru	1	Vie quotidienne	N4	このカードは使える。	Cette carte peut être utilisée.
+naku	1	Relations	N4	子どもが泣く。	L’enfant pleure.
+jouhou_koukan	3	Travail	N2	同僚と情報交換する。	Échanger des informations avec des collègues.
+shuuchuu	2	Travail	N3	仕事に集中する。	Se concentrer sur son travail.
+yaku_ni_tatsu	1	Conversation	N3	この情報は役に立つ。	Cette information est utile.
+yobu	1	Conversation	N5	名前を呼ぶ。	Appeler quelqu’un par son nom.
+modoru	1	Déplacements	N4	家に戻る。	Revenir à la maison.
+modosu	1	Maison	N3	本を棚に戻す。	Remettre le livre sur l’étagère.
+kaeru_change	1	Vie quotidienne	N4	予定を変える。	Changer ses projets.
+kawaru	1	Vie quotidienne	N4	天気が変わる。	Le temps change.
+kanjiru	1	Conversation	N3	寒さを感じる。	Ressentir le froid.
+ikiru	1	Vie quotidienne	N3	日本で生きる。	Vivre au Japon.
+okonau	2	Travail	N4	会議を行う。	Tenir une réunion.
+ataeru	2	Conversation	N3	影響を与える。	Exercer une influence.
+motomeru	2	Conversation	N3	助けを求める。	Demander de l’aide.
+shimesu	2	Travail	N3	地図で場所を示す。	Indiquer un lieu sur une carte.
+tomeru	1	Déplacements	N4	車を止める。	Arrêter la voiture.
+tomaru_stop	1	Déplacements	N4	電車が止まる。	Le train s’arrête.
+tomaru_stay	1	Voyage	N4	ホテルに泊まる。	Passer la nuit à l’hôtel.
+tomeru_stay	2	Voyage	N3	友達を家に泊める。	Héberger un ami chez soi.
+tsukamaru	2	Vie quotidienne	N3	犯人が捕まる。	Le coupable est arrêté.
+tsukamaeru	2	Vie quotidienne	N3	虫を捕まえる。	Attraper un insecte.
+hirou	1	Vie quotidienne	N4	道で財布を拾う。	Ramasser un portefeuille dans la rue.
+suteru	1	Maison	N4	ごみを捨てる。	Jeter les déchets.
+nakusu	1	Vie quotidienne	N4	財布をなくす。	Perdre son portefeuille.
+nakunaru_loss	1	Vie quotidienne	N4	お金がなくなる。	Ne plus avoir d’argent.
+arawareru	2	Conversation	N3	人が現れる。	Une personne apparaît.
+arawasu	2	Conversation	N3	気持ちを表す。	Exprimer ses sentiments.
+kikoeru	1	Vie quotidienne	N4	声が聞こえる。	On entend une voix.
+mitsukaru	1	Vie quotidienne	N4	鍵が見つかる。	Les clés sont retrouvées.
+sugosu	1	Loisirs	N3	家で休日を過ごす。	Passer un jour de congé à la maison.
+sugiru	1	Vie quotidienne	N4	時間が過ぎる。	Le temps passe.
+kawaku	1	Maison	N4	服が乾く。	Les vêtements sèchent.
+kawakasu	1	Maison	N3	髪を乾かす。	Se sécher les cheveux.
+nureru	1	Vie quotidienne	N3	雨で服が濡れる。	Les vêtements se mouillent sous la pluie.
+nurasu	2	Maison	N3	タオルを濡らす。	Mouiller une serviette.
+wareru	1	Maison	N4	コップが割れる。	Le verre se brise.
+waru	1	Cuisine	N4	卵を割る。	Casser un œuf.
+yogoreru	1	Maison	N3	靴が汚れる。	Les chaussures se salissent.
+yogosu	1	Maison	N3	服を汚す。	Salir ses vêtements.
+saku	1	Vie quotidienne	N5	桜が咲く。	Les cerisiers fleurissent.
+shimeru_occupy	3	Travail	N2	半分を占める。	Représenter la moitié.
+tsumu	2	Travail	N2	荷物を積む。	Charger les bagages.
+fukuramu	2	Vie quotidienne	N2	風船が膨らむ。	Le ballon gonfle.
+nobiru	1	Vie quotidienne	N4	髪が伸びる。	Les cheveux poussent.
+nobasu	1	Sport	N3	腕を伸ばす。	Tendre le bras.
+tadoru	2	Déplacements	N2	地図を見ながら道をたどる。	Suivre le chemin en regardant la carte.
+kooru	2	Cuisine	N3	水が凍る。	L’eau gèle.
+tokeru	1	Cuisine	N3	氷が溶ける。	La glace fond.
+tokasu	1	Cuisine	N3	砂糖を水に溶かす。	Dissoudre le sucre dans l’eau.
+furu_shake	1	Vie quotidienne	N3	手を振る。	Faire signe de la main.
+kazaru	2	Maison	N4	部屋を花で飾る。	Décorer la chambre avec des fleurs.
+tsuru	2	Loisirs	N3	魚を釣る。	Pêcher un poisson.
+nugu	1	Maison	N5	靴を脱ぐ。	Enlever ses chaussures.
+kaburu	1	Vie quotidienne	N5	帽子をかぶる。	Mettre un chapeau.
+kagu	2	Vie quotidienne	N3	花の匂いを嗅ぐ。	Sentir le parfum d’une fleur.
+ajiwau	2	Cuisine	N2	料理をゆっくり味わう。	Savourer lentement un plat.
+kusaru	2	Cuisine	N3	食べ物が腐る。	La nourriture se gâte.
+kowagaru	2	Relations	N3	子どもが犬を怖がる。	L’enfant a peur du chien.
+yorokobu	1	Relations	N3	友達が喜ぶ。	L’ami est content.
+okoru_anger	1	Relations	N4	母が怒る。	La mère se fâche.
+okoru_happen	1	Vie quotidienne	N4	事故が起こる。	Un accident se produit.
+okosu	1	Vie quotidienne	N4	子どもを起こす。	Réveiller l’enfant.
+nemuru	1	Santé	N4	よく眠る。	Bien dormir.
+mezameru	2	Santé	N2	朝早く目覚める。	Se réveiller tôt le matin.
+ayamaru	1	Relations	N3	友達に謝る。	S’excuser auprès d’un ami.
+azukeru	1	Voyage	N3	荷物を預ける。	Confier ses bagages.
+azukaru	1	Vie quotidienne	N3	子どもを預かる。	Garder un enfant.
+uketoru	1	Livraison	N3	荷物を受け取る。	Réceptionner un colis.
+uketsukeru	2	Vie quotidienne	N2	予約を受け付ける。	Prendre les réservations.
+kotowaru	1	Conversation	N3	誘いを断る。	Décliner une invitation.
+yurusu	1	Relations	N3	相手を許す。	Pardonner à l’autre.
+tachiyoru	1	Déplacements	N2	帰りに店に立ち寄る。	Passer au magasin en rentrant.
+torikumu	2	Travail	N2	課題に取り組む。	S’attaquer à une tâche.
+minaosu	2	Travail	N2	計画を見直す。	Revoir un plan.
+mimamoru	2	Relations	N2	子どもを見守る。	Veiller sur un enfant.
+sasaeru	2	Relations	N3	家族を支える。	Soutenir sa famille.
+motarasu	3	Travail	N1	変化をもたらす。	Apporter un changement.
+unagasu	3	Travail	N1	参加を促す。	Encourager la participation.
+sokonau	3	Relations	N1	信頼を損なう。	Compromettre la confiance.
+tazusawaru	3	Travail	N1	研究に携わる。	Participer à des travaux de recherche.
+todokooru	3	Travail	N1	仕事が滞る。	Le travail prend du retard.
+kanau	2	Conversation	N2	夢が叶う。	Un rêve se réalise.
+kanaeru	2	Conversation	N2	夢を叶える。	Réaliser son rêve.

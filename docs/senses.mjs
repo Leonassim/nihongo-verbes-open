@@ -673,6 +673,401 @@ export const SENSES={
     "japonais": "専攻する",
     "sens": "étudier (comme spécialité)",
     "note": "大学で工学を専攻する : étudier l’ingénierie comme spécialité à l’université."
+  },
+  "yobu": {
+    "japonais": "呼ぶ",
+    "sens": "appeler un taxi",
+    "note": "タクシーを呼ぶ : Appeler un taxi."
+  },
+  "modoru": {
+    "japonais": "戻る",
+    "sens": "revenir à l’état initial",
+    "note": "元に戻る : Revenir à l’état initial."
+  },
+  "modosu": {
+    "japonais": "戻す",
+    "sens": "revenir en arrière dans le temps",
+    "note": "時間を戻す : Revenir en arrière dans le temps."
+  },
+  "kaeru_change": {
+    "japonais": "変える",
+    "sens": "changer d’avis",
+    "note": "考えを変える : Changer d’avis."
+  },
+  "kawaru": {
+    "japonais": "変わる",
+    "sens": "les temps changent",
+    "note": "時代が変わる : Les temps changent."
+  },
+  "kanjiru": {
+    "japonais": "感じる",
+    "sens": "sentir la différence",
+    "note": "違いを感じる : Sentir la différence."
+  },
+  "ikiru": {
+    "japonais": "生きる",
+    "sens": "vivre en restant soi-même",
+    "note": "自分らしく生きる : Vivre en restant soi-même."
+  },
+  "okonau": {
+    "japonais": "行う",
+    "sens": "mener une enquête",
+    "note": "調査を行う : Mener une enquête."
+  },
+  "ataeru": {
+    "japonais": "与える",
+    "sens": "donner une occasion",
+    "note": "機会を与える : Donner une occasion."
+  },
+  "motomeru": {
+    "japonais": "求める",
+    "sens": "chercher une réponse",
+    "note": "答えを求める : Chercher une réponse."
+  },
+  "shimesu": {
+    "japonais": "示す",
+    "sens": "manifester de l’intérêt",
+    "note": "興味を示す : Manifester de l’intérêt."
+  },
+  "tomeru": {
+    "japonais": "止める",
+    "sens": "arrêter la musique",
+    "note": "音楽を止める : Arrêter la musique."
+  },
+  "tomaru_stop": {
+    "japonais": "止まる",
+    "sens": "la montre s’arrête",
+    "note": "時計が止まる : La montre s’arrête."
+  },
+  "tomaru_stay": {
+    "japonais": "泊まる",
+    "sens": "dormir chez un ami",
+    "note": "友達の家に泊まる : Dormir chez un ami."
+  },
+  "tomeru_stay": {
+    "japonais": "泊める",
+    "sens": "héberger un client",
+    "note": "客を泊める : Héberger un client."
+  },
+  "tsukamaru": {
+    "japonais": "捕まる",
+    "sens": "se tenir à une poignée suspendue",
+    "note": "つり革につかまる : Se tenir à une poignée suspendue."
+  },
+  "tsukamaeru": {
+    "japonais": "捕まえる",
+    "sens": "arrêter un coupable",
+    "note": "犯人を捕まえる : Arrêter un coupable."
+  },
+  "hirou": {
+    "japonais": "拾う",
+    "sens": "ramasser des déchets",
+    "note": "ごみを拾う : Ramasser des déchets."
+  },
+  "suteru": {
+    "japonais": "捨てる",
+    "sens": "jeter de vieux vêtements",
+    "note": "古い服を捨てる : Jeter de vieux vêtements."
+  },
+  "nakusu": {
+    "japonais": "なくす",
+    "sens": "éliminer le gaspillage",
+    "note": "無駄をなくす : Éliminer le gaspillage."
+  },
+  "nakunaru_loss": {
+    "japonais": "なくなる",
+    "sens": "le stock s’épuise",
+    "note": "在庫がなくなる : Le stock s’épuise."
+  },
+  "arawareru": {
+    "japonais": "現れる",
+    "sens": "un problème apparaît",
+    "note": "問題が現れる : Un problème apparaît."
+  },
+  "arawasu": {
+    "japonais": "表す",
+    "sens": "représenter par des chiffres",
+    "note": "数字で表す : Représenter par des chiffres."
+  },
+  "kikoeru": {
+    "japonais": "聞こえる",
+    "sens": "on entend de la musique",
+    "note": "音楽が聞こえる : On entend de la musique."
+  },
+  "mitsukaru": {
+    "japonais": "見つかる",
+    "sens": "trouver un emploi",
+    "note": "仕事が見つかる : Trouver un emploi."
+  },
+  "sugosu": {
+    "japonais": "過ごす",
+    "sens": "passer un bon moment",
+    "note": "楽しい時間を過ごす : Passer un bon moment."
+  },
+  "sugiru": {
+    "japonais": "過ぎる",
+    "sens": "dépasser trois heures",
+    "note": "三時を過ぎる : Dépasser trois heures."
+  },
+  "kawaku": {
+    "japonais": "乾く",
+    "sens": "la serviette sèche",
+    "note": "タオルが乾く : La serviette sèche."
+  },
+  "kawakasu": {
+    "japonais": "乾かす",
+    "sens": "faire sécher le linge",
+    "note": "洗濯物を乾かす : Faire sécher le linge."
+  },
+  "nureru": {
+    "japonais": "濡れる",
+    "sens": "les cheveux sont mouillés",
+    "note": "髪が濡れる : Les cheveux sont mouillés."
+  },
+  "nurasu": {
+    "japonais": "濡らす",
+    "sens": "se mouiller les mains",
+    "note": "手を濡らす : Se mouiller les mains."
+  },
+  "wareru": {
+    "japonais": "割れる",
+    "sens": "les avis divergent",
+    "note": "意見が割れる : Les avis divergent."
+  },
+  "waru": {
+    "japonais": "割る",
+    "sens": "diviser par deux",
+    "note": "二で割る : Diviser par deux."
+  },
+  "yogoreru": {
+    "japonais": "汚れる",
+    "sens": "les mains se salissent",
+    "note": "手が汚れる : Les mains se salissent."
+  },
+  "yogosu": {
+    "japonais": "汚す",
+    "sens": "salir la pièce",
+    "note": "部屋を汚す : Salir la pièce."
+  },
+  "saku": {
+    "japonais": "咲く",
+    "sens": "les fleurs s’épanouissent",
+    "note": "花が咲く : Les fleurs s’épanouissent."
+  },
+  "shimeru_occupy": {
+    "japonais": "占める",
+    "sens": "occuper de la place",
+    "note": "場所を占める : Occuper de la place."
+  },
+  "tsumu": {
+    "japonais": "積む",
+    "sens": "acquérir de l’expérience",
+    "note": "経験を積む : Acquérir de l’expérience."
+  },
+  "fukuramu": {
+    "japonais": "膨らむ",
+    "sens": "les attentes grandissent",
+    "note": "期待が膨らむ : Les attentes grandissent."
+  },
+  "nobiru": {
+    "japonais": "伸びる",
+    "sens": "les résultats s’améliorent",
+    "note": "成績が伸びる : Les résultats s’améliorent."
+  },
+  "nobasu": {
+    "japonais": "伸ばす",
+    "sens": "développer ses capacités",
+    "note": "能力を伸ばす : Développer ses capacités."
+  },
+  "tadoru": {
+    "japonais": "たどる",
+    "sens": "remonter le fil de ses souvenirs",
+    "note": "記憶をたどる : Remonter le fil de ses souvenirs."
+  },
+  "kooru": {
+    "japonais": "凍る",
+    "sens": "la route gèle",
+    "note": "道が凍る : La route gèle."
+  },
+  "tokeru": {
+    "japonais": "溶ける",
+    "sens": "le sucre se dissout",
+    "note": "砂糖が溶ける : Le sucre se dissout."
+  },
+  "tokasu": {
+    "japonais": "溶かす",
+    "sens": "faire fondre le chocolat",
+    "note": "チョコレートを溶かす : Faire fondre le chocolat."
+  },
+  "furu_shake": {
+    "japonais": "振る",
+    "sens": "saupoudrer de sel",
+    "note": "塩を振る : Saupoudrer de sel."
+  },
+  "kazaru": {
+    "japonais": "飾る",
+    "sens": "exposer une photo",
+    "note": "写真を飾る : Exposer une photo."
+  },
+  "tsuru": {
+    "japonais": "釣る",
+    "sens": "pêcher dans la rivière",
+    "note": "川で釣る : Pêcher dans la rivière."
+  },
+  "nugu": {
+    "japonais": "脱ぐ",
+    "sens": "enlever son manteau",
+    "note": "コートを脱ぐ : Enlever son manteau."
+  },
+  "kaburu": {
+    "japonais": "かぶる",
+    "sens": "recevoir de l’eau sur soi",
+    "note": "水をかぶる : Recevoir de l’eau sur soi."
+  },
+  "kagu": {
+    "japonais": "嗅ぐ",
+    "sens": "sentir un arôme",
+    "note": "香りを嗅ぐ : Sentir un arôme."
+  },
+  "ajiwau": {
+    "japonais": "味わう",
+    "sens": "éprouver de la joie",
+    "note": "喜びを味わう : Éprouver de la joie."
+  },
+  "kusaru": {
+    "japonais": "腐る",
+    "sens": "le bois pourrit",
+    "note": "木が腐る : Le bois pourrit."
+  },
+  "kowagaru": {
+    "japonais": "怖がる",
+    "sens": "avoir peur des endroits sombres",
+    "note": "暗い場所を怖がる : Avoir peur des endroits sombres."
+  },
+  "yorokobu": {
+    "japonais": "喜ぶ",
+    "sens": "se réjouir d’une nouvelle",
+    "note": "知らせを喜ぶ : Se réjouir d’une nouvelle."
+  },
+  "okoru_anger": {
+    "japonais": "怒る",
+    "sens": "se fâcher contre un enfant",
+    "note": "子どもに怒る : Se fâcher contre un enfant."
+  },
+  "okoru_happen": {
+    "japonais": "起こる",
+    "sens": "un problème survient",
+    "note": "問題が起こる : Un problème survient."
+  },
+  "okosu": {
+    "japonais": "起こす",
+    "sens": "provoquer un problème",
+    "note": "問題を起こす : Provoquer un problème."
+  },
+  "nemuru": {
+    "japonais": "眠る",
+    "sens": "dormir paisiblement",
+    "note": "静かに眠る : Dormir paisiblement."
+  },
+  "mezameru": {
+    "japonais": "目覚める",
+    "sens": "découvrir un nouvel intérêt",
+    "note": "新しい興味に目覚める : Découvrir un nouvel intérêt."
+  },
+  "ayamaru": {
+    "japonais": "謝る",
+    "sens": "s’excuser de son retard",
+    "note": "遅刻を謝る : S’excuser de son retard."
+  },
+  "azukeru": {
+    "japonais": "預ける",
+    "sens": "déposer de l’argent à la banque",
+    "note": "銀行にお金を預ける : Déposer de l’argent à la banque."
+  },
+  "azukaru": {
+    "japonais": "預かる",
+    "sens": "prendre des bagages en dépôt",
+    "note": "荷物を預かる : Prendre des bagages en dépôt."
+  },
+  "uketoru": {
+    "japonais": "受け取る",
+    "sens": "recevoir un courriel",
+    "note": "メールを受け取る : Recevoir un courriel."
+  },
+  "uketsukeru": {
+    "japonais": "受け付ける",
+    "sens": "accepter les inscriptions",
+    "note": "申し込みを受け付ける : Accepter les inscriptions."
+  },
+  "kotowaru": {
+    "japonais": "断る",
+    "sens": "refuser une demande",
+    "note": "依頼を断る : Refuser une demande."
+  },
+  "yurusu": {
+    "japonais": "許す",
+    "sens": "autoriser l’utilisation",
+    "note": "使用を許す : Autoriser l’utilisation."
+  },
+  "tachiyoru": {
+    "japonais": "立ち寄る",
+    "sens": "passer chez un ami",
+    "note": "友達の家に立ち寄る : Passer chez un ami."
+  },
+  "torikumu": {
+    "japonais": "取り組む",
+    "sens": "travailler sur un problème",
+    "note": "問題に取り組む : Travailler sur un problème."
+  },
+  "minaosu": {
+    "japonais": "見直す",
+    "sens": "revoir quelqu’un sous un meilleur jour",
+    "note": "相手を見直す : Revoir quelqu’un sous un meilleur jour."
+  },
+  "mimamoru": {
+    "japonais": "見守る",
+    "sens": "suivre attentivement la croissance",
+    "note": "成長を見守る : Suivre attentivement la croissance."
+  },
+  "sasaeru": {
+    "japonais": "支える",
+    "sens": "soutenir le corps",
+    "note": "体を支える : Soutenir le corps."
+  },
+  "motarasu": {
+    "japonais": "もたらす",
+    "sens": "générer un bénéfice",
+    "note": "利益をもたらす : Générer un bénéfice."
+  },
+  "unagasu": {
+    "japonais": "促す",
+    "sens": "favoriser la croissance",
+    "note": "成長を促す : Favoriser la croissance."
+  },
+  "sokonau": {
+    "japonais": "損なう",
+    "sens": "nuire à la santé",
+    "note": "健康を損なう : Nuire à la santé."
+  },
+  "tazusawaru": {
+    "japonais": "携わる",
+    "sens": "travailler dans le développement",
+    "note": "開発に携わる : Travailler dans le développement."
+  },
+  "todokooru": {
+    "japonais": "滞る",
+    "sens": "les paiements sont en retard",
+    "note": "支払いが滞る : Les paiements sont en retard."
+  },
+  "kanau": {
+    "japonais": "叶う",
+    "sens": "un souhait est exaucé",
+    "note": "願いが叶う : Un souhait est exaucé."
+  },
+  "kanaeru": {
+    "japonais": "叶える",
+    "sens": "exaucer un souhait",
+    "note": "願いを叶える : Exaucer un souhait."
   }
 };
 export const extraSenses=v=>SENSES[v.id]?.japonais===v.japonais?SENSES[v.id]:null;

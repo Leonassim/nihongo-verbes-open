@@ -220,3 +220,82 @@ sasu	sasu	差す	ouvrir / tenir (un parapluie)	1	8	0
 sameru	sameru	冷める	refroidir (aliment / boisson)	2	8	0
 samasu	samasu	冷ます	faire refroidir	1	8	0
 aku	aku	開く	s’ouvrir	1	8	1
+yobu	yobu	呼ぶ	appeler / faire venir / inviter	1	8	1
+modoru	modoru	戻る	revenir / retourner	1	8	1
+modosu	modosu	戻す	remettre / ramener / restituer	1	8	1
+kaeru_change	kaeru	変える	changer / modifier	2	8	1
+kawaru	kawaru	変わる	changer / se transformer	1	8	1
+kanjiru	kanjiru	感じる	ressentir / sentir / percevoir	2	8	1
+ikiru	ikiru	生きる	vivre / être en vie	2	8	1
+okonau	okonau	行う	effectuer / réaliser / organiser	1	8	0
+ataeru	ataeru	与える	donner / accorder / causer	2	8	0
+motomeru	motomeru	求める	rechercher / demander / réclamer	2	8	0
+shimesu	shimesu	示す	montrer / indiquer / manifester	1	8	0
+tomeru	tomeru	止める	arrêter / immobiliser	2	8	1
+tomaru_stop	tomaru	止まる	s’arrêter / s’immobiliser	1	8	1
+tomaru_stay	tomaru	泊まる	passer la nuit / loger	1	8	1
+tomeru_stay	tomeru	泊める	héberger / loger quelqu’un	2	8	0
+tsukamaru	tsukamaru	捕まる	se faire attraper / être pris	1	8	0
+tsukamaeru	tsukamaeru	捕まえる	attraper / capturer	2	8	0
+hirou	hirou	拾う	ramasser / recueillir	1	8	1
+suteru	suteru	捨てる	jeter / abandonner	2	8	1
+nakusu	nakusu	なくす	perdre / faire disparaître	1	8	1
+nakunaru_loss	nakunaru	なくなる	disparaître / manquer / s’épuiser	1	8	1
+arawareru	arawareru	現れる	apparaître / se montrer	2	8	0
+arawasu	arawasu	表す	exprimer / représenter	1	8	0
+kikoeru	kikoeru	聞こえる	être audible / entendre	2	8	1
+mitsukaru	mitsukaru	見つかる	être trouvé / se trouver	1	8	1
+sugosu	sugosu	過ごす	passer du temps / vivre une période	1	8	1
+sugiru	sugiru	過ぎる	passer / dépasser / être excessif	2	8	1
+kawaku	kawaku	乾く	sécher / devenir sec	1	8	1
+kawakasu	kawakasu	乾かす	sécher quelque chose	1	8	1
+nureru	nureru	濡れる	se mouiller / être mouillé	2	8	1
+nurasu	nurasu	濡らす	mouiller quelque chose	1	8	0
+wareru	wareru	割れる	se briser / se fendre	2	8	1
+waru	waru	割る	casser / diviser	1	8	1
+yogoreru	yogoreru	汚れる	se salir / devenir sale	2	8	1
+yogosu	yogosu	汚す	salir / souiller	1	8	1
+saku	saku	咲く	fleurir / s’épanouir	1	8	1
+shimeru_occupy	shimeru	占める	occuper / représenter une proportion	2	8	0
+tsumu	tsumu	積む	empiler / charger / accumuler	1	8	0
+fukuramu	fukuramu	膨らむ	gonfler / s’enfler	1	8	0
+nobiru	nobiru	伸びる	s’étendre / grandir / s’améliorer	2	8	1
+nobasu	nobasu	伸ばす	étendre / allonger / développer	1	8	1
+tadoru	tadoru	たどる	suivre / retracer / parcourir	1	8	0
+kooru	kooru	凍る	geler / se congeler	1	8	0
+tokeru	tokeru	溶ける	fondre / se dissoudre	2	8	1
+tokasu	tokasu	溶かす	faire fondre / dissoudre	1	8	1
+furu_shake	furu	振る	agiter / secouer	1	8	1
+kazaru	kazaru	飾る	décorer / orner	1	8	0
+tsuru	tsuru	釣る	pêcher / attraper à la ligne	1	8	0
+nugu	nugu	脱ぐ	enlever un vêtement / se déshabiller	1	8	1
+kaburu	kaburu	かぶる	mettre un couvre-chef / se couvrir	1	8	1
+kagu	kagu	嗅ぐ	sentir avec le nez / renifler	1	8	0
+ajiwau	ajiwau	味わう	savourer / éprouver	1	8	0
+kusaru	kusaru	腐る	pourrir / se gâter	1	8	0
+kowagaru	kowagaru	怖がる	avoir peur / montrer sa peur	1	8	0
+yorokobu	yorokobu	喜ぶ	se réjouir / être content	1	8	1
+okoru_anger	okoru	怒る	se fâcher / se mettre en colère	1	8	1
+okoru_happen	okoru	起こる	se produire / survenir	1	8	1
+okosu	okosu	起こす	réveiller / provoquer / relever	1	8	1
+nemuru	nemuru	眠る	dormir / s’endormir	1	8	1
+mezameru	mezameru	目覚める	se réveiller / prendre conscience	2	8	0
+ayamaru	ayamaru	謝る	s’excuser	1	8	1
+azukeru	azukeru	預ける	confier / déposer en garde	2	8	1
+azukaru	azukaru	預かる	prendre en garde / garder pour autrui	1	8	1
+uketoru	uketoru	受け取る	recevoir / prendre réception	1	8	1
+uketsukeru	uketsukeru	受け付ける	accepter une demande / réceptionner	2	8	0
+kotowaru	kotowaru	断る	refuser / décliner	1	8	1
+yurusu	yurusu	許す	permettre / pardonner	1	8	1
+tachiyoru	tachiyoru	立ち寄る	passer quelque part / faire un détour	1	8	1
+torikumu	torikumu	取り組む	s’attaquer à / travailler sur	1	8	0
+minaosu	minaosu	見直す	réexaminer / revoir / réviser	1	8	0
+mimamoru	mimamoru	見守る	veiller sur / observer attentivement	1	8	0
+sasaeru	sasaeru	支える	soutenir / maintenir	2	8	0
+motarasu	motarasu	もたらす	apporter / entraîner / produire	1	8	0
+unagasu	unagasu	促す	encourager / inciter / favoriser	1	8	0
+sokonau	sokonau	損なう	nuire à / endommager / compromettre	1	8	0
+tazusawaru	tazusawaru	携わる	participer à / exercer une activité	1	8	0
+todokooru	todokooru	滞る	prendre du retard / être bloqué	1	8	0
+kanau	kanau	叶う	se réaliser / être exaucé	1	8	0
+kanaeru	kanaeru	叶える	réaliser / exaucer	2	8	0

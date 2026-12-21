@@ -220,3 +220,82 @@ sasu	差す	Rappel actif	KASA O SASU : imagine que tu tiens le parapluie ouvert 
 sameru	冷める	Rappel actif	SAMERU : pense au thé chaud que tu oublies sur la table ; il devient froid. SAMASU : faire refroidir.
 samasu	冷ます	Rappel actif	SAMASU : tu souffles sur une soupe pour la refroidir. SAMERU : elle refroidit. Imagine la vapeur qui disparaît.
 aku	開く	Repère	A-KU (あく) : imagine la porte automatique qui s’ouvre sans que tu la touches. DOA GA AKU. Si tu ouvres la porte toi-même : DOA O AKERU. Cache les mots et rappelle chaque action.
+yobu	呼ぶ	Rappel actif	YOBU : Imagine qu’on appelle ton prénom dans une salle d’attente : NAMAE O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+modoru	戻る	Rappel actif	MODORU : Imagine le trajet inversé, après avoir oublié tes clés : IE NI ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+modosu	戻す	Rappel actif	MODOSU : MODORU : tu reviens ; MODOSU : tu remets un objet à sa place. HON O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kaeru_change	変える	Rappel actif	KAERU : Imagine que tu modifies ton agenda : YOTEI O ___. KAWARU : le projet change. Cache le verbe, puis rappelle-le en imaginant la scène.
+kawaru	変わる	Rappel actif	KAWARU : Le ciel change tout seul : TENKI GA ___. KAERU : changer quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène.
+kanjiru	感じる	Rappel actif	KANJIRU : Imagine la sensation du vent froid sur tes mains : SAMUSA O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+ikiru	生きる	Rappel actif	IKIRU : IKIRU = vivre, IKU = aller. Imagine une vie entière au Japon : NIHON DE ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+okonau	行う	Rappel actif	OKONAU : OKONAU est plus formel que SURU : KAIGI O ___ pour une réunion organisée. Cache le verbe, puis rappelle-le en imaginant la scène.
+ataeru	与える	Rappel actif	ATAERU : Imagine un événement qui produit un effet sur toi : EIKYOU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+motomeru	求める	Rappel actif	MOTOMERU : Imagine lever la main pour obtenir de l’aide : TASUKE O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+shimesu	示す	Rappel actif	SHIMESU : Imagine le doigt qui pointe la carte : BASHO O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tomeru	止める	Rappel actif	TOMERU : TOMERU : tu arrêtes la voiture ; TOMARU : elle s’arrête. KURUMA O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tomaru_stop	止まる	Rappel actif	TOMARU : Train immobile de lui-même : DENSHA GA ___. TOMERU : arrêter quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène.
+tomaru_stay	泊まる	Rappel actif	TOMARU : Même son que 止まる, mais imagine une valise et un lit : HOTERU NI ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tomeru_stay	泊める	Rappel actif	TOMERU : TOMARU : dormir quelque part ; TOMERU : offrir le lit à quelqu’un. TOMODACHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tsukamaru	捕まる	Rappel actif	TSUKAMARU : TSUKAMARU : être attrapé ; TSUKAMAERU : attraper. Imagine que la personne ne peut plus s’échapper. Cache le verbe, puis rappelle-le en imaginant la scène.
+tsukamaeru	捕まえる	Rappel actif	TSUKAMAERU : Imagine refermer ta main autour d’un insecte : MUSHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+hirou	拾う	Rappel actif	HIROU : Imagine te pencher pour prendre un portefeuille au sol : SAIFU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+suteru	捨てる	Rappel actif	SUTERU : Imagine le sac que tu mets dans la poubelle : GOMI O ___. HIROU : ramasser. Cache le verbe, puis rappelle-le en imaginant la scène.
+nakusu	なくす	Rappel actif	NAKUSU : Tu fouilles tes poches, portefeuille introuvable : SAIFU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+nakunaru_loss	なくなる	Rappel actif	NAKUNARU : NAKUSU : perdre ; NAKUNARU : il n’y en a plus. OKANE GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+arawareru	現れる	Rappel actif	ARAWARERU : Imagine quelqu’un surgir derrière une porte : HITO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+arawasu	表す	Rappel actif	ARAWASU : Imagine rendre visible ce que tu ressens : KIMOCHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kikoeru	聞こえる	Rappel actif	KIKOERU : KIKU : écouter volontairement ; KIKOERU : un son arrive à tes oreilles. KOE GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+mitsukaru	見つかる	Rappel actif	MITSUKARU : MITSUKERU : trouver ; MITSUKARU : les clés sont retrouvées. KAGI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+sugosu	過ごす	Rappel actif	SUGOSU : Imagine une journée entière à la maison : KYUUJITSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+sugiru	過ぎる	Rappel actif	SUGIRU : Imagine l’horloge qui défile : JIKAN GA ___. Le suffixe TABESUGIRU = trop manger. Cache le verbe, puis rappelle-le en imaginant la scène.
+kawaku	乾く	Rappel actif	KAWAKU : La lessive sèche toute seule : FUKU GA ___. KAWAKASU : sécher quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène.
+kawakasu	乾かす	Rappel actif	KAWAKASU : Imagine un sèche-cheveux : KAMI O ___. KAWAKU : devenir sec. Cache le verbe, puis rappelle-le en imaginant la scène.
+nureru	濡れる	Rappel actif	NURERU : Imagine ta chemise trempée sous la pluie : FUKU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+nurasu	濡らす	Rappel actif	NURASU : Imagine passer une serviette sous le robinet : TAORU O ___. NURERU : être mouillé. Cache le verbe, puis rappelle-le en imaginant la scène.
+wareru	割れる	Rappel actif	WARERU : Le verre tombe et se brise : KOPPU GA ___. WARU : casser. Cache le verbe, puis rappelle-le en imaginant la scène.
+waru	割る	Rappel actif	WARU : Imagine casser un œuf sur le bord d’un bol : TAMAGO O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+yogoreru	汚れる	Rappel actif	YOGORERU : Imagine rentrer avec des chaussures pleines de boue : KUTSU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+yogosu	汚す	Rappel actif	YOGOSU : Imagine renverser du café sur ta chemise : FUKU O ___. YOGORERU : se salir. Cache le verbe, puis rappelle-le en imaginant la scène.
+saku	咲く	Rappel actif	SAKU : Imagine des branches qui se couvrent de fleurs au printemps : SAKURA GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+shimeru_occupy	占める	Rappel actif	SHIMERU : Imagine un graphique dont une catégorie prend la moitié : HANBUN O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tsumu	積む	Rappel actif	TSUMU : Imagine empiler des cartons dans un camion : NIMOTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+fukuramu	膨らむ	Rappel actif	FUKURAMU : Imagine le ballon qui grossit quand tu souffles : FUUSEN GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+nobiru	伸びる	Rappel actif	NOBIRU : Imagine tes cheveux qui s’allongent : KAMI GA ___. NOBASU : allonger. Cache le verbe, puis rappelle-le en imaginant la scène.
+nobasu	伸ばす	Rappel actif	NOBASU : Imagine tendre complètement ton bras : UDE O ___. NOBIRU : s’allonger. Cache le verbe, puis rappelle-le en imaginant la scène.
+tadoru	たどる	Rappel actif	TADORU : Imagine ton doigt suivant un itinéraire : MICHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kooru	凍る	Rappel actif	KOORU : Imagine de l’eau qui devient un glaçon : MIZU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tokeru	溶ける	Rappel actif	TOKERU : Imagine un glaçon qui disparaît dans un verre : KOORI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tokasu	溶かす	Rappel actif	TOKASU : TOKERU : fondre ; TOKASU : faire fondre. SATOU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+furu_shake	振る	Rappel actif	FURU : Imagine agiter ta main pour dire au revoir : TE O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kazaru	飾る	Rappel actif	KAZARU : Imagine poser un bouquet pour embellir la pièce : HEYA O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tsuru	釣る	Rappel actif	TSURU : Imagine le poisson au bout de ta ligne : SAKANA O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+nugu	脱ぐ	Rappel actif	NUGU : Imagine entrer au genkan et retirer tes chaussures : KUTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kaburu	かぶる	Rappel actif	KABURU : Imagine poser un chapeau sur ta tête : BOUSHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kagu	嗅ぐ	Rappel actif	KAGU : Imagine approcher le nez d’une fleur : NIOI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+ajiwau	味わう	Rappel actif	AJIWAU : AJI signifie goût ; imagine déguster chaque bouchée : RYOURI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kusaru	腐る	Rappel actif	KUSARU : Imagine un aliment oublié trop longtemps : TABEMONO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kowagaru	怖がる	Rappel actif	KOWAGARU : KOWAI = effrayant ; KOWAGARU décrit la peur visible d’un autre. INU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+yorokobu	喜ぶ	Rappel actif	YOROKOBU : Imagine le sourire de quelqu’un à qui tu offres un cadeau : TOMODACHI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+okoru_anger	怒る	Rappel actif	OKORU : Imagine une personne qui fronce les sourcils : HAHA GA ___. 起こる = se produire. Cache le verbe, puis rappelle-le en imaginant la scène.
+okoru_happen	起こる	Rappel actif	OKORU : Imagine un événement inattendu : JIKO GA ___. 怒る = se mettre en colère. Cache le verbe, puis rappelle-le en imaginant la scène.
+okosu	起こす	Rappel actif	OKOSU : OKIRU : se lever ; OKOSU : réveiller quelqu’un. KODOMO O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+nemuru	眠る	Rappel actif	NEMURU : NERU inclut se coucher ; NEMURU insiste sur le sommeil. YOKU ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+mezameru	目覚める	Rappel actif	MEZAMERU : ME = œil. Imagine ouvrir les yeux au réveil : ASA HAYAKU ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+ayamaru	謝る	Rappel actif	AYAMARU : Imagine dire pardon après une erreur : TOMODACHI NI ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+azukeru	預ける	Rappel actif	AZUKERU : Imagine remettre ta valise à une consigne : NIMOTSU O ___. AZUKARU : prendre en garde. Cache le verbe, puis rappelle-le en imaginant la scène.
+azukaru	預かる	Rappel actif	AZUKARU : Tu surveilles l’enfant de quelqu’un : KODOMO O ___. AZUKERU : confier. Cache le verbe, puis rappelle-le en imaginant la scène.
+uketoru	受け取る	Rappel actif	UKETORU : UKERU + TORU : recevoir et prendre en main. NIMOTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+uketsukeru	受け付ける	Rappel actif	UKETSUKERU : Imagine un guichet qui reçoit les demandes : YOYAKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kotowaru	断る	Rappel actif	KOTOWARU : Imagine dire poliment non à une invitation : SASOI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+yurusu	許す	Rappel actif	YURUSU : Imagine accepter des excuses et pardonner : AITE O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tachiyoru	立ち寄る	Rappel actif	TACHIYORU : Imagine une petite halte au magasin avant de rentrer : MISE NI ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+torikumu	取り組む	Rappel actif	TORIKUMU : Imagine prendre une tâche difficile à bras-le-corps : KADAI NI ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+minaosu	見直す	Rappel actif	MINAOSU : MIRU + NAOSU : regarder de nouveau pour corriger. KEIKAKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+mimamoru	見守る	Rappel actif	MIMAMORU : MIRU + MAMORU : regarder pour protéger. KODOMO O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+sasaeru	支える	Rappel actif	SASAERU : Imagine la main qui empêche quelqu’un de tomber : KAZOKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+motarasu	もたらす	Rappel actif	MOTARASU : Imagine une nouvelle idée qui transforme la situation : HENKA O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+unagasu	促す	Rappel actif	UNAGASU : Imagine inviter doucement les gens à participer : SANKA O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+sokonau	損なう	Rappel actif	SOKONAU : Imagine une confiance abîmée comme un objet fêlé : SHINRAI O ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+tazusawaru	携わる	Rappel actif	TAZUSAWARU : Imagine rejoindre une équipe de recherche et y contribuer : KENKYUU NI ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+todokooru	滞る	Rappel actif	TODOKOORU : Imagine une file de tâches qui n’avance plus : SHIGOTO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène.
+kanau	叶う	Rappel actif	KANAU : Imagine l’instant où un rêve devient réalité : YUME GA ___. KANAERU : réaliser. Cache le verbe, puis rappelle-le en imaginant la scène.
+kanaeru	叶える	Rappel actif	KANAERU : KANAU : le rêve se réalise ; KANAERU : tu le réalises. YUME O ___. Cache le verbe, puis rappelle-le en imaginant la scène.

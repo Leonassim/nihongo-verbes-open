@@ -1103,6 +1103,401 @@ export const MNEMOS={
     "japonais": "開く",
     "kind": "Repère",
     "astuce": "A-KU (あく) : imagine la porte automatique qui s’ouvre sans que tu la touches. DOA GA AKU. Si tu ouvres la porte toi-même : DOA O AKERU. Cache les mots et rappelle chaque action."
+  },
+  "yobu": {
+    "japonais": "呼ぶ",
+    "kind": "Rappel actif",
+    "astuce": "YOBU : Imagine qu’on appelle ton prénom dans une salle d’attente : NAMAE O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "modoru": {
+    "japonais": "戻る",
+    "kind": "Rappel actif",
+    "astuce": "MODORU : Imagine le trajet inversé, après avoir oublié tes clés : IE NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "modosu": {
+    "japonais": "戻す",
+    "kind": "Rappel actif",
+    "astuce": "MODOSU : MODORU : tu reviens ; MODOSU : tu remets un objet à sa place. HON O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kaeru_change": {
+    "japonais": "変える",
+    "kind": "Rappel actif",
+    "astuce": "KAERU : Imagine que tu modifies ton agenda : YOTEI O ___. KAWARU : le projet change. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kawaru": {
+    "japonais": "変わる",
+    "kind": "Rappel actif",
+    "astuce": "KAWARU : Le ciel change tout seul : TENKI GA ___. KAERU : changer quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kanjiru": {
+    "japonais": "感じる",
+    "kind": "Rappel actif",
+    "astuce": "KANJIRU : Imagine la sensation du vent froid sur tes mains : SAMUSA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "ikiru": {
+    "japonais": "生きる",
+    "kind": "Rappel actif",
+    "astuce": "IKIRU : IKIRU = vivre, IKU = aller. Imagine une vie entière au Japon : NIHON DE ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "okonau": {
+    "japonais": "行う",
+    "kind": "Rappel actif",
+    "astuce": "OKONAU : OKONAU est plus formel que SURU : KAIGI O ___ pour une réunion organisée. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "ataeru": {
+    "japonais": "与える",
+    "kind": "Rappel actif",
+    "astuce": "ATAERU : Imagine un événement qui produit un effet sur toi : EIKYOU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "motomeru": {
+    "japonais": "求める",
+    "kind": "Rappel actif",
+    "astuce": "MOTOMERU : Imagine lever la main pour obtenir de l’aide : TASUKE O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "shimesu": {
+    "japonais": "示す",
+    "kind": "Rappel actif",
+    "astuce": "SHIMESU : Imagine le doigt qui pointe la carte : BASHO O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tomeru": {
+    "japonais": "止める",
+    "kind": "Rappel actif",
+    "astuce": "TOMERU : TOMERU : tu arrêtes la voiture ; TOMARU : elle s’arrête. KURUMA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tomaru_stop": {
+    "japonais": "止まる",
+    "kind": "Rappel actif",
+    "astuce": "TOMARU : Train immobile de lui-même : DENSHA GA ___. TOMERU : arrêter quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tomaru_stay": {
+    "japonais": "泊まる",
+    "kind": "Rappel actif",
+    "astuce": "TOMARU : Même son que 止まる, mais imagine une valise et un lit : HOTERU NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tomeru_stay": {
+    "japonais": "泊める",
+    "kind": "Rappel actif",
+    "astuce": "TOMERU : TOMARU : dormir quelque part ; TOMERU : offrir le lit à quelqu’un. TOMODACHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tsukamaru": {
+    "japonais": "捕まる",
+    "kind": "Rappel actif",
+    "astuce": "TSUKAMARU : TSUKAMARU : être attrapé ; TSUKAMAERU : attraper. Imagine que la personne ne peut plus s’échapper. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tsukamaeru": {
+    "japonais": "捕まえる",
+    "kind": "Rappel actif",
+    "astuce": "TSUKAMAERU : Imagine refermer ta main autour d’un insecte : MUSHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "hirou": {
+    "japonais": "拾う",
+    "kind": "Rappel actif",
+    "astuce": "HIROU : Imagine te pencher pour prendre un portefeuille au sol : SAIFU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "suteru": {
+    "japonais": "捨てる",
+    "kind": "Rappel actif",
+    "astuce": "SUTERU : Imagine le sac que tu mets dans la poubelle : GOMI O ___. HIROU : ramasser. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "nakusu": {
+    "japonais": "なくす",
+    "kind": "Rappel actif",
+    "astuce": "NAKUSU : Tu fouilles tes poches, portefeuille introuvable : SAIFU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "nakunaru_loss": {
+    "japonais": "なくなる",
+    "kind": "Rappel actif",
+    "astuce": "NAKUNARU : NAKUSU : perdre ; NAKUNARU : il n’y en a plus. OKANE GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "arawareru": {
+    "japonais": "現れる",
+    "kind": "Rappel actif",
+    "astuce": "ARAWARERU : Imagine quelqu’un surgir derrière une porte : HITO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "arawasu": {
+    "japonais": "表す",
+    "kind": "Rappel actif",
+    "astuce": "ARAWASU : Imagine rendre visible ce que tu ressens : KIMOCHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kikoeru": {
+    "japonais": "聞こえる",
+    "kind": "Rappel actif",
+    "astuce": "KIKOERU : KIKU : écouter volontairement ; KIKOERU : un son arrive à tes oreilles. KOE GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "mitsukaru": {
+    "japonais": "見つかる",
+    "kind": "Rappel actif",
+    "astuce": "MITSUKARU : MITSUKERU : trouver ; MITSUKARU : les clés sont retrouvées. KAGI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "sugosu": {
+    "japonais": "過ごす",
+    "kind": "Rappel actif",
+    "astuce": "SUGOSU : Imagine une journée entière à la maison : KYUUJITSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "sugiru": {
+    "japonais": "過ぎる",
+    "kind": "Rappel actif",
+    "astuce": "SUGIRU : Imagine l’horloge qui défile : JIKAN GA ___. Le suffixe TABESUGIRU = trop manger. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kawaku": {
+    "japonais": "乾く",
+    "kind": "Rappel actif",
+    "astuce": "KAWAKU : La lessive sèche toute seule : FUKU GA ___. KAWAKASU : sécher quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kawakasu": {
+    "japonais": "乾かす",
+    "kind": "Rappel actif",
+    "astuce": "KAWAKASU : Imagine un sèche-cheveux : KAMI O ___. KAWAKU : devenir sec. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "nureru": {
+    "japonais": "濡れる",
+    "kind": "Rappel actif",
+    "astuce": "NURERU : Imagine ta chemise trempée sous la pluie : FUKU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "nurasu": {
+    "japonais": "濡らす",
+    "kind": "Rappel actif",
+    "astuce": "NURASU : Imagine passer une serviette sous le robinet : TAORU O ___. NURERU : être mouillé. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "wareru": {
+    "japonais": "割れる",
+    "kind": "Rappel actif",
+    "astuce": "WARERU : Le verre tombe et se brise : KOPPU GA ___. WARU : casser. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "waru": {
+    "japonais": "割る",
+    "kind": "Rappel actif",
+    "astuce": "WARU : Imagine casser un œuf sur le bord d’un bol : TAMAGO O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "yogoreru": {
+    "japonais": "汚れる",
+    "kind": "Rappel actif",
+    "astuce": "YOGORERU : Imagine rentrer avec des chaussures pleines de boue : KUTSU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "yogosu": {
+    "japonais": "汚す",
+    "kind": "Rappel actif",
+    "astuce": "YOGOSU : Imagine renverser du café sur ta chemise : FUKU O ___. YOGORERU : se salir. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "saku": {
+    "japonais": "咲く",
+    "kind": "Rappel actif",
+    "astuce": "SAKU : Imagine des branches qui se couvrent de fleurs au printemps : SAKURA GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "shimeru_occupy": {
+    "japonais": "占める",
+    "kind": "Rappel actif",
+    "astuce": "SHIMERU : Imagine un graphique dont une catégorie prend la moitié : HANBUN O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tsumu": {
+    "japonais": "積む",
+    "kind": "Rappel actif",
+    "astuce": "TSUMU : Imagine empiler des cartons dans un camion : NIMOTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "fukuramu": {
+    "japonais": "膨らむ",
+    "kind": "Rappel actif",
+    "astuce": "FUKURAMU : Imagine le ballon qui grossit quand tu souffles : FUUSEN GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "nobiru": {
+    "japonais": "伸びる",
+    "kind": "Rappel actif",
+    "astuce": "NOBIRU : Imagine tes cheveux qui s’allongent : KAMI GA ___. NOBASU : allonger. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "nobasu": {
+    "japonais": "伸ばす",
+    "kind": "Rappel actif",
+    "astuce": "NOBASU : Imagine tendre complètement ton bras : UDE O ___. NOBIRU : s’allonger. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tadoru": {
+    "japonais": "たどる",
+    "kind": "Rappel actif",
+    "astuce": "TADORU : Imagine ton doigt suivant un itinéraire : MICHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kooru": {
+    "japonais": "凍る",
+    "kind": "Rappel actif",
+    "astuce": "KOORU : Imagine de l’eau qui devient un glaçon : MIZU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tokeru": {
+    "japonais": "溶ける",
+    "kind": "Rappel actif",
+    "astuce": "TOKERU : Imagine un glaçon qui disparaît dans un verre : KOORI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tokasu": {
+    "japonais": "溶かす",
+    "kind": "Rappel actif",
+    "astuce": "TOKASU : TOKERU : fondre ; TOKASU : faire fondre. SATOU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "furu_shake": {
+    "japonais": "振る",
+    "kind": "Rappel actif",
+    "astuce": "FURU : Imagine agiter ta main pour dire au revoir : TE O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kazaru": {
+    "japonais": "飾る",
+    "kind": "Rappel actif",
+    "astuce": "KAZARU : Imagine poser un bouquet pour embellir la pièce : HEYA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tsuru": {
+    "japonais": "釣る",
+    "kind": "Rappel actif",
+    "astuce": "TSURU : Imagine le poisson au bout de ta ligne : SAKANA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "nugu": {
+    "japonais": "脱ぐ",
+    "kind": "Rappel actif",
+    "astuce": "NUGU : Imagine entrer au genkan et retirer tes chaussures : KUTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kaburu": {
+    "japonais": "かぶる",
+    "kind": "Rappel actif",
+    "astuce": "KABURU : Imagine poser un chapeau sur ta tête : BOUSHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kagu": {
+    "japonais": "嗅ぐ",
+    "kind": "Rappel actif",
+    "astuce": "KAGU : Imagine approcher le nez d’une fleur : NIOI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "ajiwau": {
+    "japonais": "味わう",
+    "kind": "Rappel actif",
+    "astuce": "AJIWAU : AJI signifie goût ; imagine déguster chaque bouchée : RYOURI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kusaru": {
+    "japonais": "腐る",
+    "kind": "Rappel actif",
+    "astuce": "KUSARU : Imagine un aliment oublié trop longtemps : TABEMONO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kowagaru": {
+    "japonais": "怖がる",
+    "kind": "Rappel actif",
+    "astuce": "KOWAGARU : KOWAI = effrayant ; KOWAGARU décrit la peur visible d’un autre. INU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "yorokobu": {
+    "japonais": "喜ぶ",
+    "kind": "Rappel actif",
+    "astuce": "YOROKOBU : Imagine le sourire de quelqu’un à qui tu offres un cadeau : TOMODACHI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "okoru_anger": {
+    "japonais": "怒る",
+    "kind": "Rappel actif",
+    "astuce": "OKORU : Imagine une personne qui fronce les sourcils : HAHA GA ___. 起こる = se produire. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "okoru_happen": {
+    "japonais": "起こる",
+    "kind": "Rappel actif",
+    "astuce": "OKORU : Imagine un événement inattendu : JIKO GA ___. 怒る = se mettre en colère. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "okosu": {
+    "japonais": "起こす",
+    "kind": "Rappel actif",
+    "astuce": "OKOSU : OKIRU : se lever ; OKOSU : réveiller quelqu’un. KODOMO O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "nemuru": {
+    "japonais": "眠る",
+    "kind": "Rappel actif",
+    "astuce": "NEMURU : NERU inclut se coucher ; NEMURU insiste sur le sommeil. YOKU ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "mezameru": {
+    "japonais": "目覚める",
+    "kind": "Rappel actif",
+    "astuce": "MEZAMERU : ME = œil. Imagine ouvrir les yeux au réveil : ASA HAYAKU ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "ayamaru": {
+    "japonais": "謝る",
+    "kind": "Rappel actif",
+    "astuce": "AYAMARU : Imagine dire pardon après une erreur : TOMODACHI NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "azukeru": {
+    "japonais": "預ける",
+    "kind": "Rappel actif",
+    "astuce": "AZUKERU : Imagine remettre ta valise à une consigne : NIMOTSU O ___. AZUKARU : prendre en garde. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "azukaru": {
+    "japonais": "預かる",
+    "kind": "Rappel actif",
+    "astuce": "AZUKARU : Tu surveilles l’enfant de quelqu’un : KODOMO O ___. AZUKERU : confier. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "uketoru": {
+    "japonais": "受け取る",
+    "kind": "Rappel actif",
+    "astuce": "UKETORU : UKERU + TORU : recevoir et prendre en main. NIMOTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "uketsukeru": {
+    "japonais": "受け付ける",
+    "kind": "Rappel actif",
+    "astuce": "UKETSUKERU : Imagine un guichet qui reçoit les demandes : YOYAKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kotowaru": {
+    "japonais": "断る",
+    "kind": "Rappel actif",
+    "astuce": "KOTOWARU : Imagine dire poliment non à une invitation : SASOI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "yurusu": {
+    "japonais": "許す",
+    "kind": "Rappel actif",
+    "astuce": "YURUSU : Imagine accepter des excuses et pardonner : AITE O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tachiyoru": {
+    "japonais": "立ち寄る",
+    "kind": "Rappel actif",
+    "astuce": "TACHIYORU : Imagine une petite halte au magasin avant de rentrer : MISE NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "torikumu": {
+    "japonais": "取り組む",
+    "kind": "Rappel actif",
+    "astuce": "TORIKUMU : Imagine prendre une tâche difficile à bras-le-corps : KADAI NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "minaosu": {
+    "japonais": "見直す",
+    "kind": "Rappel actif",
+    "astuce": "MINAOSU : MIRU + NAOSU : regarder de nouveau pour corriger. KEIKAKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "mimamoru": {
+    "japonais": "見守る",
+    "kind": "Rappel actif",
+    "astuce": "MIMAMORU : MIRU + MAMORU : regarder pour protéger. KODOMO O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "sasaeru": {
+    "japonais": "支える",
+    "kind": "Rappel actif",
+    "astuce": "SASAERU : Imagine la main qui empêche quelqu’un de tomber : KAZOKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "motarasu": {
+    "japonais": "もたらす",
+    "kind": "Rappel actif",
+    "astuce": "MOTARASU : Imagine une nouvelle idée qui transforme la situation : HENKA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "unagasu": {
+    "japonais": "促す",
+    "kind": "Rappel actif",
+    "astuce": "UNAGASU : Imagine inviter doucement les gens à participer : SANKA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "sokonau": {
+    "japonais": "損なう",
+    "kind": "Rappel actif",
+    "astuce": "SOKONAU : Imagine une confiance abîmée comme un objet fêlé : SHINRAI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "tazusawaru": {
+    "japonais": "携わる",
+    "kind": "Rappel actif",
+    "astuce": "TAZUSAWARU : Imagine rejoindre une équipe de recherche et y contribuer : KENKYUU NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "todokooru": {
+    "japonais": "滞る",
+    "kind": "Rappel actif",
+    "astuce": "TODOKOORU : Imagine une file de tâches qui n’avance plus : SHIGOTO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kanau": {
+    "japonais": "叶う",
+    "kind": "Rappel actif",
+    "astuce": "KANAU : Imagine l’instant où un rêve devient réalité : YUME GA ___. KANAERU : réaliser. Cache le verbe, puis rappelle-le en imaginant la scène."
+  },
+  "kanaeru": {
+    "japonais": "叶える",
+    "kind": "Rappel actif",
+    "astuce": "KANAERU : KANAU : le rêve se réalise ; KANAERU : tu le réalises. YUME O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
   }
 };
 export function memoryTip(v,metadata,extra){const m=MNEMOS[v.id];if(m&&m.japonais!==v.japonais)return null;if(m?.japonais===v.japonais)return {label:m.kind==="Son-image"?"Mnémotechnique":m.kind==="Repère"?"Repère de mémoire":"Rappel actif",text:m.astuce};if(metadata)return {label:"Exemple",text:metadata.exemple+" — "+metadata.traduction};if(extra)return {label:"Exemple et usages",text:extra.note};return null}

@@ -746,8 +746,8 @@ export const MNEMOS={
   },
   "hiraku": {
     "japonais": "開く",
-    "kind": "Repère",
-    "astuce": "HI-RA-KU (ひらく) : imagine les deux pages d’un livre qui s’écartent. HON O HIRAKU (ouvrir un livre). Pour une porte qu’on déverrouille ou ouvre, DOA O AKERU. Cache HIRAKU et retrouve le verbe en ouvrant un livre."
+    "kind": "Son-image",
+    "astuce": "Hiraku : imagine que tu OUVRES un atlas géant à la page de l’IRAK. Le nom IRAK est presque le verbe : H + IRAK + U = HIRAKU, prononcé HI-RA-KU (ひらく). Rappelle cette image en ouvrant un livre : HON O HIRAKU."
   },
   "torikaeru": {
     "japonais": "取り替える",

@@ -76,6 +76,17 @@ try{
  const displayContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  const displayPage=await displayContext.newPage();displayPage.on("pageerror",e=>errors.push(e.message));
  await displayPage.goto(app);
+ // Search the catalogue without introducing or reviewing a verb.
+ await displayPage.locator('button[data-view="bank"]').click();
+ for(const query of ["Tabemashita","食べた","タベナカッタ"]){
+  await displayPage.locator("#search").fill(query);
+  assert.match(await displayPage.locator("#verb-list .bank-item").first().textContent(),/Taberu/);
+ }
+ await displayPage.locator("#search").fill("imasu");
+ assert.match(await displayPage.locator("#verb-list .bank-item").first().textContent(),/Iru/);
+ await displayPage.locator("#search").fill("");
+ assert.equal(await displayPage.locator("#verb-list .bank-item").count(),0);
+
  await displayPage.evaluate(()=>{const key="nihongo-open:/",d=JSON.parse(localStorage.getItem(key)||"{}");d.events=[{id:"example",verb:"taberu",form:"te",ok:1,bad:0,streak:1,rev:0,at:Date.now(),kind:"answer"}];localStorage.setItem(key,JSON.stringify(d))});
  await displayPage.reload();
  await displayPage.locator('button[data-view="train"]').click();

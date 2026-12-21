@@ -9,6 +9,20 @@ from nihongo import *
 class Tests(unittest.TestCase):
     def setUp(self):
         self.bank=read_bank(ROOT/"verbes.tsv")
+    def test_search_conjugated_forms(self):
+        cases={"taberu":["Tabemashita","食べた","たべなかった","タベマシタ","tabe mashita","食べられる","MANGER"],
+               "iku":["行って","itta","ikanai"],"kuru":["来なかった","KIMASU","きて"],
+               "aru":["arimasu","なかった"],"iru":["imasu","いました"],
+               "suru":["shita","seyo","せよ"],"benkyou":["勉強しました","benkyou shimashita"]}
+        for ident,queries in cases.items():
+            for query in queries:
+                with self.subTest(ident=ident,query=query):
+                    self.assertTrue(verb_search_matches(self.bank[ident],query))
+        self.assertEqual(verb_search_rank(self.bank["iru"],"imasu"),0)
+        self.assertEqual(verb_search_rank(self.bank["aru"],"imasu"),2)
+        self.assertFalse(verb_search_matches(self.bank["taberu"],"nomimashita"))
+        self.assertTrue(verb_search_matches(self.bank["taberu"],""))
+
     def test_enter_binding_consumes_event(self):
         from unittest.mock import Mock
         widget, action=Mock(), Mock()

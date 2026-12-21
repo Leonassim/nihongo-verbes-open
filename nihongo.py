@@ -27,6 +27,7 @@ from adaptive import adaptive_question, study_gap
 from datetime import date, timedelta, datetime
 from pathlib import Path
 from dataclasses import dataclass, asdict
+from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parent
 STORE = Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share"))) / "nihongo-verbes-open"
@@ -530,6 +531,38 @@ def answer_matches(answer, v, target, script="Toutes les écritures"):
         if reading!=conjugate(v)[target]: written.add(normalize(reading))
         if normalize(kana_text(answer)) in written and not re.fullmatch(r"[a-z]+",n):return True
     return script!="Japonais" and n in alternatives
+
+def search_key(text):
+    """Normalize conjugated forms without losing Japanese characters."""
+    return normalize(kana_text(unicodedata.normalize("NFKC",text)))
+
+@lru_cache(maxsize=4096)
+def verb_search_index(v):
+    forms=conjugate(v)
+    values=[v.romaji,v.japonais,*v.japonais.split("/")]
+    for t,roman in forms.items():
+        if t=="group" or not allowed(v,t):continue
+        values.extend((roman,hiragana(roman),*japanese_forms(v,t)))
+        values.append(roman.replace("shi","si").replace("chi","ti").replace("tsu","tu").replace("fu","hu"))
+    if v.groupe==3 and v.romaji.endswith("suru"):
+        values.extend((v.romaji[:-4]+"seyo",hiragana(v.romaji[:-4]+"seyo")))
+        values.extend(x[:-2]+"せよ" for x in japanese_forms(v,"imp") if x.endswith("しろ"))
+    extra=extra_senses(v)
+    french=normalize_french(v.francais+" "+(extra["sens"] if extra else ""))
+    return tuple(dict.fromkeys(search_key(x) for x in values)),french
+
+def verb_search_rank(v,query):
+    if not query.strip():return 0
+    key=search_key(query)
+    french=normalize_french(query)
+    forms,gloss=verb_search_index(v)
+    if key and key in forms:return 0
+    if key and any(form.startswith(key) for form in forms) or french and french in gloss:return 1
+    if key and any(key in form for form in forms):return 2
+    return None
+
+def verb_search_matches(v,query):
+    return verb_search_rank(v,query) is not None
 
 def read_bank(path):
     result = {}
@@ -2410,7 +2443,7 @@ def main():
             summary_details[name]=label(box,"",size=10,color=MUTED,bg=color,wraplength=250,justify="left");summary_details[name].pack(anchor="w",padx=12,pady=(0,8))
         tools=frame(content); tools.pack(fill="x",pady=(0,10))
         search=tk.StringVar(); filter_v=tk.StringVar(value="Tous les verbes")
-        label(tools,"Rechercher",size=10,bold=True).pack(side="left",padx=(0,6))
+        label(tools,"Rechercher (forme ou sens)",size=10,bold=True).pack(side="left",padx=(0,6))
         entry(tools,search).pack(side="left",fill="x",expand=True,ipady=5)
         selector=combo(tools,filter_v,FILTERS,23); selector.pack(side="left",padx=8)
         button(tools,"+ Ajouter",lambda: edit(),True).pack(side="right")
@@ -2446,12 +2479,12 @@ def main():
         button(actions,"Exporter les verbes",lambda: export_bank()).pack(side="right",padx=7)
         def refresh(*_):
             nonlocal displayed
-            n=normalize(search.get())
+            query=search.get().strip()
             entries=[]
             targets=tuple(t for t in FORMS if t!="group")
-            for v in trainer.pool(filter_v.get()):
+            for v in (trainer.verbs.values() if query and filter_v.get()=="Tous les verbes" else trainer.pool(filter_v.get())):
                 reading=hiragana(v.romaji)
-                if n and n not in normalize(v.romaji+" "+v.francais+" "+v.japonais+" "+reading): continue
+                if not verb_search_matches(v,query): continue
                 vocab=trainer.completion(v,VOCAB); conj=trainer.completion(v,targets)
                 values=(roman_title(v.romaji),v.japonais,reading,french_title(v.francais),f"{v.groupe} · "+GROUPS[v.groupe].split(" · ",1)[1].split(" (")[0],
                         LESSONS[v.lecon],completion_bar(*vocab),completion_bar(*conj))
@@ -2460,7 +2493,8 @@ def main():
                 entries.append((v.id,values,keys,conj[0]==conj[1]))
             column=cols.index(sort_state[0])
             entries.sort(key=lambda row:(row[2][column],row[2][0]),reverse=sort_state[1])
-            count_label.configure(text=f"{len(entries)} / {len(trainer.personal_verbs())} verbes personnels")
+            if query:entries.sort(key=lambda row:verb_search_rank(trainer.verbs[row[0]],query))
+            count_label.configure(text=f"{len(entries)} résultat(s) · catalogue" if query and filter_v.get()=="Tous les verbes" else f"{len(entries)} / {len(trainer.personal_verbs())} verbes personnels")
             forms=[t for t in (trainer.learning.get("program") or {}).get("forms",FORMS) if t in FORMS and t!="group"]
             r=insights.bank_insights(trainer.program_verbs(),trainer.personal_verbs(),forms,trainer.state["stats"],trainer.learning,allowed)
             w=r["weak"]

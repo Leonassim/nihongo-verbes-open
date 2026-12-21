@@ -1,0 +1,9 @@
+.lexicon{max-width:850px;margin:auto;padding:24px 20px 60px}
+.lexicon h1{margin:18px 0 4px}.lexicon p,.lexicon footer{color:var(--muted);line-height:1.5}
+.lexicon-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.45fr);gap:12px;padding:14px}
+.lexicon-controls input,.lexicon-controls select{width:100%;margin:4px 0 0;min-width:0}
+.lexicon #results{display:grid;gap:8px}
+.lexicon details{background:white;border:1px solid var(--line);border-radius:12px;padding:12px 16px;overflow-wrap:anywhere}
+.lexicon summary{cursor:pointer;line-height:1.5}.lexicon summary strong{font-size:19px;margin-right:8px}.lexicon summary small{color:var(--muted);display:inline-block}
+.lexicon details p{margin:8px 0}.lexicon footer{font-size:12px;margin:24px 0}.lexicon #more{margin:14px 0}
+@media(max-width:560px){.lexicon{padding:16px 12px 45px}.lexicon-controls{grid-template-columns:1fr}}

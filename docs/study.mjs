@@ -252,6 +252,7 @@ function changeBankScope(scope){
  $("search").placeholder=scope==="catalogue"?"Catalogue : forme ou sens…":"Mes verbes : forme ou sens…";
  $("bank-selection-status").textContent="";renderBank();
 }
+$("lexicon-open").onclick=()=>{location.href="lexicon.html"};
 $("bank-personal").onclick=()=>changeBankScope("personal");$("bank-catalogue").onclick=()=>changeBankScope("catalogue");
 $("bank-select-all").onclick=()=>{for(const id of bankVisible)bankChecked.add(id);renderBank()};
 $("bank-clear").onclick=()=>{bankChecked.clear();renderBank()};

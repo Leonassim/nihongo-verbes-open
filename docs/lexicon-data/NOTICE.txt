@@ -1,0 +1,17 @@
+JMdict reference extract — Japanese and English data
+Copyright James William Breen and Electronic Dictionary Research and Development Group (EDRDG).
+Licensed under Creative Commons Attribution-ShareAlike 4.0 International:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Dictionary licence: https://www.edrdg.org/edrdg/licence.html
+Project and source documentation: https://www.edrdg.org/jmdict/j_jmdict.html
+Source: https://www.edrdg.org/pub/Nihongo/JMdict.gz
+Downloaded 2026-12-21. The source file SHA-256 is recorded in manifest.json.
+Modifications: verb senses extracted, other languages omitted, JSON compressed
+and partitioned, indicative romanizations and links to existing study cards added.
+The data and adaptations in this directory are CC BY-SA 4.0, not GPL.
+No French dictionary glosses are redistributed. The original study cards remain
+separate. No endorsement by EDRDG is implied.
+
+Regular update procedure: download the latest JMdict.gz from the official
+source, run python3 import_jmdict.py JMdict.gz and run the tests. Refresh at
+least monthly; increment the service-worker cache version for each update.

@@ -28,7 +28,7 @@ data.verbs=[...new Map([...(data.verbs||[]),...CATALOGUE,...data.custom].map(v=>
 data.learning={...newLearning(),...data.learning};
 data.learningRecords=data.learningRecords||{};captureLearning(data.learning,data.learningRecords,0);
 data.writing=["hiragana","katakana"].includes(data.writing)?"furigana":["romaji","kanji","furigana","furigana_fr"].includes(data.writing)?data.writing:"romaji";
-let pairingBusy=false,busy=false,current=null,answered=false,total=0,hits=0,latest=null,recent=[],due=[],active="train",reverse=false,started=false,session={forms:CORE,rate:20,length:"10",mode:"mix",deck:"essential",errors:false};
+let pairingBusy=false,busy=false,lastSyncOk=false,current=null,answered=false,total=0,hits=0,latest=null,recent=[],due=[],active="train",reverse=false,started=false,session={forms:CORE,rate:20,length:"10",mode:"mix",deck:"essential",errors:false};
 function persist(){if(!KEY)return false;try{captureLearning(data.learning,data.learningRecords);localStorage.setItem(KEY,JSON.stringify(data));return true}catch{$("sync-status").textContent="Stockage local indisponible";return false}}
 let statsCache=null;
 function stats(){
@@ -41,7 +41,7 @@ function stats(){
 function setStatus(s){$("sync-status").textContent=s}
 function qSettings(){return {selection:deckNames[$("deck").value]||defaults.selection,source:modes[$("mode").value]||defaults.source,length:$("length").value,targets:[...document.querySelectorAll("#forms input:checked")].map(x=>x.value),vocab_rate:$("vocab").value+" %"}}
 function controls(){const s={...defaults,...data.settings};$("deck").value=Object.keys(deckNames).find(k=>deckNames[k]===s.selection)||"essential";$("mode").value=Object.keys(modes).find(k=>modes[k]===s.source)||"mix";$("length").value=["5","10","20","Libre"].includes(s.length)?s.length:"10";$("vocab").value=["0","20","40","60","100"].includes(String(parseInt(s.vocab_rate)))?String(parseInt(s.vocab_rate)):"20";for(const el of document.querySelectorAll("#forms input"))el.checked=s.targets?.includes(el.value)}
-async function sync(options={}){if(busy||(pairingBusy&&!options.fromPair))return false;if(!config){setStatus("Local · non relié");return false}busy=true;$("sync").disabled=true;setStatus("Synchronisation…");
+async function sync(options={}){if(busy||(pairingBusy&&!options.fromPair))return false;if(!config){setStatus("Local · non relié");return false}busy=true;lastSyncOk=false;$("sync").disabled=true;setStatus("Synchronisation…");
  let synchronized=false;
  try{
  captureLearning(data.learning,data.learningRecords);const learning=pendingLearning(data.learningRecords),outgoing=data.events.slice(0,400), custom=[...data.custom], dirty=data.dirty, changed=data.changed, settings={...data.settings};
@@ -52,8 +52,8 @@ async function sync(options={}){if(busy||(pairingBusy&&!options.fromPair))return
  data.base=result.stats;data.personalIds=(result.custom||[]).map(v=>v.id);if(Array.isArray(result.history))data.history=result.history;data.verbs=[...new Map([...CATALOGUE,...result.custom].map(v=>[v.id,v])).values()];if(Array.isArray(result.learning)){captureLearning(data.learning,data.learningRecords);mergeLearning(data.learning,data.learningRecords,result.learning)}
  if(!data.dirty||data.changed===changed){if(dirty)data.dirty=false;if(result.settings){data.settings={...defaults,...result.settings};data.changed=result.changed||0; if(!started)controls()}}
  for(const v of data.custom){const i=data.verbs.findIndex(x=>x.id===v.id);if(i>=0)data.verbs[i]=v;else data.verbs.push(v)}
- data.syncedRepository=parse(config).repo;const saved=persist();if(saved)setStatus(data.events.length?data.events.length+" réponses en attente":"Synchronisé");$("bank-count").textContent=personal().length;
- if(active==="bank")renderBank();if(active==="learning")refreshLearning();if(active==="progress"){renderProgress();renderDevices()}if(!started&&data.verbs.length&&active==="train"){controls();newSession(false)}
+ data.syncedRepository=parse(config).repo;const saved=persist();lastSyncOk=saved;if(saved)setStatus(data.events.length?data.events.length+" réponses en attente":"Synchronisé");$("bank-count").textContent=personal().length;
+ if(active==="bank")renderBank();if(active==="learning"){refreshLearning();refreshDiscoveryAfterSync()} if(active==="progress"){renderProgress();renderDevices()}if(!started&&data.verbs.length&&active==="train"){controls();newSession(false)}
  return saved;
  }catch(e){setStatus("Non synchronisé · données locales");connectionStatus(pairingError(e),"error");return false}
  finally{busy=false;$("sync").disabled=false;if(synchronized&&navigator.onLine&&(data.events.length>0||data.custom.length>0||data.dirty||pendingLearning(data.learningRecords).length>0))setTimeout(sync,200)}
@@ -106,7 +106,7 @@ let fitFrame=0;function fitSoon(){cancelAnimationFrame(fitFrame);fitFrame=reques
 window.addEventListener("resize",fitSoon);
 if("ResizeObserver" in window){new ResizeObserver(fitSoon).observe(document.querySelector("main"))}
 function make(tag,txt,cls){const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el}
-let discoveryIndex=null,dailyDiscovery=false,learningScreen="home",discoveryCap=null,discoveryDay=null,discoveryBefore=new Set();
+let discoveryIndex=null,dailyDiscovery=false,learningScreen="home",discoveryCap=null,discoveryDay=null,discoveryBefore=new Set(),discoveryShown=null,quotaWaiting=false;
 function action(text,handler,secondary=false){const button=make("button",text,secondary?"secondary":undefined);button.type="button";button.onclick=handler;return button}
 function restoreExercise(){if($("exercise-shell").parentElement!==$("train"))$("train-exercise-anchor").before($("exercise-shell"))}
 function showLearning(screen){closeKanji();learningScreen=screen;const panels={home:"learning-home",setup:"learning-review-setup",extra:"learning-discovery-setup",preferences:"learning-pref-panel",discovery:"discovery-card",exercise:"learning-exercise"};for(const [k,id] of Object.entries(panels))$(id).hidden=k!==screen;$("learning-title").textContent={home:"Vocabulaire",setup:"Révision du vocabulaire",extra:"Découvrir",preferences:"Préférences",discovery:"Découvrir",exercise:"Révision"}[screen];$("learning-back").hidden=screen==="home";if(screen==="exercise")$("learning-exercise").append($("exercise-shell"));else restoreExercise();refreshLearning();window.scrollTo(0,0)}
@@ -115,16 +115,42 @@ function remainingToday(){return discoveries(data.learning,programPool(),stats()
 function refreshLearning(){
  refreshProgram();$("bank-count").textContent=personal().length;updateResume();
  if(learningScreen==="home"){
-  const n=new Set(dailyQueue().map(q=>q.v.id)).size,remaining=remainingToday();
-  $("home-daily").textContent=n||remaining?n+" à revoir · "+remaining+" à découvrir":"Objectif du jour atteint";
+  const n=new Set(dailyQueue().map(q=>q.v.id)).size,remaining=remainingToday(),today=todayVerbs(data.learning,data.verbs);
+  $("home-daily").textContent=quotaWaiting?"Synchronisation des découvertes…":n||remaining?n+" à revoir · "+remaining+" à découvrir":"Objectif du jour atteint";
+  const list=$("home-today");list.replaceChildren();
+  const head=make("span","Découverts aujourd’hui · "+today.length+(today.length>data.learning.limit?" (objectif : "+data.learning.limit+")":" / "+data.learning.limit),"today-heading");list.append(head);
+  if(!today.length)list.append(make("span","Aucun pour l’instant.","today-empty"));
+  else for(const v of today){const item=make("span",undefined,"today-word");item.append(make("strong",titleCase(v.romaji)+" · "+v.japonais),make("small",titleCase(v.francais)));list.append(item)}
  }else if(learningScreen==="setup")updateReviewSetup();else if(learningScreen==="preferences")updatePreferences();
+}
+async function withFreshQuota(action){
+ if(quotaWaiting)return;
+ if(!config){action();return}
+ const screen=learningScreen;quotaWaiting=true;
+ for(const id of ["learning-daily","learning-extra-start","again"])$(id).disabled=true;
+ $("quota-status").textContent="Vérification des découvertes synchronisées…";refreshLearning();
+ let ok=false;
+ try{
+  if(busy){while(busy)await new Promise(r=>setTimeout(r,50));ok=lastSyncOk}
+  else ok=await sync();
+  if(active!=="learning"||learningScreen!==screen)return;
+  if(ok||confirm("La synchronisation est indisponible. Continuer avec le quota local ? Les découvertes faites sur un autre appareil peuvent manquer."))action();
+ }finally{
+  quotaWaiting=false;for(const id of ["learning-daily","learning-extra-start","again"])$(id).disabled=false;
+  $("quota-status").textContent="";if(active==="learning")refreshLearning();
+ }
+}
+function refreshDiscoveryAfterSync(){
+ if(learningScreen==="discovery"&&discoveryShown&&!discoveryCandidates().some(v=>v.id===discoveryShown)){
+  discoveryShown=null;renderDiscovery();
+ }
 }
 function updateResume(){const prev=lastDiscovery(data.learning,data.verbs),b=$("learning-previous-setup");b.disabled=!prev.verbs.length;b.textContent=prev.day?`Dernière découverte · ${prev.day.slice(8)}/${prev.day.slice(5,7)} (${prev.verbs.length})`:"Dernière découverte"}
 function batchHistory(){return todayVerbs(data.learning,data.verbs).filter(v=>!discoveryBefore.has(v.id))}
 function discoveryCandidates(){return discoveries(data.learning,programPool(),stats(),DISCOVERY,localDay(),discoveryDay===localDay()&&discoveryCap!==null?discoveryCap:data.learning.limit)}
 function openDiscovery(extra=null){
  discoveryDay=localDay();discoveryBefore=new Set(todayVerbs(data.learning,data.verbs).map(v=>v.id));
- discoveryCap=extra===null?null:discoveryBefore.size+extra;guidedDifficult.clear();
+ discoveryCap=extra===null?null:discoveryBefore.size+extra;discoveryShown=null;guidedDifficult.clear();
  showLearning("discovery");renderDiscovery();
 }
 function startResume(){const q=dailyQueue();if(!q.length){openDiscovery();return}startReview(q,false,true)}
@@ -136,7 +162,7 @@ function renderDiscovery(index=null){
  const history=batchHistory(),candidates=discoveryCandidates();
  discoveryIndex=index===null?history.length:Math.max(0,Math.min(index,history.length));
  const box=$("discovery-card");closeKanji();box.replaceChildren();
- const reviewing=discoveryIndex<history.length,v=reviewing?history[discoveryIndex]:candidates[0];
+ const reviewing=discoveryIndex<history.length,v=reviewing?history[discoveryIndex]:candidates[0];discoveryShown=!reviewing&&v?v.id:null;
  const buttons=make("div",undefined,"learning-actions");
  if(!v){box.append(make("h2",history.length?"Découverte terminée":"Aucun nouveau verbe à découvrir"),make("p",history.length?"Retrouve maintenant ces verbes sans aide.":"Pas de nouvelle découverte prévue dans cette séance."));if(history.length)buttons.append(action("Verbe précédent",()=>renderDiscovery(history.length-1),true),action("Mémoriser ces verbes",practiceDiscovery));buttons.append(action("Retour au vocabulaire",()=>showLearning("home"),true));box.append(buttons);return}
  box.append(make("span",reviewing?`Verbe ${discoveryIndex+1} / ${history.length} · déjà découvert`:`${candidates.length} nouveau${candidates.length>1?"x verbes restants":" verbe restant"}`,"eyebrow"));
@@ -157,7 +183,7 @@ function practiceDiscovery(){
 }
 function initialRecall(v){
  const coach=new RecallCoach(),box=$("discovery-card");
- const finish=()=>{if(discoveryCandidates().some(x=>x.id===v.id))introduce(data.learning,v);persist();renderDiscovery();sync()};
+ const finish=()=>{if(quotaWaiting)return;if(discoveryCandidates().some(x=>x.id===v.id))introduce(data.learning,v);discoveryShown=null;persist();if(config)withFreshQuota(renderDiscovery);else renderDiscovery()};
  function render(){
   coach.reset();closeKanji();box.replaceChildren();
   box.append(make("span","Rappel actif","eyebrow"),make("h2",titleCase(v.francais)),make("p","Retrouve la forme dictionnaire, en romaji ou en japonais."));
@@ -310,7 +336,7 @@ function renderMemory(){
  graph.append(svg);const next=resumeVerbs(data.learning,data.verbs,stats());$("memory-next").textContent=next.length?`${next.length} verbes à revoir dans les deux sens, puis de nouvelles découvertes si tu en as envie.`:"Découvre quelques verbes, à ton rythme.";$("memory-resume").textContent=next.length?"Reprendre":"Découvrir";
 }
 $("memory-period").onchange=renderMemory;
-$("memory-resume").onclick=()=>{view("learning");dailyDiscovery=false;startResume()};
+$("memory-resume").onclick=()=>{view("learning");dailyDiscovery=false;withFreshQuota(startResume)};
 function renderProgress(){renderMemory();if($("advanced-stats").open)renderDetailedProgress()}
 function renderDetailedProgress(){renderActivity();renderLearningMetrics();
  const summary=progressSummary(progressScope(),stats()),total=summary.total;
@@ -437,8 +463,8 @@ $("discovery-priority").onchange=()=>{$("prioritize").disabled=!$("discovery-pri
 $("prioritize").onclick=()=>{const id=$("discovery-priority").value;if(id&&!data.learning.priority.includes(id)){data.learning.priority.push(id);persist();refreshLearning();sync()}};
 $("learning-back").onclick=()=>showLearning("home");$("learning-preferences").onclick=()=>showLearning("preferences");$("learning-setup").onclick=()=>showLearning("setup");
 $("learning-discover").onclick=()=>showLearning("extra");
-$("learning-extra-start").onclick=()=>openDiscovery(Number($("learning-extra-count").value));
-$("learning-daily").onclick=()=>{dailyDiscovery=false;startResume()};
+$("learning-extra-start").onclick=()=>{const n=Number($("learning-extra-count").value);withFreshQuota(()=>openDiscovery(n))};
+$("learning-daily").onclick=()=>{dailyDiscovery=false;withFreshQuota(startResume)};
 $("learning-previous-setup").onclick=startPrevious;
 $("learning-today").onclick=()=>{dailyDiscovery=false;startReview(reviewQuestions(todayVerbs(data.learning,data.verbs)))};
 $("learning-review").onclick=()=>{dailyDiscovery=false;startReview(dueQuestions(data.learning,programPool(),stats()))};
@@ -446,7 +472,7 @@ $("review-direction").onchange=updateReviewSetup;$("review-scope").onchange=upda
 $("learning-start-review").onclick=()=>{const length=$("review-length").value;startReview(vocabularyQuestions(data.learning,programPool(),stats(),$("review-direction").value,$("review-scope").value,length==="Tous"?null:Number(length)))};
 $("bank-sort").onchange=renderBank;$("bank-order").onclick=()=>{bankReverse=!bankReverse;$("bank-order").textContent=bankReverse?"↓":"↑";renderBank()};
 $("progress-sort").onchange=()=>{verbLimit=12;renderVerbProgress()};$("progress-order").onclick=()=>{progressReverse=!progressReverse;$("progress-order").textContent=progressReverse?"↓":"↑";verbLimit=12;renderVerbProgress()};
-$("again").onclick=()=>session.guided?showLearning("home"):session.resume?(remainingToday()?openDiscovery():showLearning("home")):session.daily?newOptimizedSession():session.review?showLearning("setup"):session.optimized?newOptimizedSession():newSession();
+$("again").onclick=()=>session.guided?showLearning("home"):session.resume?withFreshQuota(()=>remainingToday()?openDiscovery():showLearning("home")):session.daily?newOptimizedSession():session.review?showLearning("setup"):session.optimized?newOptimizedSession():newSession();
 $("accept").textContent="Valider quand même";
 $("accept").onclick=()=>{if(!latest||latest.ok||!current)return;const key=latest.verb+"|"+latest.form;if(priorReview)data.learning.reviews[key]=priorReview;else delete data.learning.reviews[key];schedule(data.learning,current.v,current.t,true);latest={...latest,ok:1,bad:0,streak:1,rev:1};queue(latest);hits++;due=due.filter(d=>d.id!==latest.verb||d.t!==latest.form);feedback(true,conjugate(current.v)[current.t],rule(current.v,current.t));$("accept").classList.add("hidden");counter()};
 $("targeted-start").onclick=startTargeted;

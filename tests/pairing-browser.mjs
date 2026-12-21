@@ -7,7 +7,7 @@ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:tru
 const errors=[];
 const page=await ctx.newPage();page.on("pageerror",e=>errors.push(e.message));
 let remote=null,writes=0;
-async function mockApi(context,privateRepo=true){
+async function mockApi(context,privateRepo=true,delay=0){
  await context.route("https://api.github.com/**",async route=>{
   const request=route.request(),url=new URL(request.url()),method=request.method();
   const headers={"access-control-allow-origin":"*","access-control-allow-methods":"GET,PUT,OPTIONS","access-control-allow-headers":"authorization,accept,x-github-api-version,content-type","content-type":"application/json"};
@@ -15,6 +15,7 @@ async function mockApi(context,privateRepo=true){
   if(method==="OPTIONS")return reply(200,{});
   if(!url.pathname.includes("/contents/"))return reply(200,{private:privateRepo});
   if(method==="PUT"){writes++;remote=JSON.parse(Buffer.from(request.postDataJSON().content,"base64").toString("utf8"));return reply(200,{})}
+  if(delay)await new Promise(r=>setTimeout(r,delay));
   if(remote===null)return reply(404,{message:"Not Found"});
   return reply(200,{sha:"fake",content:Buffer.from(JSON.stringify(remote)).toString("base64")});
  });
@@ -158,6 +159,30 @@ try{
  assert.equal(await dailyPage.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("nihongo-open:/")).learning.introduced).length),4);
  assert.equal(await dailyPage.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.limit),3);
  await dailyContext.close();
+ // A second paired device may have a stale local quota. Never open fresh cards before its cloud fetch returns.
+ await ctx.close();
+ const quotaContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
+ await mockApi(quotaContext,true,900);
+ const now=new Date(),day=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+ const words=["harau","kariru","kasu"];
+ remote={schema:1,events:[],learning:[{key:"limit",value:3,changed:1},...words.flatMap(id=>[
+  {key:"introduced|"+id,value:day,changed:1},
+  ...["fr_ja","ja_fr"].map(t=>({key:"review|"+id+"|"+t,value:{last:day,due:day,interval:1},changed:1}))
+ ])],custom:[],settings:null,changed:0};
+ await quotaContext.addInitScript(k=>{localStorage.setItem(k,"Akiko/nihongo-progress:github_pat_example")},configKey);
+ const quotaPage=await quotaContext.newPage();quotaPage.on("pageerror",e=>errors.push(e.message));
+ await quotaPage.goto(app);
+ await quotaPage.locator("#learning-daily").click();
+ await quotaPage.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
+ await quotaPage.waitForFunction(()=>!document.getElementById("discovery-card").hidden);
+ assert.match(await quotaPage.locator("#discovery-card").textContent(),/Aucun nouveau verbe/);
+ await quotaPage.locator("#learning-back").click();
+ assert.equal(await quotaPage.locator("#home-today .today-word").count(),3);
+ assert.match(await quotaPage.locator("#home-today").textContent(),/Harau/);
+ assert.match(await quotaPage.locator("#home-today").textContent(),/Kariru/);
+ assert.match(await quotaPage.locator("#home-today").textContent(),/Kasu/);
+ assert.equal(await quotaPage.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("nihongo-open:/")).learning.introduced).length),3);
+ await quotaContext.close();
  // Do not permit public repositories and do not store an unverified credential.
  const second=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  await mockApi(second,false);const other=await second.newPage();other.on("pageerror",e=>errors.push(e.message));

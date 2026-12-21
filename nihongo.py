@@ -1361,7 +1361,7 @@ def main():
             messagebox.showwarning("Mise à jour indisponible",str(result),parent=root)
     sync_results=queue.Queue()
     syncing=False
-    refresh_bank=None
+    refresh_bank=None;refresh_learning=None
     refresh_stats=None
     def start_sync():
         nonlocal syncing
@@ -1395,11 +1395,11 @@ def main():
     cloudlabel.pack(side="left")
     cloudbutton=button(cloudbar,"Relier GitHub",lambda: pairing()); cloudbutton.pack(side="right")
     button(cloudbar,"Synchroniser la progression",lambda: start_cloud()).pack(side="right",padx=7)
-    cloudresults=queue.Queue(); cloudbusy=False
+    cloudresults=queue.Queue(); cloudbusy=False;cloud_result_ok=False
     def start_cloud():
-        nonlocal cloudbusy
+        nonlocal cloudbusy,cloud_result_ok
         if not trainer.token or cloudbusy:return
-        cloudbusy=True;cloudlabel.configure(text="Synchronisation de ta progression…")
+        cloudbusy=True;cloud_result_ok=False;cloudlabel.configure(text="Synchronisation de ta progression…")
         payload=trainer.cloud_payload()
         token=trainer.token
         def work():
@@ -1407,17 +1407,19 @@ def main():
             except Exception as e:cloudresults.put((False,str(e),payload,None))
         threading.Thread(target=work,daemon=True).start();root.after(150,poll_cloud)
     def poll_cloud():
-        nonlocal cloudbusy
+        nonlocal cloudbusy,cloud_result_ok
         try: ok,result,payload,digest=cloudresults.get_nowait()
         except queue.Empty:root.after(150,poll_cloud);return
         cloudbusy=False
         if ok:
             try:
                 trainer.apply_cloud(result,payload["events"],payload["custom"],payload["settings"] is not None,payload["changed"])
+                cloud_result_ok=True
                 if digest:trainer.cloud["vocab_digest"]=digest;trainer.save()
                 cloudlabel.configure(text="Progression synchronisée"+(f" · {len(trainer.cloud['pending'])} en attente" if trainer.cloud["pending"] else ""),fg=ACCENT)
                 # Refresh other views only; never interrupt the active question.
                 if active=="bank" and refresh_bank:refresh_bank()
+                if active=="learning" and refresh_learning:refresh_learning()
                 if trainer.cloud["pending"] or trainer.cloud["custom_dirty"] or trainer.cloud.get("settings_dirty") or ("learning" in result and learning_sync.pending(trainer.learning_records)):root.after(200,start_cloud)
             except Exception:cloudlabel.configure(text="Progression : synchronisation à réessayer",fg=MUTED)
         else:
@@ -1587,6 +1589,8 @@ def main():
     button(nav,"Mon programme",program_dialog).pack(side="right",padx=3)
 
     def learning_page():
+        nonlocal refresh_learning
+        page=content
         # Home and focused study views share the same settings and session state.
         head=frame(content); head.pack(fill="x",pady=(0,8))
         title=label(head,"Vocabulaire",size=22,bold=True)
@@ -1607,7 +1611,7 @@ def main():
         direction=tk.StringVar(value="Français → japonais")
         limit=tk.StringVar(value=str(trainer.learning["limit"]))
         daily=False
-        discovery_cap=None; discovery_before=set(); discovery_day=None
+        discovery_cap=None; discovery_before=set(); discovery_day=None;discovery_shown=None;quota_waiting=False
         guided_difficult=set()
 
         def wheel(event):
@@ -1685,15 +1689,28 @@ def main():
                      ("Découvrir","Quantité au choix",show_discovery_setup,PALE_BLUE,"#356784","discover"),
                      ("Réviser","Français ↔ japonais",show_review_setup,PALE_GREEN,"#166554","translate"))
             for i,(name,description,command,bg,tone,icon) in enumerate(choices):
-                grid.columnconfigure(i,weight=1,uniform="mode")
+                grid.columnconfigure(i%2,weight=1,uniform="mode")
                 tile=panel(grid,bg)
-                tile.grid(row=0,column=i,sticky="nsew",padx=(0,7 if i<2 else 0))
+                tile.grid(row=0 if i==0 else 1,column=0 if i==0 else i-1,columnspan=2 if i==0 else 1,sticky="nsew",padx=(0,7 if i==1 else 0),pady=(0,8 if i==0 else 0))
                 inner=frame(tile,bg); inner.pack(fill="both",expand=True,padx=14,pady=14)
                 visual=tk.Canvas(inner,width=122,height=70,bg=bg,highlightthickness=0)
                 visual.pack(anchor="w",pady=(0,9))
                 draw_learning_icon(visual,icon,tone)
                 label(inner,name,bold=True,size=15,bg=bg,color=INK).pack(anchor="w")
                 label(inner,description,size=10,color=MUTED,bg=bg,justify="left",anchor="w").pack(anchor="w",pady=(5,11))
+                if i==0:
+                    today=trainer.discovered_today()
+                    quota=trainer.learning["limit"]
+                    count=f"{len(today)} (objectif : {quota})" if len(today)>quota else f"{len(today)} / {quota}"
+                    label(inner,f"Découverts aujourd’hui · {count}",size=10,bold=True,color=tone,bg=bg).pack(anchor="w",pady=(0,4))
+                    if today:
+                        words=frame(inner,bg);words.pack(fill="x",pady=(0,8))
+                        for j,v in enumerate(today):
+                            word=frame(words,WHITE,highlightbackground=LINE,highlightthickness=1)
+                            word.grid(row=j//3,column=j%3,sticky="nsew",padx=(0,5),pady=(0,5));words.columnconfigure(j%3,weight=1)
+                            label(word,f"{roman_title(v.romaji)} · {v.japonais}",size=11,bold=True,bg=WHITE,wraplength=230,justify="left").pack(anchor="w",padx=8,pady=(5,0))
+                            label(word,french_title(v.francais),size=10,color=MUTED,bg=WHITE,wraplength=230,justify="left").pack(anchor="w",padx=8,pady=(0,5))
+                    else:label(inner,"Aucun pour l’instant.",size=10,color=MUTED,bg=bg).pack(anchor="w",pady=(0,8))
                 button(inner,"Commencer",command,i==0).pack(side="bottom",fill="x")
             plan=panel(body);plan.pack(fill="x",pady=(0,10))
             details=frame(plan,WHITE);details.pack(side="left",fill="x",expand=True,padx=12,pady=8)
@@ -1784,6 +1801,34 @@ def main():
             if done is not None: progress(card,done,total)
             else: label(card,"",size=4,bg=WHITE).pack()
             return card
+        def with_fresh_quota(action):
+            nonlocal quota_waiting
+            if quota_waiting:return
+            if not trainer.token:action();return
+            quota_waiting=True
+            clear("Synchronisation")
+            card=panel(body);card.pack(fill="x")
+            label(card,"Vérification des découvertes synchronisées…",bg=WHITE,bold=True,wraplength=500).pack(padx=20,pady=20)
+            layout_done()
+            if not cloudbusy:start_cloud()
+            def wait():
+                nonlocal quota_waiting
+                if active!="learning" or not page.winfo_exists() or title.cget("text")!="Synchronisation":
+                    quota_waiting=False;return
+                if cloudbusy:root.after(100,wait);return
+                quota_waiting=False
+                if cloud_result_ok or messagebox.askyesno("Synchronisation indisponible","Continuer avec le quota local ? Les découvertes faites sur un autre appareil peuvent manquer.",parent=root):
+                    action()
+                else:show_home()
+            root.after(100,wait)
+
+        def on_cloud_learning():
+            if not page.winfo_exists() or quota_waiting:return
+            if title.cget("text")=="Vocabulaire" and not home_button.winfo_manager():
+                show_home()
+            elif discovery_shown and title.cget("text") in ("Découverte","Mémoriser") and not any(v.id==discovery_shown for v in trainer.discovery(limit=current_discovery_cap())):
+                show_discovery()
+
         def batch_history():
             return [v for v in trainer.discovered_today() if v.id not in discovery_before]
 
@@ -1792,12 +1837,12 @@ def main():
             return discovery_cap if discovery_day==date.today() else None
 
         def open_discovery(extra=None):
-            nonlocal discovery_cap,discovery_before,discovery_day,daily
+            nonlocal discovery_cap,discovery_before,discovery_day,daily,discovery_shown
             daily=False
             today=date.today()
             discovery_before={v.id for v in trainer.discovered_today(today)}
             discovery_cap=None if extra is None else len(discovery_before)+extra
-            discovery_day=today
+            discovery_day=today;discovery_shown=None
             guided_difficult.clear()
             show_discovery()
 
@@ -1809,14 +1854,16 @@ def main():
             label(card,"Découverte libre. Ton objectif quotidien reste inchangé.",bg=WHITE,color=MUTED,wraplength=500).pack(anchor="w",pady=(4,12))
             amount=tk.StringVar(value="3")
             combo(card,amount,["1","3","5","10","15","20"],10).pack(anchor="w")
-            primary_action(card,"Commencer",lambda:open_discovery(int(amount.get())))
+            primary_action(card,"Commencer",lambda:with_fresh_quota(lambda:open_discovery(int(amount.get()))))
             layout_done()
 
         def show_discovery(index=None):
+            nonlocal discovery_shown
             candidates=trainer.discovery(limit=current_discovery_cap())
             history=batch_history()
             if index is None: index=len(history)
             if index>=len(history) and not candidates:
+                discovery_shown=None
                 card=study_card("Découverte","SÉANCE TERMINÉE")
                 label(card,"Découverte terminée" if history else "Aucun nouveau verbe à découvrir",size=18,bold=True,bg=WHITE,wraplength=450).pack(pady=15)
                 if history: label(card,"Retrouve maintenant les verbes sans aide, en les mélangeant à quelques mots connus.",bg=WHITE,wraplength=470,justify="left").pack(pady=(0,12))
@@ -1828,6 +1875,7 @@ def main():
                 return
             reviewing=index<len(history)
             v=history[index] if reviewing else candidates[0]
+            discovery_shown=None if reviewing else v.id
             status=f"Verbe {index+1}/{len(history)} déjà découvert" if reviewing else f"Découverte · {len(candidates)} restant(s)"
             card=study_card("Découverte",status,len(history),len(history)+len(candidates))
             hover_kanji(label(card,v.japonais,size=34,bold=True,bg=WHITE,wraplength=540)).pack(pady=(2,3))
@@ -1864,11 +1912,13 @@ def main():
         def show_initial_recall(v):
             coach=guided.RecallCoach()
             def finish():
+                nonlocal discovery_shown
+                if quota_waiting:return
                 # Exposure is persisted only after trying recall or explicitly deferring it.
                 # No score or spaced interval is awarded for this immediate practice.
                 trainer.introduce(v,limit=current_discovery_cap())
-                root.after(1200,start_cloud)
-                show_discovery()
+                discovery_shown=None
+                with_fresh_quota(show_discovery)
             def render():
                 coach.reset()
                 card=study_card("Mémoriser","RAPPEL ACTIF")
@@ -1927,7 +1977,7 @@ def main():
                 elif session.get("resume"):
                     remaining=len(trainer.discovery())
                     if remaining:
-                        primary_action(card,f"Découvrir {remaining} nouveau(x) verbe(s)",open_discovery)
+                        primary_action(card,f"Découvrir {remaining} nouveau(x) verbe(s)",lambda:with_fresh_quota(open_discovery))
                         button(card,"Retour au vocabulaire",show_home).pack(pady=8)
                     else:
                         label(card,"Pas de nouvelle découverte prévue aujourd’hui.",bg=WHITE,color=MUTED,wraplength=480).pack(pady=4)
@@ -2034,9 +2084,9 @@ def main():
             queue=[(v,t) for t in ("ja_fr","fr_ja") for v in verbs]
             show_review(queue)
         def start_daily():
-            resume_review()
+            with_fresh_quota(resume_review)
         def discovery_only():
-            open_discovery()
+            with_fresh_quota(open_discovery)
         def review_only():
             nonlocal daily
             daily=False; show_review()
@@ -2064,6 +2114,7 @@ def main():
                 layout_done()
                 return
             show_review(queue,{"target":target,"total":len(queue),"correct":0})
+        refresh_learning=on_cloud_learning
         show_home()
 
     def train_page():

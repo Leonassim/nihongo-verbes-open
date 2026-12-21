@@ -79,3 +79,73 @@ noru	1	Quotidien	N5	電車に乗る。	Prendre le train.
 oriru	1	Quotidien	N5	駅で降りる。	Descendre à la gare.
 akeru	1	Quotidien	N5	窓を開ける。	Ouvrir la fenêtre.
 shimeru	1	Quotidien	N5	ドアを閉める。	Fermer la porte.
+kiru_cut	1	料理	N5	やさいを切る。	Couper les légumes.
+osu	1	Vie quotidienne	N4	ボタンを押す。	Appuyer sur le bouton.
+hiku_pull	1	Vie quotidienne	N5	ドアを引く。	Tirer la porte.
+kieru	1	Maison	N4	でんきが消える。	La lumière s’éteint.
+naru_sound	1	Vie quotidienne	N4	ベルが鳴る。	La cloche sonne.
+utau	1	Loisirs	N5	うたを歌う。	Chanter une chanson.
+odoru	1	Loisirs	N4	みんなで踊る。	Danser tous ensemble.
+sakeru	2	Vie quotidienne	N3	みずたまりを避ける。	Éviter la flaque.
+maneku	2	Conversation	N3	ともだちを招く。	Inviter un ami.
+fuku	1	Maison	N4	テーブルを拭く。	Essuyer la table.
+hosu	2	Maison	N3	せんたくものを干す。	Étendre le linge.
+tatamu	2	Maison	N3	ふくを畳む。	Plier les vêtements.
+watasu	1	Vie quotidienne	N4	かぎを渡す。	Remettre la clé.
+wataru	1	Transport	N5	みちを渡る。	Traverser la rue.
+kurikaesu	1	Apprentissage	N3	れんしゅうを繰り返す。	Répéter l’exercice.
+machigaeru	1	Apprentissage	N4	こたえを間違える。	Se tromper de réponse.
+machigau	1	Apprentissage	N4	わたしが間違う。	C’est moi qui me trompe.
+sodateru	1	Vie quotidienne	N4	はなを育てる。	Cultiver des fleurs.
+sodatsu	1	Vie quotidienne	N4	はなが育つ。	Les fleurs poussent.
+fueru	1	Vie quotidienne	N4	ひとが増える。	Le nombre de personnes augmente.
+fuyasu	1	Vie quotidienne	N3	れんしゅうを増やす。	Augmenter le nombre d’exercices.
+heru	1	Vie quotidienne	N4	おかねが減る。	L’argent diminue.
+herasu	1	Vie quotidienne	N3	ごみを減らす。	Réduire les déchets.
+noseru	1	Transport	N4	こどもをくるまに乗せる。	Faire monter l’enfant dans la voiture.
+orosu	1	Transport	N4	にもつを降ろす。	Décharger les bagages.
+saguru	2	Vie quotidienne	N3	げんいんを探る。	Rechercher la cause.
+furikaeru	2	Conversation	N3	うしろを振り返る。	Se retourner.
+sasu	1	Vie quotidienne	N4	かさを差す。	Ouvrir un parapluie.
+sameru	1	Cuisine	N3	おちゃが冷める。	Le thé refroidit.
+samasu	1	Cuisine	N3	スープを冷ます。	Faire refroidir la soupe.
+hataraku	1	Travail	N5	会社で働く。	Travailler dans une entreprise.
+sumu	1	Vie quotidienne	N5	東京に住む。	Habiter à Tokyo.
+migaku	1	Hygiène	N5	歯を磨く。	Se brosser les dents.
+hiku	2	Loisirs	N5	ギターを弾く。	Jouer de la guitare.
+benkyou	1	Apprentissage	N5	日本語を勉強する。	Étudier le japonais.
+yomu	1	Vie quotidienne	N5	本を読む。	Lire un livre.
+tsukuru	1	Cuisine	N5	ごはんを作る。	Préparer un repas.
+abiru	1	Hygiène	N5	シャワーを浴びる。	Prendre une douche.
+oshieru	1	Conversation	N5	名前を教える。	Indiquer son nom.
+owaru	1	Travail	N5	仕事が終わる。	Le travail se termine.
+hajimaru	1	Vie quotidienne	N4	授業が始まる。	Le cours commence.
+hajimeru	1	Vie quotidienne	N4	仕事を始める。	Commencer le travail.
+furu	1	Météo	N5	雨が降る。	Il pleut.
+haku	1	Vie quotidienne	N5	靴を履く。	Mettre ses chaussures.
+miseru	1	Conversation	N5	写真を見せる。	Montrer une photo.
+oku	1	Maison	N5	机に本を置く。	Poser un livre sur le bureau.
+aruku	1	Transport	N5	駅まで歩く。	Marcher jusqu’à la gare.
+yasumu	1	Vie quotidienne	N5	明日は休む。	Se reposer demain.
+kesu	1	Maison	N5	電気を消す。	Éteindre la lumière.
+suu	1	Vie quotidienne	N5	息を吸う。	Inspirer.
+asobu	1	Loisirs	N5	友達と遊ぶ。	Passer du temps avec des amis.
+narau	1	Apprentissage	N5	日本語を習う。	Apprendre le japonais (avec un professeur).
+shinu	2	Vie quotidienne	N4	さかなが死ぬ。	Le poisson meurt.
+umareru	2	Vie quotidienne	N4	赤ちゃんが生まれる。	Un bébé naît.
+shaberu	1	Conversation	N4	友達としゃべる。	Bavarder avec un ami.
+shiraberu	1	Recherche	N4	言葉の意味を調べる。	Chercher le sens du mot.
+oboeru	1	Apprentissage	N4	新しい言葉を覚える。	Mémoriser un nouveau mot.
+naosu	1	Vie quotidienne	N4	時計を直す。	Réparer la montre.
+naoru	1	Vie quotidienne	N4	時計が直る。	La montre est réparée.
+okuru	1	Conversation	N4	メールを送る。	Envoyer un e-mail.
+tetsudau	1	Maison	N4	料理を手伝う。	Aider à cuisiner.
+okureru	1	Transport	N4	電車が遅れる。	Le train est en retard.
+komaru	1	Conversation	N4	お金がなくて困る。	Être embêté faute d’argent.
+isogu	1	Transport	N4	駅まで急ぐ。	Se dépêcher jusqu’à la gare.
+tsukareru	1	Vie quotidienne	N4	仕事で疲れる。	Être fatigué par le travail.
+sagasu	1	Vie quotidienne	N4	鍵を探す。	Chercher ses clés.
+sawaru	1	Vie quotidienne	N4	犬に触る。	Toucher le chien.
+shimaru	1	Maison	N4	ドアが閉まる。	La porte se ferme.
+tasukeru	1	Conversation	N4	友達を助ける。	Aider un ami.
+kekkon	2	Vie quotidienne	N4	来年結婚する。	Se marier l’an prochain.

@@ -25,6 +25,10 @@ L’installation associe ton compte GitHub et ton dépôt privé. Pour lancer ou
 ~/.local/bin/nihongo-verbes-open --update
 ```
 
+## Mon programme
+
+Dans **Mon programme**, choisis ton catalogue, tes formes et les découvertes du jour. Les niveaux JLPT sont indicatifs. Pendant un exercice, déclare une forme ou le vocabulaire d’un verbe déjà maîtrisé pour ne plus le réviser. Dans Mon programme, tu peux déclarer un niveau entier ou réactiver les compétences. Ces déclarations ne comptent pas comme réponses réussies.
+
 ## Synchronisation
 
 Utilise le même dépôt privé (par défaut `nihongo-progress`) sur tous tes appareils. Aucun fork n’est nécessaire. La progression est enregistrée localement puis synchronisée lorsque l’application est ouverte et connectée.

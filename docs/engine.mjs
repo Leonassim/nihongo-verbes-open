@@ -1,18 +1,23 @@
+import {enabled} from "./program.mjs";
 import {extraSenses} from "./senses.mjs";
 import {adaptiveQuestion} from "./adaptive.mjs";
-export const FORMS={dict:"Dictionnaire",te:"TE",masu:"MASU",nai:"NAI",masen:"MASEN",ta:"TA",mashita:"MASHITA",masendeshita:"MASEN DESHITA",nakatta:"NAKATTA",vol:"Volitif",caus:"Causatif",imp:"Impératif",tara:"TARA",tari:"TARI",group:"Groupe",fr_ja:"Français → japonais",ja_fr:"Japonais → français"};
+export const FORMS={dict:"Dictionnaire",te:"TE",masu:"MASU",nai:"NAI",masen:"MASEN",ta:"TA",mashita:"MASHITA",masendeshita:"MASEN DESHITA",nakatta:"NAKATTA",vol:"Volitif",caus:"Causatif",imp:"Impératif",tara:"TARA",tari:"TARI",pot:"Potentiel",pass:"Passif",causpass:"Causatif-passif",ba:"Conditionnel BA",group:"Groupe",fr_ja:"Français → japonais",ja_fr:"Japonais → français"};
 export const CORE=["dict","te","masu","nai","masen","ta"];
 const endings={tsu:["chi","ta","to","te","tte"],ru:["ri","ra","ro","re","tte"],ku:["ki","ka","ko","ke","ite"],gu:["gi","ga","go","ge","ide"],su:["shi","sa","so","se","shite"],nu:["ni","na","no","ne","nde"],bu:["bi","ba","bo","be","nde"],mu:["mi","ma","mo","me","nde"],u:["i","wa","o","e","tte"]};
 export function conjugate(v){
- const d=v.romaji, g=v.groupe;let stem,te,nai,vol,caus,imp;
+ const d=v.romaji, g=v.groupe;let stem,te,nai,vol,caus,imp,pot,pass,ba;
  if(g===3){if(d==="kuru"){[stem,te,nai,vol,caus,imp]=["ki","kite","konai","koyou","kosaseru","koi"]}else{const p=d.slice(0,-4);[stem,te,nai,vol,caus,imp]=["shi","shite","shinai","shiyou","saseru","shiro"].map(s=>p+s)}}
  else if(g===2){const p=d.slice(0,-2);[stem,te,nai,vol,caus,imp]=[p,p+"te",p+"nai",p+"you",p+"saseru",p+"ro"]}
  else{const end=Object.keys(endings).find(e=>d.endsWith(e));if(!end)throw Error("Verbe invalide");const p=d.slice(0,-end.length),[i,a,o,e,t]=endings[end];[stem,te,nai,vol,caus,imp]=[p+i,p+t,p+a+"nai",p+o+"u",p+a+"seru",p+e];if(d==="iku")te="itte";if(d==="aru")nai="nai";}
+ if(g===1){const end=Object.keys(endings).find(e=>d.endsWith(e)),p=d.slice(0,-end.length),[,a,,e]=endings[end];[pot,pass,ba]=[p+e+"ru",p+a+"reru",p+e+"ba"];if(["irassharu","ossharu","kudasaru","nasaru","gozaru"].includes(d)){stem=d.slice(0,-2)+"i";if(d!=="gozaru")imp=stem}}
+ else if(g===2){const p=d.slice(0,-2);pot=pass=p+"rareru";ba=p+"reba"}
+ else if(d==="kuru"){pot=pass="korareru";ba="kureba"}
+ else{const p=d.slice(0,-4);pot=p+"dekiru";pass=p+"sareru";ba=p+"sureba"}
  if(d==="kureru")imp="kure";
  const ta=te.slice(0,-1)+"a";
- return {dict:d,te,masu:stem+"masu",nai,masen:stem+"masen",ta,mashita:stem+"mashita",masendeshita:stem+"masen deshita",nakatta:nai.slice(0,-3)+"nakatta",vol,caus,imp,tara:ta+"ra",tari:ta+"ri",group:String(g),fr_ja:d,ja_fr:v.francais};
+ return {dict:d,te,masu:stem+"masu",nai,masen:stem+"masen",ta,mashita:stem+"mashita",masendeshita:stem+"masen deshita",nakatta:nai.slice(0,-3)+"nakatta",vol,caus,imp,tara:ta+"ra",tari:ta+"ri",pot,pass,causpass:caus.slice(0,-2)+"rareru",ba,group:String(g),fr_ja:d,ja_fr:v.francais};
 }
-export const allowed=(v,t)=>!(["vol","caus","imp"].includes(t)&&["aru","dekiru","wakaru","nakunaru","shinu","umareru","kowareru","mieru"].includes(v.romaji))
+export const allowed=(v,t)=>!((["pot","pass","causpass"].includes(t)&&["aru","dekiru","wakaru","mieru","kikoeru"].includes(v.romaji))||(["vol","caus","imp","causpass"].includes(t)&&["aru","dekiru","wakaru","nakunaru","shinu","umareru","kowareru","mieru"].includes(v.romaji)))
 const longs={ā:"aa",ī:"ii",ū:"uu",ē:"ee",ō:"ou",â:"aa",î:"ii",û:"uu",ê:"ee",ô:"ou"};
 export function romaji(s){return s.normalize("NFKC").toLowerCase().replace(/[āīūēōâîûêô]/g,c=>longs[c]).replace(/[\s\-‐‑–’']/g,"")}
 export function french(s){return s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu,"").replace(/œ/g,"oe").replace(/æ/g,"ae").replace(/[^a-z0-9]+/g," ").trim()}
@@ -57,6 +62,7 @@ export function familyRule(v,t){
   if(v.groupe===2)return "Forme NAI · groupe 2\nEnlève -ru, puis ajoute -nai.\nIci : "+v.romaji+" → "+f.nai+".";
   return "Forme NAI · groupe 3\nsuru → shinai · kuru → konai.\nIci : "+v.romaji+" → "+f.nai+".";
  }
+ if(["pot","pass","causpass","ba"].includes(t)){const rules={pot:["U → E + ru","-ru → -rareru","suru → dekiru, kuru → korareru"],pass:["U → A + reru","-ru → -rareru","suru → sareru, kuru → korareru"],causpass:Array(3).fill("forme causative : -ru → -rareru"),ba:["U → E + ba","-ru → -reba","suru → sureba, kuru → kureba"]};return FORMS[t]+" · "+rules[t][v.groupe-1]+".\nIci : "+v.romaji+" → "+f[t]}
  if(t==="vol")return v.groupe===1?"Volitif · groupe 1\nPasse la dernière syllabe de la ligne U à la ligne O, puis ajoute -u.\nIci : "+v.romaji+" → "+f.vol+".":v.groupe===2?"Volitif · groupe 2\nEnlève -ru, puis ajoute -you.\nIci : "+v.romaji+" → "+f.vol+".":"Volitif · groupe 3\nsuru → shiyou · kuru → koyou.\nIci : "+v.romaji+" → "+f.vol+".";
  if(t==="caus")return v.groupe===1?"Causatif · groupe 1\nPasse la dernière syllabe à la ligne A, puis ajoute -seru (u → wa).\nIci : "+v.romaji+" → "+f.caus+".":v.groupe===2?"Causatif · groupe 2\nEnlève -ru, puis ajoute -saseru.\nIci : "+v.romaji+" → "+f.caus+".":"Causatif · groupe 3\nsuru → saseru · kuru → kosaseru.\nIci : "+v.romaji+" → "+f.caus+".";
  if(t==="imp")return v.groupe===1?"Impératif · groupe 1\nPasse la dernière syllabe de la ligne U à la ligne E.\nIci : "+v.romaji+" → "+f.imp+".":v.groupe===2?"Impératif · groupe 2\nEnlève -ru, puis ajoute -ro.\nIci : "+v.romaji+" → "+f.imp+".":"Impératif · groupe 3\nsuru → shiro · kuru → koi.\nIci : "+v.romaji+" → "+f.imp+".";
@@ -65,8 +71,8 @@ export function familyRule(v,t){
 export const statsFor=(stats,v,t)=>stats[v.id+"|"+t]||{ok:0,bad:0,streak:0};
 export function addEvents(base,events){const result=structuredClone(base);for(const e of events){const k=e.verb+"|"+e.form,s=result[k]??={ok:0,bad:0,streak:0};s.ok+=e.ok;s.bad+=e.bad;s.streak=e.kind==="import"?(e.bad?e.streak:s.streak+e.streak):e.ok?s.streak+1:0;}return result}
 export function scheduledTargets(total,rate,forms,reverse=false){if(!forms.length&&rate)rate=100;const b=Math.floor(total*rate/100),a=Math.floor((total+1)*rate/100);return a>b?[(reverse?["ja_fr","fr_ja"]:["fr_ja","ja_fr"])[b%2]]:forms}
-export function choose(bank,stats,targets,mode,recent=[],due=[],step=0,errors=false){
- let pairs=bank.flatMap(v=>targets.filter(t=>allowed(v,t)).map(t=>({v,t})));if(errors)pairs=pairs.filter(({v,t})=>statsFor(stats,v,t).bad&&statsFor(stats,v,t).streak<3);if(!pairs.length)return null;
+export function choose(bank,stats,targets,mode,recent=[],due=[],step=0,errors=false,learning={}){
+ let pairs=bank.flatMap(v=>targets.filter(t=>allowed(v,t)&&enabled(learning,v,t)).map(t=>({v,t})));if(errors)pairs=pairs.filter(({v,t})=>statsFor(stats,v,t).bad&&statsFor(stats,v,t).streak<3);if(!pairs.length)return null;
  let p;for(const q of due){if(q.step<=step){p=pairs.find(({v,t})=>v.id===q.id&&t===q.t);if(p)break}}
  if(!p){const fresh=pairs.filter(({v,t})=>!recent.slice(-4).some(x=>x.id===v.id&&x.t===t)&&!recent.slice(-2).some(x=>x.id===v.id));const choices=fresh.length?fresh:pairs;const weights=choices.map(({v,t})=>Math.max(.2,(1+Math.min(statsFor(stats,v,t).bad,6)*.8)/(1+statsFor(stats,v,t).streak*1.1)));let n=Math.random()*weights.reduce((a,b)=>a+b,0);p=choices.find((_,i)=>(n-=weights[i])<=0)||choices.at(-1)}
  const {v,t}=p;let sources=t==="fr_ja"?["fr"]:t==="ja_fr"?["dict"]:mode==="mix"?["dict","masu"]:mode==="all"?["dict","masu","te","nai","masen","ta","mashita","vol"]:mode==="fr"?(t==="group"?["dict"]:["fr"]):[mode];
@@ -87,7 +93,7 @@ export function optimizedTargets(bank,stats,v,wins=optimizedWins(bank,stats)){
 export function chooseOptimized(bank,stats,recent=[],due=[],step=0,context=null){
  if(!bank.length)return null;
  if(context){
-  const wins=optimizedWins(bank,stats),pairs=bank.flatMap(v=>[...optimizedTargets(bank,stats,v,wins).filter(t=>t!=="group"),"fr_ja","ja_fr"].map(t=>({v,t})));
+  const wins=optimizedWins(bank,stats),pairs=bank.flatMap(v=>(context.learning.program?.forms||[...optimizedTargets(bank,stats,v,wins).filter(t=>t!=="group"),"fr_ja","ja_fr"]).filter(t=>allowed(v,t)&&enabled(context.learning,v,t)).map(t=>({v,t})));
   const retry=due.filter(q=>q.step<=step).map(q=>pairs.find(p=>p.v.id===q.id&&p.t===q.t)).find(Boolean);
   const p=retry||adaptiveQuestion(pairs,stats,context.learning,recent,step,context.gap,context.today);
   return p?{...p,s:p.t==="dict"||p.t==="fr_ja"?"fr":"dict"}:null;

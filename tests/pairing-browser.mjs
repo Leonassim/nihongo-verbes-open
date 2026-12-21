@@ -41,6 +41,24 @@ try{
  assert.equal(await page.locator("#device-label").inputValue(),"");
  assert.equal(await page.locator("#connection-create").isVisible(),false);
  await page.locator("#connection-close").click();
+ // Configure a personal programme and declare a known level without fabricating answers.
+ await page.locator('button[data-view="learning"]').click();
+ await page.locator("#program-open").click();
+ await page.locator("#program-preset").selectOption("jlpt");
+ await page.locator('#program-levels input[value="N5"]').check();
+ await page.locator("#program-all").click();
+ await page.locator("#program-form button[type=submit]").click();
+ await page.waitForFunction(()=>document.getElementById("program-summary").textContent.includes("compétences"));
+ await page.locator("#program-open").click();
+ await page.locator(".program-bulk summary").click();
+ await page.locator('#master-levels input[value="N5"]').check();
+ await page.locator("#master-apply").click();
+ await page.waitForFunction(()=>document.getElementById("program-status").textContent.includes("déclarées"));
+ await page.locator("#program-close").click();
+ await page.waitForFunction(()=>{const l=JSON.parse(localStorage.getItem("nihongo-open:/")).learning;return l.program.preset==="jlpt"&&l.mastery["suru|te"]===true});
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).history.length),0);
+ await page.reload();await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["suru|te"]),true);
  // Do not permit public repositories and do not store an unverified credential.
  const second=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  await mockApi(second,false);const other=await second.newPage();other.on("pageerror",e=>errors.push(e.message));

@@ -189,3 +189,33 @@ dekakeru	dekakeru	出かける	sortir (partir faire quelque chose)	2	8	0
 warau	warau	笑う	rire / sourire	1	8	0
 tsuzukeru	tsuzukeru	続ける	continuer quelque chose	2	8	0
 tsuzuku	tsuzuku	続く	continuer / durer	1	8	0
+kiru_cut	kiru	切る	couper	1	8	0
+osu	osu	押す	pousser / appuyer	1	8	0
+hiku_pull	hiku	引く	tirer	1	8	0
+kieru	kieru	消える	s’éteindre / disparaître	2	8	0
+naru_sound	naru	鳴る	sonner / retentir	1	8	0
+utau	utau	歌う	chanter	1	8	0
+odoru	odoru	踊る	danser	1	8	0
+sakeru	sakeru	避ける	éviter	2	8	0
+maneku	maneku	招く	inviter / faire venir	1	8	0
+fuku	fuku	拭く	essuyer	1	8	0
+hosu	hosu	干す	étendre pour sécher / faire sécher	1	8	0
+tatamu	tatamu	畳む	plier	1	8	0
+watasu	watasu	渡す	remettre / passer à quelqu’un	1	8	0
+wataru	wataru	渡る	traverser	1	8	0
+kurikaesu	kurikaesu	繰り返す	répéter	1	8	0
+machigaeru	machigaeru	間違える	se tromper	2	8	0
+machigau	machigau	間違う	se tromper / être erroné	1	8	0
+sodateru	sodateru	育てる	élever / cultiver	2	8	0
+sodatsu	sodatsu	育つ	grandir / se développer	1	8	0
+fueru	fueru	増える	augmenter	2	8	0
+fuyasu	fuyasu	増やす	augmenter quelque chose	1	8	0
+heru	heru	減る	diminuer	1	8	0
+herasu	herasu	減らす	réduire	1	8	0
+noseru	noseru	乗せる	embarquer / faire monter	2	8	0
+orosu	orosu	降ろす	faire descendre / décharger	1	8	0
+saguru	saguru	探る	explorer / sonder	1	8	0
+furikaeru	furikaeru	振り返る	se retourner / revenir sur	1	8	0
+sasu	sasu	差す	ouvrir / tenir (un parapluie)	1	8	0
+sameru	sameru	冷める	refroidir (aliment / boisson)	2	8	0
+samasu	samasu	冷ます	faire refroidir	1	8	0

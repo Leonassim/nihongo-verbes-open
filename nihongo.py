@@ -21,6 +21,7 @@ import learning_sync
 import dashboard
 import retention
 import guided
+import program
 from adaptive import adaptive_question, study_gap
 from datetime import date, timedelta, datetime
 from pathlib import Path
@@ -45,6 +46,7 @@ FORMS = {
     "mashita": "MASHITA (passé poli)", "masendeshita": "MASEN DESHITA (passé négatif poli)",
     "nakatta": "NAKATTA (passé négatif simple)", "vol": "Volitif (〜ou / 〜you)",
     "caus": "Causatif", "imp": "Impératif", "tara": "TARA", "tari": "TARI",
+    "pot": "Potentiel", "pass": "Passif", "causpass": "Causatif-passif", "ba": "Conditionnel BA",
     "group": "Groupe du verbe"
 }
 CORE = ("dict", "te", "masu", "nai", "masen", "ta")
@@ -311,21 +313,27 @@ def conjugate(v):
             if d != "gozaru": imp = d[:-2]+"i"
     else:
         raise ValueError("Groupe inconnu.")
+    if g==1: pot,passive,condition=b+e+"ru",b+a+"reru",b+e+"ba"
+    elif g==2: pot=passive=b+"rareru"; condition=b+"reba"
+    elif d=="kuru": pot=passive="korareru";condition="kureba"
+    else: pot=p+"dekiru";passive=p+"sareru";condition=p+"sureba"
     if d == "kureru": imp="kure"
     ta = te[:-1]+"a"
     result = {"dict":d,"te":te,"masu":stem+"masu","nai":nai,"masen":stem+"masen",
               "ta":ta,"mashita":stem+"mashita","masendeshita":stem+"masen deshita",
               "nakatta":nai[:-3]+"nakatta","vol":vol,"caus":caus,"imp":imp,
-              "tara":ta+"ra","tari":ta+"ri","group":str(g)}
+              "tara":ta+"ra","tari":ta+"ri","pot":pot,"pass":passive,"causpass":caus[:-2]+"rareru","ba":condition,"group":str(g)}
     return result
 
 def allowed(v, target):
     # Avoid unusual conjugations of stative verbs when drilling intentions/commands.
-    if target in ("vol","caus","imp") and v.romaji in ("aru","dekiru","wakaru","nakunaru","shinu","umareru","kowareru","mieru"):
+    if target in ("pot","pass","causpass") and v.romaji in ("aru","dekiru","wakaru","mieru","kikoeru"):return False
+    if target in ("vol","caus","imp","causpass") and v.romaji in ("aru","dekiru","wakaru","nakunaru","shinu","umareru","kowareru","mieru"):
         return False
     return True
 
 def rule(v, target):
+    if target in ("pot","pass","causpass","ba"):return construction_rule(v,target)
     f = conjugate(v)
     d = v.romaji
     if target == "group":
@@ -405,6 +413,12 @@ def construction_rule(v, target):
         if v.groupe==2:return f"Forme NAI · groupe 2\nEnlève -ru, puis ajoute -nai.\nIci : {d} → {f['nai']}"
         return f"Forme NAI · groupe 3\nsuru → shinai · kuru → konai.\nIci : {d} → {f['nai']}"
     if d=="kureru" and target=="imp": return "Exception : kureru → kure (くれ)."
+    if target in ("pot","pass","causpass","ba"):
+        rules={"pot":("U → E + ru","enlève -ru puis ajoute -rareru","suru → dekiru, kuru → korareru"),
+               "pass":("U → A + reru","enlève -ru puis ajoute -rareru","suru → sareru, kuru → korareru"),
+               "causpass":("forme causative : remplace -ru par -rareru",)*3,
+               "ba":("U → E + ba","enlève -ru puis ajoute -reba","suru → sureba, kuru → kureba")}
+        return f"{FORMS[target]} · {rules[target][v.groupe-1]}.\nIci : {d} → {f[target]}"
     if target=="vol":base="U → O, puis ajoute -u" if v.groupe==1 else "enlève -ru, puis ajoute -you" if v.groupe==2 else "suru → shiyou · kuru → koyou"
     elif target=="caus":base="U → A, puis ajoute -seru (u → wa)" if v.groupe==1 else "enlève -ru, puis ajoute -saseru" if v.groupe==2 else "suru → saseru · kuru → kosaseru"
     elif target=="imp":base="U → E" if v.groupe==1 else "enlève -ru, puis ajoute -ro" if v.groupe==2 else "suru → shiro · kuru → koi"
@@ -658,22 +672,32 @@ class Trainer:
     def personal_verbs(self):
         """The catalogue is not a practice deck. Retain all historical attempts and explicit additions."""
         ids=set(self.learning["introduced"]) | set(self.state["custom"])
+        ids.update(k.split("|",1)[0] for k,v in self.learning.get("mastery",{}).items() if v)
         ids.update(key.split("|",1)[0] for key,value in self.state["stats"].items()
                    if value.get("ok",0)+value.get("bad",0)>0)
         return [v for v in self.verbs.values() if v.id in ids]
 
+    def program_verbs(self):
+        p=self.learning.get("program")
+        if not p:return list(self.verbs.values())
+        ids={v.id for v in program.selected(self.verbs.values(),self.discovery_metadata,p["preset"],p.get("levels",[]))}|set(self.state["custom"])
+        return [v for v in self.verbs.values() if v.id in ids]
+    def enabled(self,v,t):
+        return program.enabled(self.learning,v,t)
+    def declare(self,verbs,targets,value=True):
+        program.declare(self.learning,verbs,targets,value,allowed);self.save()
     def vocabulary_confirmed(self,v):
         return any(self.stats(v,t)["ok"]>0 for t in VOCAB)
 
     def vocabulary_learned(self,v):
-        return v.id in self.learning["introduced"] or self.vocabulary_confirmed(v)
+        return v.id in self.learning["introduced"] or self.vocabulary_confirmed(v) or program.known(self.learning,v)
 
     def discovery(self, today=None):
         today = today or date.today()
         introduced = self.learning["introduced"]
         remaining = max(0,self.learning["limit"]-sum(day==today.isoformat() for day in introduced.values()))
         priority = self.learning["priority"]
-        candidates = [v for v in self.verbs.values() if not self.vocabulary_learned(v)]
+        candidates = [v for v in self.program_verbs() if not self.vocabulary_learned(v) and (not self.learning.get("program") or any(self.enabled(v,t) for t in self.learning["program"]["forms"]))]
         candidates.sort(key=lambda v: (priority.index(v.id) if v.id in priority else len(priority),
                                        int(self.discovery_metadata.get(v.id,{}).get("frequence",3)),not v.essentiel,v.lecon))
         return candidates[:remaining]
@@ -707,8 +731,8 @@ class Trainer:
     def due_reviews(self,today=None):
         today=(today or date.today()).isoformat()
         targets=("ja_fr","fr_ja","te")
-        return [(v,t) for v in self.verbs.values() if self.vocabulary_learned(v) for t in targets
-                if allowed(v,t) and self.learning["reviews"].get(v.id+"|"+t,{}).get("due","")<=today]
+        return [(v,t) for v in self.program_verbs() if self.vocabulary_learned(v) for t in targets
+                if allowed(v,t) and self.enabled(v,t) and self.learning["reviews"].get(v.id+"|"+t,{}).get("due","")<=today]
     def vocabulary_reviews(self,target,scope="confirmed",limit=20,today=None):
         """A single direction of vocabulary practice, independent of conjugation."""
         if target not in VOCAB:
@@ -717,9 +741,9 @@ class Trainer:
             raise ValueError("Sélection de vocabulaire inconnue")
         today=(today or date.today()).isoformat()
         # Conjugation attempts, particularly failed ones, are not evidence of vocabulary knowledge.
-        candidates=[v for v in self.verbs.values()
-                    if (scope=="all" and (self.vocabulary_learned(v) or v.id in self.state["custom"])) or (self.vocabulary_confirmed(v) if scope=="confirmed"
-                                        else self.vocabulary_learned(v))]
+        candidates=[v for v in self.program_verbs()
+                    if self.enabled(v,target) and ( (scope=="all" and (self.vocabulary_learned(v) or v.id in self.state["custom"])) or (self.vocabulary_confirmed(v) if scope=="confirmed"
+                                        else self.vocabulary_learned(v)))]
         def due_date(v):
             return self.learning["reviews"].get(v.id+"|"+target,{}).get("due","")
         if scope=="due":
@@ -901,7 +925,9 @@ class Trainer:
         return True
     def choose(self, selection, targets, mode, only_errors=False, groups=(1,2,3), bank=None):
         bank=self.pool(selection) if bank is None else [v for v in bank if v.id in {x.id for x in self.personal_verbs()}]
-        pairs = [(v,t) for v in bank if v.groupe in groups for t in targets if allowed(v,t)]
+        pairs = [(v,t) for v in bank if v.groupe in groups for t in targets if allowed(v,t) and self.enabled(v,t)]
+        if self.learning.get("program"):
+            ids={v.id for v in self.program_verbs()};pairs=[(v,t) for v,t in pairs if v.id in ids]
         if only_errors: pairs = [(v,t) for v,t in pairs if self.stats(v,t)["bad"]>0 and self.stats(v,t)["streak"]<3]
         if not pairs: return None
         self.step += 1
@@ -949,19 +975,30 @@ class Trainer:
     def choose_optimized(self, selection="Mes essentiels"):
         """Pick the most useful next question, using dictionary form as the hub."""
         bank=self.personal_verbs()
+        if self.learning.get("program"):
+            ids={v.id for v in self.program_verbs()};bank=[v for v in bank if v.id in ids]
+            pairs=[(v,t) for v in bank for t in self.learning["program"]["forms"] if allowed(v,t) and self.enabled(v,t)]
+            if not pairs:return None
+            if self.step==0:self.optimized_gap=study_gap(self.learning)
+            self.step+=1
+            retry=next((q for q in self.retries if q[0]<=self.step and (self.verbs[q[1]],q[2]) in pairs),None)
+            if retry:self.retries.remove(retry);v,t=self.verbs[retry[1]],retry[2]
+            else:v,t=adaptive_question(pairs,self.stats,self.learning,self.recent,self.step-1,self.optimized_gap)
+            self.recent=(self.recent+[(v.id,t)])[-5:]
+            return v,"fr" if t in ("dict","fr_ja") else "dict",t
         if self.step==0: self.optimized_gap=study_gap(self.learning)
         wins=(sum(self.stats(v,t)["ok"]>0 for v in bank for t in CORE),
               sum(self.stats(v,t)["ok"]>0 for v in bank for t in ("mashita","nakatta","masendeshita","vol","tara","tari")))
         unlocked={v.id:self.optimized_targets(bank,v,wins) for v in bank}
-        pairs=[(v,t) for v in bank for t in unlocked[v.id]]
-        if not pairs:return None
-        adaptive_pairs=pairs+[(v,t) for v in bank for t in VOCAB]
+        pairs=[(v,t) for v in bank for t in unlocked[v.id] if self.enabled(v,t)]
+        adaptive_pairs=pairs+[(v,t) for v in bank for t in VOCAB if self.enabled(v,t)]
+        if not adaptive_pairs:return None
         self.step+=1
         existing={(v.id,t) for v,t in adaptive_pairs}
         due=next((q for q in self.retries if q[0]<=self.step and (q[1],q[2]) in existing),None)
         if due:
             self.retries.remove(due);v,t=self.verbs[due[1]],due[2]
-        elif self.learning["introduced"] or self.learning["reviews"]:
+        elif self.learning["introduced"] or self.learning["reviews"] or self.learning.get("mastery"):
             v,t=adaptive_question(adaptive_pairs,self.stats,self.learning,self.recent,self.step-1,getattr(self,"optimized_gap",0))
         elif self.step==1:
             # Start a fresh optimized session by actively recalling a dictionary form.
@@ -1432,6 +1469,68 @@ def main():
         b=ttk.Button(nav,text=name,command=lambda p=page:switch(p),style="Nav.TButton",cursor="hand2")
         b.pack(side="left",padx=3); navbuttons[page]=b
 
+    def program_dialog():
+        dialog=tk.Toplevel(root);dialog.title("Mon programme");dialog.transient(root)
+        dialog.configure(bg=BG);dialog.grab_set()
+        body=frame(dialog);body.pack(fill="both",expand=True,padx=18,pady=12)
+        p=trainer.learning.get("program") or {}
+        presets={"Programme actuel (sans filtre)":"legacy","Débutant · 100 verbes":"beginner","Vie quotidienne · jusqu’à 500":"daily","Catalogue complet":"all","Niveaux JLPT indicatifs":"jlpt"}
+        initial=p.get("preset","legacy" if trainer.personal_verbs() else "beginner")
+        preset=tk.StringVar(value=next(k for k,v in presets.items() if v==initial))
+        label(body,"Mon programme",size=20,bold=True).pack(anchor="w")
+        combo(body,preset,list(presets),42).pack(fill="x",pady=5)
+        levels={t:tk.BooleanVar(value=t in p.get("levels",["N5"])) for t in program.LEVELS}
+        line=frame(body);line.pack(fill="x")
+        for t,var in levels.items():check(line,t,var).pack(side="left")
+        info=label(body,"",size=10,color=MUTED);info.pack(anchor="w")
+        def refresh_count(*_):
+            n=len(program.selected(trainer.verbs.values(),trainer.discovery_metadata,presets[preset.get()],[t for t,v in levels.items() if v.get()]))
+            info.configure(text=f"{n} verbes disponibles · niveaux et fréquence indicatifs")
+        preset.trace_add("write",refresh_count)
+        for v in levels.values():v.trace_add("write",refresh_count)
+        refresh_count()
+        label(body,"Compétences à travailler",bold=True).pack(anchor="w",pady=(8,3))
+        keys=[t for t in QUESTION_LABELS if t!="group"]
+        vars={t:tk.BooleanVar(value=t in p.get("forms",[*CORE,*VOCAB])) for t in keys}
+        grid=frame(body);grid.pack(fill="x")
+        names={**FORMS,"fr_ja":"Français → japonais","ja_fr":"Japonais → français"}
+        for i,t in enumerate(keys):check(grid,names[t],vars[t]).grid(row=i//2,column=i%2,sticky="w",padx=(0,12))
+        toggle=frame(body);toggle.pack(fill="x")
+        button(toggle,"Bases",lambda:[v.set(t in (*CORE,*VOCAB)) for t,v in vars.items()]).pack(side="left")
+        button(toggle,"Toutes",lambda:[v.set(True) for v in vars.values()]).pack(side="left",padx=4)
+        limit=tk.StringVar(value=str(trainer.learning["limit"]))
+        line=frame(body);line.pack(fill="x",pady=5)
+        label(line,"Nouveaux verbes / jour").pack(side="left")
+        combo(line,limit,[str(n) for n in range(21)],5).pack(side="right")
+        def forms():return [t for t,v in vars.items() if v.get()]
+        def save_program():
+            chosen=presets[preset.get()];lv=[t for t,v in levels.items() if v.get()]
+            if not forms() or (chosen=="jlpt" and not lv):
+                messagebox.showinfo("Programme","Choisis au moins une compétence et, si nécessaire, un niveau.",parent=dialog);return
+            trainer.learning["program"]={"preset":chosen,"levels":lv,"forms":forms()};trainer.learning["limit"]=int(limit.get());trainer.save()
+            dialog.destroy();switch("learning");root.after(100,start_cloud)
+        button(body,"Enregistrer mon programme",save_program,True).pack(fill="x",pady=5)
+        label(body,"Déclarer des niveaux déjà maîtrisés",bold=True).pack(anchor="w",pady=(8,3))
+        label(body,"Utilise les compétences cochées plus haut, puis choisis les niveaux à valider.",size=10,color=MUTED,wraplength=520,justify="left").pack(anchor="w")
+        bulk={t:tk.BooleanVar(value=False) for t in program.LEVELS}
+        row=frame(body);row.pack(fill="x")
+        for t,var in bulk.items():check(row,t,var).pack(side="left")
+        status=label(body,"",color=MUTED,size=10);status.pack(anchor="w")
+        def mastery(value):
+            words=program.selected(trainer.verbs.values(),trainer.discovery_metadata,"jlpt",[t for t,v in bulk.items() if v.get()])
+            if not words or not forms():status.configure(text="Sélectionne des niveaux renseignés et des compétences.");return
+            trainer.declare(words,forms(),value);status.configure(text=f"{len(words)} verbes : compétences "+("déclarées" if value else "réactivées"));root.after(100,start_cloud)
+        def reset():
+            if messagebox.askyesno("Réactiver","Réactiver toutes les compétences déclarées ? Les réponses sont conservées.",parent=dialog):
+                for key in trainer.learning.get("mastery",{}):trainer.learning["mastery"][key]=False
+                trainer.save();status.configure(text="Compétences réactivées.");root.after(100,start_cloud)
+        row=frame(body);row.pack(fill="x")
+        button(row,"Déclarer maîtrisées",lambda:mastery(True)).pack(side="left")
+        button(row,"Réactiver",lambda:mastery(False)).pack(side="left",padx=4)
+        button(body,"Réactiver toutes les déclarations",reset).pack(anchor="w",pady=5)
+        dialog.bind("<Escape>",lambda e:dialog.destroy())
+    button(nav,"Mon programme",program_dialog).pack(side="right",padx=3)
+
     def learning_page():
         # Home and focused study views share the same settings and session state.
         head=frame(content); head.pack(fill="x",pady=(0,8))
@@ -1687,6 +1786,10 @@ def main():
             primary=button(navigation,"Verbe suivant →" if reviewing else "Essayer sans regarder  ↵",advance,True)
             primary.pack(side="right")
             bind_enter(primary,advance); primary.focus_set()
+            if not reviewing:
+                def known_word():
+                    trainer.declare([v],VOCAB);root.after(100,start_cloud);show_discovery()
+                button(card,"Je connais déjà ce verbe",known_word).pack(anchor="w",pady=5)
             layout_done()
 
         def show_initial_recall(v):
@@ -1742,6 +1845,7 @@ def main():
         def show_review(queue=None,session=None):
             if queue is None: queue=trainer.due_reviews()
             if session is None: session={"target":None,"total":len(queue),"correct":0}
+            before=len(queue);ids={v.id for v in trainer.program_verbs()};queue=[(v,t) for v,t in queue if v.id in ids and trainer.enabled(v,t)];session["total"]-=before-len(queue)
             heading="Vocabulaire" if session["target"] else "Révision"
             if not queue:
                 card=study_card(heading,"SÉRIE TERMINÉE",session["total"],session["total"])
@@ -1790,6 +1894,10 @@ def main():
                 if not feedback_panel.winfo_manager(): feedback_panel.pack(fill="x",pady=(8,0))
             def advance():
                 show_review(queue[1:],session)
+            def declare_review(targets):
+                if reviewed:return
+                trainer.declare([v],targets);root.after(100,start_cloud)
+                session["total"]-=1;show_review(queue[1:],session)
             def verify(skip=False):
                 nonlocal reviewed
                 if reviewed: return
@@ -1799,6 +1907,7 @@ def main():
                 previous_streak=trainer.stats(v,target)["streak"]
                 trainer.record(v,target,correct)
                 reviewed=True
+                mastery_row.pack_forget()
                 session["correct"]+=int(correct)
                 correction("Correct ! · " if correct else "Réponse : ")
                 inp.configure(state="disabled"); submit.pack_forget(); skip_button.pack_forget()
@@ -1822,6 +1931,14 @@ def main():
                     else: verify()
             submit=button(controls,"Vérifier  ↵",verify,True); submit.pack(side="left")
             skip_button=button(controls,"Je ne sais pas",lambda:verify(True)); skip_button.pack(side="left",padx=7)
+            mastery_row=frame(card,WHITE);mastery_row.pack(fill="x",pady=5)
+            button(mastery_row,"Je maîtrise ce sens" if target in VOCAB else "Je maîtrise cette forme",lambda:declare_review([target])).pack(side="left")
+            def know_word():
+                if target in VOCAB:declare_review(VOCAB)
+                else:
+                    trainer.declare([v],VOCAB);word_master.configure(state="disabled",text="Vocabulaire maîtrisé");root.after(100,start_cloud)
+            word_master=button(mastery_row,"Je connais ce verbe",know_word);word_master.pack(side="left",padx=5)
+            if program.known(trainer.learning,v):word_master.configure(state="disabled")
             bind_enter(inp,keyboard); bind_enter(submit,keyboard)
             layout_done()
 
@@ -1917,7 +2034,7 @@ def main():
             canvas.bind(event,wheel)
         short={"dict":"Dictionnaire","te":"TE","masu":"MASU","nai":"NAI","masen":"MASEN","ta":"TA",
                "mashita":"MASHITA","nakatta":"NAKATTA","masendeshita":"MASEN DESH.",
-               "vol":"Volitif","caus":"Causatif","imp":"Impératif","tara":"TARA","tari":"TARI"}
+               "vol":"Volitif","caus":"Causatif","imp":"Impératif","tara":"TARA","tari":"TARI","pot":"Potentiel","pass":"Passif","causpass":"Causatif-passif","ba":"BA"}
         def render_options():
             for key,control in mode_buttons.items():
                 control.configure(style="Primary.TButton" if key==mode.get() else "Action.TButton")
@@ -2014,6 +2131,18 @@ def main():
             if open_now: toggle_rules()
         accept=button(inner,"Valider quand même",lambda: accept_synonym())
         accept.pack(anchor="w",pady=(8,0)); accept.pack_forget()
+        mastery_row=frame(inner,WHITE)
+        def declare_current(targets):
+            if not current or answered:return
+            v,s,t=current;trainer.declare([v],targets);root.after(100,start_cloud);next_question()
+        def know_current():
+            if not current or answered:return
+            v,s,t=current
+            if t in VOCAB:declare_current(VOCAB)
+            else:
+                trainer.declare([v],VOCAB);word_master.configure(state="disabled",text="Vocabulaire maîtrisé");root.after(100,start_cloud)
+        form_master=button(mastery_row,"Je maîtrise cette forme",lambda:declare_current([current[2]]));form_master.pack(side="left")
+        word_master=button(mastery_row,"Je connais ce verbe",know_current);word_master.pack(side="left",padx=6)
         label(right,"Entrée : vérifier, puis continuer. Saisie japonaise ou romaji selon tes réglages.",size=10,color=MUTED,wraplength=640,justify="left").pack(anchor="w",pady=(8,0))
 
         def update_counter():
@@ -2052,6 +2181,7 @@ def main():
         def end_panel(text):
             nonlocal current,answered
             current=None; answered=False
+            mastery_row.pack_forget()
             hide_question_tooltips()
             accept.pack_forget()
             clear_rules()
@@ -2116,14 +2246,18 @@ def main():
                 current=trainer.choose("Tous les verbes",targeted_forms(topic.get()),"dict",bank=targeted_verbs(trainer.personal_verbs(),topic.get()))
             else: current=trainer.choose(selection.get(),targets,SOURCES[source_mode.get()],only_errors.get(),groups)
             # In an error-only series, look for available mistakes in the other enabled categories.
-            if not current and only_errors.get() and not optimized and not targeted:
+            if not current and not optimized and not targeted:
                 alternatives=list(dict.fromkeys((forms if rate<100 else [])+(list(VOCAB) if rate>0 else [])))
-                current=trainer.choose(selection.get(),alternatives,SOURCES[source_mode.get()],True,groups)
+                current=trainer.choose(selection.get(),alternatives,SOURCES[source_mode.get()],only_errors.get(),groups)
             if not current:
                 end_panel("Aucune question : découvre d’abord des verbes dans Vocabulaire." if not trainer.personal_verbs() else "Aucune question disponible pour cette sélection")
                 set_text(explanation,"Vérifie les verbes, les formes et le filtre d’erreurs sélectionnés.")
                 return
             answered=False
+            v,s,t=current
+            form_master.configure(text="Je maîtrise ce sens" if t in VOCAB else "Je maîtrise cette forme")
+            word_master.configure(state="disabled" if program.known(trainer.learning,v) else "normal",text="Vocabulaire maîtrisé" if program.known(trainer.learning,v) else "Je connais ce verbe")
+            mastery_row.pack(anchor="w",pady=5)
             render_question()
             inp.configure(state="normal"); ans.set("")
             if focus: inp.focus_set()
@@ -2188,6 +2322,7 @@ def main():
             try: trainer.record(v,t,correct)
             except OSError as e: messagebox.showerror("Erreur de sauvegarde", str(e),parent=root)
             total+=1; hits+=int(correct); answered=True; last_correct=correct
+            mastery_row.pack_forget()
             render_feedback()
             can_accept=not correct and not skipped
             if can_accept:
@@ -2628,7 +2763,7 @@ def main():
         chart=frame(detail_panel,WHITE,highlightbackground=LINE,highlightthickness=1); chart.pack(fill="x",pady=(0,12))
         chart_forms=tuple(t for t in FORMS if t!="group")
         short_labels={"dict":"Dictionnaire","nai":"NAI","masen":"MASEN","ta":"TA","mashita":"MASHITA",
-                      "masendeshita":"MASEN DESHITA","nakatta":"NAKATTA","vol":"Volitif","caus":"Causatif","imp":"Impératif","tara":"TARA","tari":"TARI"}
+                      "masendeshita":"MASEN DESHITA","nakatta":"NAKATTA","vol":"Volitif","caus":"Causatif","imp":"Impératif","tara":"TARA","tari":"TARI","pot":"Potentiel","pass":"Passif","causpass":"Causatif-passif","ba":"BA"}
         chart_widgets={}
         for ix,kind in enumerate(chart_forms):
             line=frame(chart,WHITE); line.grid(row=ix//5,column=ix%5,sticky="ew",padx=8,pady=5)

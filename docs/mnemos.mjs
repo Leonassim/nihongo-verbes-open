@@ -948,6 +948,156 @@ export const MNEMOS={
     "japonais": "続く",
     "kind": "Repère",
     "astuce": "TSUZU- commun à TSUZUKU et TSUZUKERU : imagine la pluie qui dure sans intervention. TSUZUKU = continuer tout seul, TSUZUKERU = faire continuer."
+  },
+  "kiru_cut": {
+    "japonais": "切る",
+    "kind": "Rappel actif",
+    "astuce": "野菜を切る (YASAI O KIRU) : imagine un couteau qui coupe une carotte. Cache KIRU et retrouve le verbe. Ne confonds pas 着る (mettre un vêtement)."
+  },
+  "osu": {
+    "japonais": "押す",
+    "kind": "Rappel actif",
+    "astuce": "BOTAN O OSU : imagine que tu presses un bouton avec le pouce, puis complète BOTAN O ___."
+  },
+  "hiku_pull": {
+    "japonais": "引く",
+    "kind": "Rappel actif",
+    "astuce": "DOA O HIKU : lis « PULL » sur une porte et imagine que tu la tires vers toi. Retrouve HIKU, opposé à OSU (pousser)."
+  },
+  "kieru": {
+    "japonais": "消える",
+    "kind": "Rappel actif",
+    "astuce": "KESU : tu éteins la lumière. KIERU : la lumière s’éteint. Imagine une pièce devenant noire sans que tu touches l’interrupteur."
+  },
+  "naru_sound": {
+    "japonais": "鳴る",
+    "kind": "Rappel actif",
+    "astuce": "BERU GA NARU : entends la cloche sonner et complète BERU GA ___. Distingue 鳴る (sonner) de なる (devenir)."
+  },
+  "utau": {
+    "japonais": "歌う",
+    "kind": "Rappel actif",
+    "astuce": "UTA (chanson) est au début de UTAU (chanter). Imagine un micro et complète UTA O ___."
+  },
+  "odoru": {
+    "japonais": "踊る",
+    "kind": "Rappel actif",
+    "astuce": "ODORU : MINNA DE ODORU (danser tous ensemble). Imagine un groupe qui danse ; cache ODORU et retrouve-le."
+  },
+  "sakeru": {
+    "japonais": "避ける",
+    "kind": "Rappel actif",
+    "astuce": "SAKERU : imagine que tu dévies de ton chemin pour éviter une flaque. Complète MIZUTAMARI O ___."
+  },
+  "maneku": {
+    "japonais": "招く",
+    "kind": "Rappel actif",
+    "astuce": "MANEKU : pense au maneki-neko, le chat qui fait signe de venir. MANEKI vient de MANEKU : inviter, faire venir."
+  },
+  "fuku": {
+    "japonais": "拭く",
+    "kind": "Rappel actif",
+    "astuce": "TEEBURU O FUKU : imagine un chiffon qui passe sur une table mouillée, puis complète TEEBURU O ___."
+  },
+  "hosu": {
+    "japonais": "干す",
+    "kind": "Rappel actif",
+    "astuce": "SENTAKUMONO O HOSU : imagine les vêtements qui sèchent au soleil. Cache HOSU et retrouve le verbe."
+  },
+  "tatamu": {
+    "japonais": "畳む",
+    "kind": "Rappel actif",
+    "astuce": "TATAMU : pense à un futon que tu replies en trois. Complète FUTON O ___. TATAMI est lié à cette idée de pliage."
+  },
+  "watasu": {
+    "japonais": "渡す",
+    "kind": "Rappel actif",
+    "astuce": "WATASU : tu fais passer une clé de ta main à celle d’un ami. WATARU : tu traverses toi-même. Imagine les deux déplacements."
+  },
+  "wataru": {
+    "japonais": "渡る",
+    "kind": "Rappel actif",
+    "astuce": "WATARU : toi-même tu passes d’un côté de la rue à l’autre. WATASU : tu passes un objet à quelqu’un."
+  },
+  "kurikaesu": {
+    "japonais": "繰り返す",
+    "kind": "Rappel actif",
+    "astuce": "KURIKAESU contient KAESU (renvoyer, retourner). Imagine une action qui revient encore et encore ; retrouve KURIKAESU."
+  },
+  "machigaeru": {
+    "japonais": "間違える",
+    "kind": "Rappel actif",
+    "astuce": "MACHIGAERU rappelle CHIGAU (être différent). Imagine une réponse qui diffère de la bonne ; complète KOTAE O ___."
+  },
+  "machigau": {
+    "japonais": "間違う",
+    "kind": "Rappel actif",
+    "astuce": "MACHIGAU contient CHIGAU (être différent). Imagine ton choix qui n’est pas le bon ; MACHIGAERU est sa forme voisine."
+  },
+  "sodateru": {
+    "japonais": "育てる",
+    "kind": "Rappel actif",
+    "astuce": "SODATERU : tu prends soin d’une plante pour la faire grandir. SODATSU : la plante grandit. Imagine l’arrosoir dans ta main."
+  },
+  "sodatsu": {
+    "japonais": "育つ",
+    "kind": "Rappel actif",
+    "astuce": "SODATSU : la plante grandit, sans sujet qui la fait grandir. SODATERU : quelqu’un l’élève ou la cultive."
+  },
+  "fueru": {
+    "japonais": "増える",
+    "kind": "Rappel actif",
+    "astuce": "FUERU : la foule augmente toute seule. FUYASU : tu augmentes une quantité. Imagine le compteur qui monte."
+  },
+  "fuyasu": {
+    "japonais": "増やす",
+    "kind": "Rappel actif",
+    "astuce": "FUYASU : tu ajoutes volontairement des exercices. FUERU : ils augmentent. Imagine que tu écris une ligne de plus sur ton planning."
+  },
+  "heru": {
+    "japonais": "減る",
+    "kind": "Rappel actif",
+    "astuce": "HERU : imagine le montant restant dans ton portefeuille qui diminue. HERASU : tu réduis une quantité volontairement."
+  },
+  "herasu": {
+    "japonais": "減らす",
+    "kind": "Rappel actif",
+    "astuce": "HERASU : tu réduis les déchets en retirant un sac ; HERU, leur quantité diminue. Retrouve HERASU dans GOMI O ___."
+  },
+  "noseru": {
+    "japonais": "乗せる",
+    "kind": "Rappel actif",
+    "astuce": "NORU : tu montes dans la voiture. NOSERU : tu fais monter quelqu’un. Imagine l’enfant à qui tu ouvres la portière."
+  },
+  "orosu": {
+    "japonais": "降ろす",
+    "kind": "Rappel actif",
+    "astuce": "ORIRU : tu descends. OROSU : tu descends les bagages. Imagine que tu les retires du coffre."
+  },
+  "saguru": {
+    "japonais": "探る",
+    "kind": "Rappel actif",
+    "astuce": "SAGASU : chercher un objet. SAGURU : sonder pour découvrir une information cachée. Imagine que tu explores les indices d’un problème."
+  },
+  "furikaeru": {
+    "japonais": "振り返る",
+    "kind": "Rappel actif",
+    "astuce": "FURIKAERU contient KAERU, l’idée de retour. Imagine que tu tournes la tête en arrière pour revoir ce qui s’est passé."
+  },
+  "sasu": {
+    "japonais": "差す",
+    "kind": "Rappel actif",
+    "astuce": "KASA O SASU : imagine que tu tiens le parapluie ouvert sous la pluie, puis retrouve SASU avec KASA O ___."
+  },
+  "sameru": {
+    "japonais": "冷める",
+    "kind": "Rappel actif",
+    "astuce": "SAMERU : pense au thé chaud que tu oublies sur la table ; il devient froid. SAMASU : faire refroidir."
+  },
+  "samasu": {
+    "japonais": "冷ます",
+    "kind": "Rappel actif",
+    "astuce": "SAMASU : tu souffles sur une soupe pour la refroidir. SAMERU : elle refroidit. Imagine la vapeur qui disparaît."
   }
 };
 export function memoryTip(v,metadata,extra){const m=MNEMOS[v.id];if(m&&m.japonais!==v.japonais)return null;if(m?.japonais===v.japonais)return {label:m.kind==="Son-image"?"Mnémotechnique":m.kind==="Repère"?"Repère de mémoire":"Rappel actif",text:m.astuce};if(metadata)return {label:"Exemple",text:metadata.exemple+" — "+metadata.traduction};if(extra)return {label:"Exemple et usages",text:extra.note};return null}

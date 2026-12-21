@@ -18,4 +18,4 @@ Le script installe l'application et associe automatiquement un dépôt privé de
 
 Pour migrer une ancienne progression ou configurer la PWA, voir le [guide](GUIDE.md).
 
-[Licence GPL-3.0](LICENSE) · Bêta · 190 verbes.
+[Licence GPL-3.0](LICENSE) · Bêta · 220 verbes.

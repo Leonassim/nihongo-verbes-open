@@ -189,3 +189,33 @@ dekakeru	出かける	Repère	DE (sortir, comme DERU) + KAKERU : DEKAKERU, parti
 warau	笑う	Son-image	« Waouh, ra-ha-ha ! » Un ami éclate de rire : WA-RA rappelle WARAU.
 tsuzukeru	続ける	Repère	TSUZU- comme TSUZUKU (continuer) : tu fais continuer une activité (TSUZUKERU) ; la pluie continue toute seule (TSUZUKU).
 tsuzuku	続く	Repère	TSUZU- commun à TSUZUKU et TSUZUKERU : imagine la pluie qui dure sans intervention. TSUZUKU = continuer tout seul, TSUZUKERU = faire continuer.
+kiru_cut	切る	Rappel actif	野菜を切る (YASAI O KIRU) : imagine un couteau qui coupe une carotte. Cache KIRU et retrouve le verbe. Ne confonds pas 着る (mettre un vêtement).
+osu	押す	Rappel actif	BOTAN O OSU : imagine que tu presses un bouton avec le pouce, puis complète BOTAN O ___.
+hiku_pull	引く	Rappel actif	DOA O HIKU : lis « PULL » sur une porte et imagine que tu la tires vers toi. Retrouve HIKU, opposé à OSU (pousser).
+kieru	消える	Rappel actif	KESU : tu éteins la lumière. KIERU : la lumière s’éteint. Imagine une pièce devenant noire sans que tu touches l’interrupteur.
+naru_sound	鳴る	Rappel actif	BERU GA NARU : entends la cloche sonner et complète BERU GA ___. Distingue 鳴る (sonner) de なる (devenir).
+utau	歌う	Rappel actif	UTA (chanson) est au début de UTAU (chanter). Imagine un micro et complète UTA O ___.
+odoru	踊る	Rappel actif	ODORU : MINNA DE ODORU (danser tous ensemble). Imagine un groupe qui danse ; cache ODORU et retrouve-le.
+sakeru	避ける	Rappel actif	SAKERU : imagine que tu dévies de ton chemin pour éviter une flaque. Complète MIZUTAMARI O ___.
+maneku	招く	Rappel actif	MANEKU : pense au maneki-neko, le chat qui fait signe de venir. MANEKI vient de MANEKU : inviter, faire venir.
+fuku	拭く	Rappel actif	TEEBURU O FUKU : imagine un chiffon qui passe sur une table mouillée, puis complète TEEBURU O ___.
+hosu	干す	Rappel actif	SENTAKUMONO O HOSU : imagine les vêtements qui sèchent au soleil. Cache HOSU et retrouve le verbe.
+tatamu	畳む	Rappel actif	TATAMU : pense à un futon que tu replies en trois. Complète FUTON O ___. TATAMI est lié à cette idée de pliage.
+watasu	渡す	Rappel actif	WATASU : tu fais passer une clé de ta main à celle d’un ami. WATARU : tu traverses toi-même. Imagine les deux déplacements.
+wataru	渡る	Rappel actif	WATARU : toi-même tu passes d’un côté de la rue à l’autre. WATASU : tu passes un objet à quelqu’un.
+kurikaesu	繰り返す	Rappel actif	KURIKAESU contient KAESU (renvoyer, retourner). Imagine une action qui revient encore et encore ; retrouve KURIKAESU.
+machigaeru	間違える	Rappel actif	MACHIGAERU rappelle CHIGAU (être différent). Imagine une réponse qui diffère de la bonne ; complète KOTAE O ___.
+machigau	間違う	Rappel actif	MACHIGAU contient CHIGAU (être différent). Imagine ton choix qui n’est pas le bon ; MACHIGAERU est sa forme voisine.
+sodateru	育てる	Rappel actif	SODATERU : tu prends soin d’une plante pour la faire grandir. SODATSU : la plante grandit. Imagine l’arrosoir dans ta main.
+sodatsu	育つ	Rappel actif	SODATSU : la plante grandit, sans sujet qui la fait grandir. SODATERU : quelqu’un l’élève ou la cultive.
+fueru	増える	Rappel actif	FUERU : la foule augmente toute seule. FUYASU : tu augmentes une quantité. Imagine le compteur qui monte.
+fuyasu	増やす	Rappel actif	FUYASU : tu ajoutes volontairement des exercices. FUERU : ils augmentent. Imagine que tu écris une ligne de plus sur ton planning.
+heru	減る	Rappel actif	HERU : imagine le montant restant dans ton portefeuille qui diminue. HERASU : tu réduis une quantité volontairement.
+herasu	減らす	Rappel actif	HERASU : tu réduis les déchets en retirant un sac ; HERU, leur quantité diminue. Retrouve HERASU dans GOMI O ___.
+noseru	乗せる	Rappel actif	NORU : tu montes dans la voiture. NOSERU : tu fais monter quelqu’un. Imagine l’enfant à qui tu ouvres la portière.
+orosu	降ろす	Rappel actif	ORIRU : tu descends. OROSU : tu descends les bagages. Imagine que tu les retires du coffre.
+saguru	探る	Rappel actif	SAGASU : chercher un objet. SAGURU : sonder pour découvrir une information cachée. Imagine que tu explores les indices d’un problème.
+furikaeru	振り返る	Rappel actif	FURIKAERU contient KAERU, l’idée de retour. Imagine que tu tournes la tête en arrière pour revoir ce qui s’est passé.
+sasu	差す	Rappel actif	KASA O SASU : imagine que tu tiens le parapluie ouvert sous la pluie, puis retrouve SASU avec KASA O ___.
+sameru	冷める	Rappel actif	SAMERU : pense au thé chaud que tu oublies sur la table ; il devient froid. SAMASU : faire refroidir.
+samasu	冷ます	Rappel actif	SAMASU : tu souffles sur une soupe pour la refroidir. SAMERU : elle refroidit. Imagine la vapeur qui disparaît.

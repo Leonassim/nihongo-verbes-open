@@ -1,7 +1,7 @@
 name: Tests
 on:
   push:
-    branches: [onboarding-migration, guided-connection, main]
+    branches: [onboarding-migration, guided-connection, personal-programme, main]
   pull_request:
     branches: [main]
 permissions:
@@ -21,7 +21,7 @@ jobs:
       - run: python nihongo.py --check
       - run: bash -n setup.sh installer.sh
       - run: node --check docs/study.mjs
-      - run: node --test tests/pairing.test.mjs
+      - run: node --test tests/*.test.mjs
       - name: Mobile browser test
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1

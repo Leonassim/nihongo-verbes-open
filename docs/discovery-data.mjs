@@ -638,5 +638,565 @@ export const DISCOVERY={
     "difficulte": "N5",
     "exemple": "ドアを閉める。",
     "traduction": "Fermer la porte."
+  },
+  "kiru_cut": {
+    "id": "kiru_cut",
+    "frequence": "1",
+    "contexte": "料理",
+    "difficulte": "N5",
+    "exemple": "やさいを切る。",
+    "traduction": "Couper les légumes."
+  },
+  "osu": {
+    "id": "osu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "ボタンを押す。",
+    "traduction": "Appuyer sur le bouton."
+  },
+  "hiku_pull": {
+    "id": "hiku_pull",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N5",
+    "exemple": "ドアを引く。",
+    "traduction": "Tirer la porte."
+  },
+  "kieru": {
+    "id": "kieru",
+    "frequence": "1",
+    "contexte": "Maison",
+    "difficulte": "N4",
+    "exemple": "でんきが消える。",
+    "traduction": "La lumière s’éteint."
+  },
+  "naru_sound": {
+    "id": "naru_sound",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "ベルが鳴る。",
+    "traduction": "La cloche sonne."
+  },
+  "utau": {
+    "id": "utau",
+    "frequence": "1",
+    "contexte": "Loisirs",
+    "difficulte": "N5",
+    "exemple": "うたを歌う。",
+    "traduction": "Chanter une chanson."
+  },
+  "odoru": {
+    "id": "odoru",
+    "frequence": "1",
+    "contexte": "Loisirs",
+    "difficulte": "N4",
+    "exemple": "みんなで踊る。",
+    "traduction": "Danser tous ensemble."
+  },
+  "sakeru": {
+    "id": "sakeru",
+    "frequence": "2",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N3",
+    "exemple": "みずたまりを避ける。",
+    "traduction": "Éviter la flaque."
+  },
+  "maneku": {
+    "id": "maneku",
+    "frequence": "2",
+    "contexte": "Conversation",
+    "difficulte": "N3",
+    "exemple": "ともだちを招く。",
+    "traduction": "Inviter un ami."
+  },
+  "fuku": {
+    "id": "fuku",
+    "frequence": "1",
+    "contexte": "Maison",
+    "difficulte": "N4",
+    "exemple": "テーブルを拭く。",
+    "traduction": "Essuyer la table."
+  },
+  "hosu": {
+    "id": "hosu",
+    "frequence": "2",
+    "contexte": "Maison",
+    "difficulte": "N3",
+    "exemple": "せんたくものを干す。",
+    "traduction": "Étendre le linge."
+  },
+  "tatamu": {
+    "id": "tatamu",
+    "frequence": "2",
+    "contexte": "Maison",
+    "difficulte": "N3",
+    "exemple": "ふくを畳む。",
+    "traduction": "Plier les vêtements."
+  },
+  "watasu": {
+    "id": "watasu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "かぎを渡す。",
+    "traduction": "Remettre la clé."
+  },
+  "wataru": {
+    "id": "wataru",
+    "frequence": "1",
+    "contexte": "Transport",
+    "difficulte": "N5",
+    "exemple": "みちを渡る。",
+    "traduction": "Traverser la rue."
+  },
+  "kurikaesu": {
+    "id": "kurikaesu",
+    "frequence": "1",
+    "contexte": "Apprentissage",
+    "difficulte": "N3",
+    "exemple": "れんしゅうを繰り返す。",
+    "traduction": "Répéter l’exercice."
+  },
+  "machigaeru": {
+    "id": "machigaeru",
+    "frequence": "1",
+    "contexte": "Apprentissage",
+    "difficulte": "N4",
+    "exemple": "こたえを間違える。",
+    "traduction": "Se tromper de réponse."
+  },
+  "machigau": {
+    "id": "machigau",
+    "frequence": "1",
+    "contexte": "Apprentissage",
+    "difficulte": "N4",
+    "exemple": "わたしが間違う。",
+    "traduction": "C’est moi qui me trompe."
+  },
+  "sodateru": {
+    "id": "sodateru",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "はなを育てる。",
+    "traduction": "Cultiver des fleurs."
+  },
+  "sodatsu": {
+    "id": "sodatsu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "はなが育つ。",
+    "traduction": "Les fleurs poussent."
+  },
+  "fueru": {
+    "id": "fueru",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "ひとが増える。",
+    "traduction": "Le nombre de personnes augmente."
+  },
+  "fuyasu": {
+    "id": "fuyasu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N3",
+    "exemple": "れんしゅうを増やす。",
+    "traduction": "Augmenter le nombre d’exercices."
+  },
+  "heru": {
+    "id": "heru",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "おかねが減る。",
+    "traduction": "L’argent diminue."
+  },
+  "herasu": {
+    "id": "herasu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N3",
+    "exemple": "ごみを減らす。",
+    "traduction": "Réduire les déchets."
+  },
+  "noseru": {
+    "id": "noseru",
+    "frequence": "1",
+    "contexte": "Transport",
+    "difficulte": "N4",
+    "exemple": "こどもをくるまに乗せる。",
+    "traduction": "Faire monter l’enfant dans la voiture."
+  },
+  "orosu": {
+    "id": "orosu",
+    "frequence": "1",
+    "contexte": "Transport",
+    "difficulte": "N4",
+    "exemple": "にもつを降ろす。",
+    "traduction": "Décharger les bagages."
+  },
+  "saguru": {
+    "id": "saguru",
+    "frequence": "2",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N3",
+    "exemple": "げんいんを探る。",
+    "traduction": "Rechercher la cause."
+  },
+  "furikaeru": {
+    "id": "furikaeru",
+    "frequence": "2",
+    "contexte": "Conversation",
+    "difficulte": "N3",
+    "exemple": "うしろを振り返る。",
+    "traduction": "Se retourner."
+  },
+  "sasu": {
+    "id": "sasu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "かさを差す。",
+    "traduction": "Ouvrir un parapluie."
+  },
+  "sameru": {
+    "id": "sameru",
+    "frequence": "1",
+    "contexte": "Cuisine",
+    "difficulte": "N3",
+    "exemple": "おちゃが冷める。",
+    "traduction": "Le thé refroidit."
+  },
+  "samasu": {
+    "id": "samasu",
+    "frequence": "1",
+    "contexte": "Cuisine",
+    "difficulte": "N3",
+    "exemple": "スープを冷ます。",
+    "traduction": "Faire refroidir la soupe."
+  },
+  "hataraku": {
+    "id": "hataraku",
+    "frequence": "1",
+    "contexte": "Travail",
+    "difficulte": "N5",
+    "exemple": "会社で働く。",
+    "traduction": "Travailler dans une entreprise."
+  },
+  "sumu": {
+    "id": "sumu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N5",
+    "exemple": "東京に住む。",
+    "traduction": "Habiter à Tokyo."
+  },
+  "migaku": {
+    "id": "migaku",
+    "frequence": "1",
+    "contexte": "Hygiène",
+    "difficulte": "N5",
+    "exemple": "歯を磨く。",
+    "traduction": "Se brosser les dents."
+  },
+  "hiku": {
+    "id": "hiku",
+    "frequence": "2",
+    "contexte": "Loisirs",
+    "difficulte": "N5",
+    "exemple": "ギターを弾く。",
+    "traduction": "Jouer de la guitare."
+  },
+  "benkyou": {
+    "id": "benkyou",
+    "frequence": "1",
+    "contexte": "Apprentissage",
+    "difficulte": "N5",
+    "exemple": "日本語を勉強する。",
+    "traduction": "Étudier le japonais."
+  },
+  "yomu": {
+    "id": "yomu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N5",
+    "exemple": "本を読む。",
+    "traduction": "Lire un livre."
+  },
+  "tsukuru": {
+    "id": "tsukuru",
+    "frequence": "1",
+    "contexte": "Cuisine",
+    "difficulte": "N5",
+    "exemple": "ごはんを作る。",
+    "traduction": "Préparer un repas."
+  },
+  "abiru": {
+    "id": "abiru",
+    "frequence": "1",
+    "contexte": "Hygiène",
+    "difficulte": "N5",
+    "exemple": "シャワーを浴びる。",
+    "traduction": "Prendre une douche."
+  },
+  "oshieru": {
+    "id": "oshieru",
+    "frequence": "1",
+    "contexte": "Conversation",
+    "difficulte": "N5",
+    "exemple": "名前を教える。",
+    "traduction": "Indiquer son nom."
+  },
+  "owaru": {
+    "id": "owaru",
+    "frequence": "1",
+    "contexte": "Travail",
+    "difficulte": "N5",
+    "exemple": "仕事が終わる。",
+    "traduction": "Le travail se termine."
+  },
+  "hajimaru": {
+    "id": "hajimaru",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "授業が始まる。",
+    "traduction": "Le cours commence."
+  },
+  "hajimeru": {
+    "id": "hajimeru",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "仕事を始める。",
+    "traduction": "Commencer le travail."
+  },
+  "furu": {
+    "id": "furu",
+    "frequence": "1",
+    "contexte": "Météo",
+    "difficulte": "N5",
+    "exemple": "雨が降る。",
+    "traduction": "Il pleut."
+  },
+  "haku": {
+    "id": "haku",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N5",
+    "exemple": "靴を履く。",
+    "traduction": "Mettre ses chaussures."
+  },
+  "miseru": {
+    "id": "miseru",
+    "frequence": "1",
+    "contexte": "Conversation",
+    "difficulte": "N5",
+    "exemple": "写真を見せる。",
+    "traduction": "Montrer une photo."
+  },
+  "oku": {
+    "id": "oku",
+    "frequence": "1",
+    "contexte": "Maison",
+    "difficulte": "N5",
+    "exemple": "机に本を置く。",
+    "traduction": "Poser un livre sur le bureau."
+  },
+  "aruku": {
+    "id": "aruku",
+    "frequence": "1",
+    "contexte": "Transport",
+    "difficulte": "N5",
+    "exemple": "駅まで歩く。",
+    "traduction": "Marcher jusqu’à la gare."
+  },
+  "yasumu": {
+    "id": "yasumu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N5",
+    "exemple": "明日は休む。",
+    "traduction": "Se reposer demain."
+  },
+  "kesu": {
+    "id": "kesu",
+    "frequence": "1",
+    "contexte": "Maison",
+    "difficulte": "N5",
+    "exemple": "電気を消す。",
+    "traduction": "Éteindre la lumière."
+  },
+  "suu": {
+    "id": "suu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N5",
+    "exemple": "息を吸う。",
+    "traduction": "Inspirer."
+  },
+  "asobu": {
+    "id": "asobu",
+    "frequence": "1",
+    "contexte": "Loisirs",
+    "difficulte": "N5",
+    "exemple": "友達と遊ぶ。",
+    "traduction": "Passer du temps avec des amis."
+  },
+  "narau": {
+    "id": "narau",
+    "frequence": "1",
+    "contexte": "Apprentissage",
+    "difficulte": "N5",
+    "exemple": "日本語を習う。",
+    "traduction": "Apprendre le japonais (avec un professeur)."
+  },
+  "shinu": {
+    "id": "shinu",
+    "frequence": "2",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "さかなが死ぬ。",
+    "traduction": "Le poisson meurt."
+  },
+  "umareru": {
+    "id": "umareru",
+    "frequence": "2",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "赤ちゃんが生まれる。",
+    "traduction": "Un bébé naît."
+  },
+  "shaberu": {
+    "id": "shaberu",
+    "frequence": "1",
+    "contexte": "Conversation",
+    "difficulte": "N4",
+    "exemple": "友達としゃべる。",
+    "traduction": "Bavarder avec un ami."
+  },
+  "shiraberu": {
+    "id": "shiraberu",
+    "frequence": "1",
+    "contexte": "Recherche",
+    "difficulte": "N4",
+    "exemple": "言葉の意味を調べる。",
+    "traduction": "Chercher le sens du mot."
+  },
+  "oboeru": {
+    "id": "oboeru",
+    "frequence": "1",
+    "contexte": "Apprentissage",
+    "difficulte": "N4",
+    "exemple": "新しい言葉を覚える。",
+    "traduction": "Mémoriser un nouveau mot."
+  },
+  "naosu": {
+    "id": "naosu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "時計を直す。",
+    "traduction": "Réparer la montre."
+  },
+  "naoru": {
+    "id": "naoru",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "時計が直る。",
+    "traduction": "La montre est réparée."
+  },
+  "okuru": {
+    "id": "okuru",
+    "frequence": "1",
+    "contexte": "Conversation",
+    "difficulte": "N4",
+    "exemple": "メールを送る。",
+    "traduction": "Envoyer un e-mail."
+  },
+  "tetsudau": {
+    "id": "tetsudau",
+    "frequence": "1",
+    "contexte": "Maison",
+    "difficulte": "N4",
+    "exemple": "料理を手伝う。",
+    "traduction": "Aider à cuisiner."
+  },
+  "okureru": {
+    "id": "okureru",
+    "frequence": "1",
+    "contexte": "Transport",
+    "difficulte": "N4",
+    "exemple": "電車が遅れる。",
+    "traduction": "Le train est en retard."
+  },
+  "komaru": {
+    "id": "komaru",
+    "frequence": "1",
+    "contexte": "Conversation",
+    "difficulte": "N4",
+    "exemple": "お金がなくて困る。",
+    "traduction": "Être embêté faute d’argent."
+  },
+  "isogu": {
+    "id": "isogu",
+    "frequence": "1",
+    "contexte": "Transport",
+    "difficulte": "N4",
+    "exemple": "駅まで急ぐ。",
+    "traduction": "Se dépêcher jusqu’à la gare."
+  },
+  "tsukareru": {
+    "id": "tsukareru",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "仕事で疲れる。",
+    "traduction": "Être fatigué par le travail."
+  },
+  "sagasu": {
+    "id": "sagasu",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "鍵を探す。",
+    "traduction": "Chercher ses clés."
+  },
+  "sawaru": {
+    "id": "sawaru",
+    "frequence": "1",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "犬に触る。",
+    "traduction": "Toucher le chien."
+  },
+  "shimaru": {
+    "id": "shimaru",
+    "frequence": "1",
+    "contexte": "Maison",
+    "difficulte": "N4",
+    "exemple": "ドアが閉まる。",
+    "traduction": "La porte se ferme."
+  },
+  "tasukeru": {
+    "id": "tasukeru",
+    "frequence": "1",
+    "contexte": "Conversation",
+    "difficulte": "N4",
+    "exemple": "友達を助ける。",
+    "traduction": "Aider un ami."
+  },
+  "kekkon": {
+    "id": "kekkon",
+    "frequence": "2",
+    "contexte": "Vie quotidienne",
+    "difficulte": "N4",
+    "exemple": "来年結婚する。",
+    "traduction": "Se marier l’an prochain."
   }
 };

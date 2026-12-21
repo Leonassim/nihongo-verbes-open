@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+py="$(bash python-bin.sh)"
 command -v gh >/dev/null || { echo "Installe GitHub CLI (gh), puis relance."; exit 1; }
 gh auth status --hostname github.com >/dev/null 2>&1 || gh auth login --hostname github.com
 owner="$(gh api user --jq .login)"
@@ -24,9 +25,7 @@ if ! visibility="$(gh api "repos/$repo" --jq .private 2>/dev/null)"; then
 fi
 [[ "$visibility" == true ]] || { echo "Refus : dépôt non privé."; exit 1; }
 # Separate named profile: never reuse the previous test or legacy profile.
-export NIHONGO_OPEN_PROFILE="$(python3 -c 'import hashlib,re,sys; r=sys.argv[1].lower(); print(re.sub(r"[^a-z0-9_-]","_",r.split("/")[-1])[:24]+"-"+hashlib.sha256(r.encode()).hexdigest()[:10])' "$repo")"
-py="/usr/bin/python3"
-if [[ "$(uname -s)" == Darwin ]]; then py="$(command -v python3)"; fi
+export NIHONGO_OPEN_PROFILE="$("$py" -c 'import hashlib,re,sys; r=sys.argv[1].lower(); print(re.sub(r"[^a-z0-9_-]","_",r.split("/")[-1])[:24]+"-"+hashlib.sha256(r.encode()).hexdigest()[:10])' "$repo")"
 "$py" nihongo.py --check
 if $migrate; then
   "$py" onboard.py "$repo" --migrate

@@ -3,14 +3,7 @@ set -euo pipefail
 src="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
 app="$data/nihongo-verbes-open"
-py="/usr/bin/python3"
-if [[ "$(uname -s)" == Darwin ]]; then
-  py="$(command -v python3 || true)"
-fi
-if [[ -z "$py" ]] || ! "$py" -c 'import tkinter' 2>/dev/null; then
-  printf '%s\n' 'Python 3 avec Tkinter est nécessaire.' 'Ubuntu : sudo apt install python3-tk' 'Mac : vérifie avec python3 -m tkinter.' >&2
-  exit 1
-fi
+py="$(bash "$src/python-bin.sh")"
 "$py" "$src/nihongo.py" --check
 mkdir -p "$app" "$HOME/.local/bin"
 {

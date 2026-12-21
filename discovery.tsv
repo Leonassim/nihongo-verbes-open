@@ -1,0 +1,81 @@
+id	frequence	contexte	difficulte	exemple	traduction
+katazukeru	1	Maison	N4	部屋を片付ける。	Ranger sa chambre.
+oshaberi	2	Conversation	N4	友達とおしゃべりする。	Bavarder avec un ami.
+atsumeru	1	Recherche	N4	データを集める。	Collecter des données.
+tsutaeru	1	Conversation	N3	気持ちを伝える。	Exprimer ses sentiments.
+mitsukeru	1	Vie quotidienne	N4	鍵を見つける。	Trouver ses clés.
+erabu	1	Vie quotidienne	N4	服を選ぶ。	Choisir des vêtements.
+wasureru	1	Vie quotidienne	N5	名前を忘れる。	Oublier un nom.
+otosu	1	Vie quotidienne	N4	財布を落とす。	Faire tomber son portefeuille.
+hiraku	1	Vie quotidienne	N4	窓を開く。	Ouvrir la fenêtre.
+torikaeru	2	Maison	N3	電池を取り替える。	Remplacer les piles.
+arau	1	Maison	N5	手を洗う。	Se laver les mains.
+tsutsumu	2	Achats	N3	贈り物を包む。	Emballer un cadeau.
+harau	1	Achats	N4	代金を払う。	Payer le prix.
+kariru	1	Vie quotidienne	N5	本を借りる。	Emprunter un livre.
+kasu	1	Vie quotidienne	N5	傘を貸す。	Prêter un parapluie.
+kaesu	1	Vie quotidienne	N5	本を返す。	Rendre un livre.
+todoku	1	Livraison	N4	荷物が届く。	Le colis arrive.
+todokeru	1	Livraison	N4	荷物を届ける。	Livrer un colis.
+maniau	1	Déplacements	N4	電車に間に合う。	Attraper le train à temps.
+ukabu	2	Recherche	N3	いい考えが浮かぶ。	Une bonne idée vient à l'esprit.
+ukaberu	2	Conversation	N3	笑顔を浮かべる。	Esquisser un sourire.
+mazeru	2	Cuisine	N4	材料を混ぜる。	Mélanger les ingrédients.
+yaku	1	Cuisine	N4	パンを焼く。	Faire griller du pain.
+niru	2	Cuisine	N3	野菜を煮る。	Faire mijoter des légumes.
+kizuku	1	Conversation	N3	間違いに気づく。	Remarquer une erreur.
+tatsu	1	Quotidien	N5	席を立つ。	Se lever de son siège.
+okiru	1	Quotidien	N5	朝早く起きる。	Se lever tôt le matin.
+tateru_build	2	Quotidien	N4	家を建てる。	Construire une maison.
+mieru	0	Conversation	N4	ここから山が見える。	On voit la montagne d'ici.
+chigau	0	Conversation	N5	それは違う。	Ce n'est pas ça.
+kangaeru	0	Conversation	N4	少し考える。	Réfléchir un peu.
+shiru	0	Conversation	N5	その人を知っている。	Je connais cette personne.
+au	1	Relations	N5	友達に会う。	Voir un ami.
+kimeru	1	Conversation	N4	時間を決める。	Fixer l'heure.
+kimaru	1	Conversation	N4	時間が決まる。	L'heure est fixée.
+ireru	1	Quotidien	N5	かばんに本を入れる。	Mettre un livre dans le sac.
+tsuku_arrive	1	Transport	N5	駅に着く。	Arriver à la gare.
+suwaru	1	Quotidien	N5	ここに座る。	S'asseoir ici.
+ageru	1	Relations	N5	友達にプレゼントをあげる。	Offrir un cadeau à un ami.
+kureru	1	Relations	N5	友達がプレゼントをくれる。	Un ami me donne un cadeau.
+agaru	1	Quotidien	N4	値段が上がる。	Le prix augmente.
+sagaru	1	Quotidien	N4	値段が下がる。	Le prix baisse.
+kiru_wear	1	Quotidien	N5	シャツを着る。	Mettre une chemise.
+kakeru	1	Conversation	N5	電話をかける。	Passer un coup de téléphone.
+sasou	1	Relations	N4	友達を誘う。	Inviter un ami.
+dekakeru	1	Quotidien	N5	買い物に出かける。	Sortir faire des courses.
+warau	1	Relations	N4	みんなで笑う。	Rire tous ensemble.
+tsuzukeru	1	Quotidien	N4	日本語の勉強を続ける。	Continuer à étudier le japonais.
+tsuzuku	1	Quotidien	N4	雨が続く。	La pluie continue.
+iu	0	Conversation	N5	そう言う。	Dire cela.
+suru	0	Conversation	N5	何をする？	Qu’est-ce que tu fais ?
+aru	0	Conversation	N5	時間がある。	Avoir du temps.
+iku	0	Conversation	N5	駅に行く。	Aller à la gare.
+omou	0	Conversation	N5	そう思う。	Penser cela.
+yaru	0	Conversation	N5	それをやる。	Faire cela.
+kuru	0	Conversation	N5	友達が来る。	Un ami vient.
+miru	0	Conversation	N5	テレビを見る。	Regarder la télévision.
+naru	0	Conversation	N5	元気になる。	Aller mieux.
+wakaru	0	Conversation	N5	意味が分かる。	Comprendre le sens.
+hairu	0	Conversation	N5	部屋に入る。	Entrer dans la pièce.
+deru	0	Conversation	N5	家を出る。	Quitter la maison.
+kiku	0	Conversation	N5	音楽を聞く。	Écouter de la musique.
+kaku	0	Conversation	N5	名前を書く。	Écrire son nom.
+toru	0	Conversation	N5	写真を撮る。	Prendre une photo.
+taberu	1	Quotidien	N5	ご飯を食べる。	Manger un repas.
+nomu	1	Quotidien	N5	水を飲む。	Boire de l’eau.
+kaeru	1	Quotidien	N5	家に帰る。	Rentrer chez soi.
+kau	1	Quotidien	N5	服を買う。	Acheter des vêtements.
+neru	1	Quotidien	N5	早く寝る。	Se coucher tôt.
+iru	1	Quotidien	N5	友達がいる。	Un ami est là.
+dekiru	1	Quotidien	N5	できる。	On peut le faire.
+tsukau	1	Quotidien	N5	これを使う。	Utiliser ceci.
+motsu	1	Quotidien	N5	かばんを持つ。	Porter un sac.
+hanasu	1	Quotidien	N5	友達と話す。	Parler avec un ami.
+morau	1	Quotidien	N5	本をもらう。	Recevoir un livre.
+matsu	1	Quotidien	N5	駅で待つ。	Attendre à la gare.
+noru	1	Quotidien	N5	電車に乗る。	Prendre le train.
+oriru	1	Quotidien	N5	駅で降りる。	Descendre à la gare.
+akeru	1	Quotidien	N5	窓を開ける。	Ouvrir la fenêtre.
+shimeru	1	Quotidien	N5	ドアを閉める。	Fermer la porte.

@@ -1,0 +1,191 @@
+id	romaji	japonais	francais	groupe	lecon	essentiel
+suru	suru	する	faire	3	1	1
+kuru	kuru	来る	venir	3	1	1
+iku	iku	行く	aller	1	1	1
+kaeru	kaeru	帰る	rentrer	1	1	1
+hataraku	hataraku	働く	travailler	1	1	1
+sumu	sumu	住む	habiter	1	1	1
+taberu	taberu	食べる	manger	2	1	1
+nomu	nomu	飲む	boire	1	1	1
+neru	neru	寝る	dormir / se coucher	2	1	1
+miru	miru	見る	regarder	2	1	1
+migaku	migaku	磨く	brosser / polir	1	1	1
+hiku	hiku	弾く	jouer d'un instrument	1	1	1
+kiku	kiku	聞く	écouter / demander	1	1	1
+benkyou	benkyou suru	勉強する	étudier	3	1	0
+umareru	umareru	生まれる	naître	2	1	0
+nyuugaku	nyuugaku suru	入学する	entrer dans un établissement scolaire	3	1	0
+hairu	hairu	入る	entrer	1	1	1
+sotsugyou	sotsugyou suru	卒業する	obtenir son diplôme	3	1	0
+deru	deru	出る	sortir / assister à une réunion	2	1	1
+ukeru	ukeru	受ける	passer un examen / recevoir	2	1	0
+shuushoku	shuushoku suru	就職する	prendre un emploi	3	1	0
+tenshoku	tenshoku suru	転職する	changer d'emploi	3	1	0
+taishoku	taishoku suru	退職する	quitter un emploi	3	1	0
+yameru	yameru	辞める	quitter / arrêter	2	1	0
+konyaku	konyaku suru	婚約する	se fiancer	3	1	0
+kekkon	kekkon suru	結婚する	se marier	3	1	0
+dekiru	dekiru	できる	pouvoir / être prêt	2	1	0
+hikkosu	hikkosu	引っ越す	déménager	1	1	0
+hikkoshi	hikkoshi suru	引っ越しする	déménager	3	1	0
+rikon	rikon suru	離婚する	divorcer	3	1	0
+shinu	shinu	死ぬ	mourir	1	1	0
+nakunaru	nakunaru	亡くなる	décéder	1	1	0
+senkou	senkou suru	専攻する	se spécialiser dans	3	1	0
+shuuryou	shuuryou suru	修了する	achever un cursus	3	1	0
+oubo	oubo suru	応募する	postuler	3	1	0
+mousu	mousu	申す	dire / s'appeler (humble)	1	1	0
+kau	kau	買う	acheter	1	1	0
+morau	morau	もらう	recevoir	1	1	0
+naru	naru	なる	devenir	1	1	0
+iru	iru	いる	être présent (être vivant)	2	1	0
+aru	aru	ある	exister / avoir (chose)	1	1	0
+yomu	yomu	読む	lire	1	2	1
+tsukuru	tsukuru	作る	fabriquer / préparer	1	2	1
+tsukau	tsukau	使う	utiliser	1	2	1
+shiraberu	shiraberu	調べる	examiner / rechercher	2	2	1
+matomeru	matomeru	まとめる	rassembler / synthétiser	2	2	1
+tateru	tateru	立てる	établir (un plan)	2	2	1
+jikken	jikken suru	実験する	faire une expérience	3	2	0
+kenkyuu	kenkyuu suru	研究する	faire de la recherche	3	2	0
+mamoru	mamoru	守る	protéger / respecter	1	2	0
+tameru	tameru	ためる	stocker / accumuler	2	2	0
+risaikuru	risaikuru suru	リサイクルする	recycler	3	2	0
+sanpo	sanpo suru	散歩する	se promener	3	2	0
+abiru	abiru	浴びる	prendre (une douche)	2	2	0
+chokin	chokin suru	貯金する	économiser de l'argent	3	2	0
+shaberu	shaberu	しゃべる	parler / bavarder	1	2	0
+kaku	kaku	書く	écrire	1	3	1
+hajimeru	hajimeru	始める	commencer quelque chose	2	3	1
+kaihatsu	kaihatsu suru	開発する	développer	3	3	0
+hakaru	hakaru	測る	mesurer	1	3	0
+kuraberu	kuraberu	比べる	comparer	2	3	0
+houkoku	houkoku suru	報告する	faire un rapport	3	3	0
+setsumei	setsumei suru	説明する	expliquer	3	3	0
+junbi	junbi suru	準備する	préparer	3	3	0
+hanashiau	hanashiau	話し合う	discuter ensemble	1	3	0
+happyou	happyou suru	発表する	présenter / annoncer	3	3	0
+soudan	soudan suru	相談する	consulter / demander conseil	3	3	0
+kakunin	kakunin suru	確認する	vérifier	3	3	1
+oshieru	oshieru	教える	enseigner / informer	2	3	0
+toru	toru	取る / 撮る	prendre (des notes / une photo)	1	3	0
+ryokou	ryokou suru	旅行する	voyager	3	3	0
+kengaku	kengaku suru	見学する	visiter pour observer	3	3	0
+undou	undou suru	運動する	faire de l'exercice	3	3	0
+omou	omou	思う	penser	1	3	0
+oboeru	oboeru	覚える	mémoriser / apprendre	2	3	1
+kowareru	kowareru	壊れる	se casser / tomber en panne	2	4	1
+kowasu	kowasu	壊す	casser quelque chose	1	7	1
+naosu	naosu	直す	réparer / corriger	1	4	1
+naoru	naoru	直る	se remettre en état	1	7	0
+owaru	owaru	終わる	se terminer / finir	1	4	1
+oeru	oeru	終える	achever quelque chose	2	7	1
+hajimaru	hajimaru	始まる	débuter (événement)	1	7	1
+susumu	susumu	進む	avancer / progresser	1	4	0
+komaru	komaru	困る	être embêté / en difficulté	1	4	0
+henkou	henkou suru	変更する	modifier	3	4	0
+tenken	tenken suru	点検する	inspecter	3	4	0
+koshou	koshou suru	故障する	tomber en panne	3	4	0
+utsuru	utsuru	映る	s'afficher (sur un écran)	1	4	0
+ganbaru	ganbaru	頑張る	faire de son mieux	1	4	0
+wakaru	wakaru	分かる	comprendre	1	4	1
+isogu	isogu	急ぐ	se dépêcher	1	4	1
+furu	furu	降る	tomber (pluie / neige)	1	4	0
+shitsumon	shitsumon suru	質問する	poser une question	3	4	0
+haku	haku	履く	enfiler (chaussures)	1	4	0
+miseru	miseru	見せる	montrer	2	5	0
+okuru	okuru	送る	envoyer	1	5	1
+kakaru	kakaru	かかる	prendre (du temps)	1	5	0
+katazukeru	katazukeru	片付ける	ranger	2	5	0
+hazusu	hazusu	外す	enlever / détacher	1	5	0
+iu	iu	言う	dire	1	6	1
+dasu	dasu	出す	soumettre / sortir quelque chose	1	6	1
+yoyaku	yoyaku suru	予約する	réserver	3	6	0
+seiri	seiri suru	整理する	organiser / trier	3	6	0
+oku	oku	置く	mettre / poser	1	6	1
+tetsudau	tetsudau	手伝う	aider	1	6	1
+okureru	okureru	遅れる	être en retard	2	6	1
+matsu	matsu	待つ	attendre	1	6	1
+nigeru	nigeru	逃げる	s'enfuir	2	6	0
+noru	noru	乗る	monter dans un véhicule	1	6	0
+aruku	aruku	歩く	marcher	1	6	1
+oriru	oriru	降りる	descendre d'un véhicule	2	6	0
+akeru	akeru	開ける	ouvrir	2	6	0
+yasumu	yasumu	休む	se reposer / prendre congé	1	6	0
+chuui	chuui suru	注意する	faire attention	3	6	0
+hanasu	hanasu	話す	parler	1	7	1
+tasukeru	tasukeru	助ける	aider / secourir	2	7	1
+tanoshimu	tanoshimu	楽しむ	s'amuser / profiter	1	7	0
+tsukeru	tsukeru	つける	allumer / attacher	2	7	1
+tsukareru	tsukareru	疲れる	se fatiguer	2	7	1
+korobu	korobu	転ぶ	tomber par terre	1	7	0
+taoreru	taoreru	倒れる	tomber / s'écrouler	2	7	0
+sawaru	sawaru	触る	toucher	1	7	0
+shimeru	shimeru	閉める	fermer	2	7	0
+kesu	kesu	消す	éteindre / effacer	1	7	0
+suu	suu	吸う	aspirer / fumer	1	7	0
+souji	souji suru	掃除する	nettoyer	3	7	0
+asobu	asobu	遊ぶ	jouer / s'amuser	1	7	0
+narau	narau	習う	apprendre auprès de quelqu'un	1	7	0
+tobu	tobu	跳ぶ	sauter	1	7	0
+utsu	utsu	打つ	frapper (un ballon)	1	7	0
+yaru	yaru	やる	faire / jouer (familier)	1	7	0
+katsu	katsu	勝つ	gagner	1	7	0
+makeru	makeru	負ける	perdre	2	7	0
+noboru	noboru	登る	grimper	1	7	0
+tsukaeru	tsukaeru	使える	pouvoir utiliser	2	7	1
+atsumeru	atsumeru	集める	collecter / rassembler	2	7	1
+sagasu	sagasu	探す	chercher	1	7	0
+mitsukeru	mitsukeru	見つける	trouver / découvrir	2	7	0
+naku	naku	泣く	pleurer	1	7	0
+tsutaeru	tsutaeru	伝える	transmettre / communiquer	2	7	0
+motsu	motsu	持つ	porter / avoir sur soi	1	7	0
+shimaru	shimaru	閉まる	se fermer / être fermé	1	7	0
+jouhou_koukan	jouhou koukan suru	情報交換する	échanger des informations	3	7	0
+shuuchuu	shuuchuu suru	集中する	se concentrer	3	7	0
+yaku_ni_tatsu	yaku ni tatsu	役に立つ	être utile	1	7	0
+oshaberi	oshaberi suru	おしゃべりする	bavarder / papoter	3	7	0
+erabu	erabu	選ぶ	choisir	1	8	0
+wasureru	wasureru	忘れる	oublier	2	8	0
+otosu	otosu	落とす	faire tomber	1	8	0
+hiraku	hiraku	開く	ouvrir	1	8	0
+torikaeru	torikaeru	取り替える	remplacer	2	8	0
+arau	arau	洗う	laver	1	8	0
+tsutsumu	tsutsumu	包む	emballer	1	8	0
+harau	harau	払う	payer	1	8	0
+kariru	kariru	借りる	emprunter	2	8	0
+kasu	kasu	貸す	prêter	1	8	0
+kaesu	kaesu	返す	rendre	1	8	0
+todoku	todoku	届く	arriver (colis)	1	8	0
+todokeru	todokeru	届ける	livrer	2	8	0
+maniau	maniau	間に合う	être à temps	1	8	0
+ukabu	ukabu	浮かぶ	flotter / venir à l'esprit	1	8	0
+ukaberu	ukaberu	浮かべる	faire flotter / esquisser	2	8	0
+mazeru	mazeru	混ぜる	mélanger	2	8	0
+yaku	yaku	焼く	griller / cuire au four	1	8	0
+niru	niru	煮る	faire mijoter	2	8	0
+kizuku	kizuku	気づく	remarquer / se rendre compte	1	8	0
+tatsu	tatsu	立つ	se lever / être debout	1	8	0
+okiru	okiru	起きる	se réveiller / se lever du lit	2	8	0
+tateru_build	tateru	建てる	construire (un bâtiment)	2	8	0
+mieru	mieru	見える	être visible / pouvoir voir	2	8	0
+chigau	chigau	違う	être différent / ne pas être correct	1	8	0
+kangaeru	kangaeru	考える	réfléchir / envisager	2	8	0
+shiru	shiru	知る	savoir / apprendre une information	1	8	0
+au	au	会う	rencontrer / voir quelqu'un	1	8	0
+kimeru	kimeru	決める	décider / fixer	2	8	0
+kimaru	kimaru	決まる	être décidé / être fixé	1	8	0
+ireru	ireru	入れる	mettre dedans / insérer	2	8	0
+tsuku_arrive	tsuku	着く	arriver (à destination)	1	8	0
+suwaru	suwaru	座る	s'asseoir	1	8	0
+ageru	ageru	あげる	donner (à quelqu'un)	2	8	0
+kureru	kureru	くれる	donner (à moi / à mon groupe)	2	8	0
+agaru	agaru	上がる	monter / augmenter	1	8	0
+sagaru	sagaru	下がる	descendre / diminuer	1	8	0
+kiru_wear	kiru	着る	mettre / porter (un vêtement du haut)	2	8	0
+kakeru	kakeru	かける	appeler (au téléphone) / accrocher	2	8	0
+sasou	sasou	誘う	inviter / proposer de venir	1	8	0
+dekakeru	dekakeru	出かける	sortir (partir faire quelque chose)	2	8	0
+warau	warau	笑う	rire / sourire	1	8	0
+tsuzukeru	tsuzukeru	続ける	continuer quelque chose	2	8	0
+tsuzuku	tsuzuku	続く	continuer / durer	1	8	0

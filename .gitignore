@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.test-data/
+cloud-device.json
+progression*.json
+progress.json
+verbes-synchronises.tsv
+verbes-cloud.tsv
+.env*
+.DS_Store

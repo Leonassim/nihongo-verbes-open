@@ -32,7 +32,7 @@ export function display(verb,target,script){
  if(target==="ja_fr"||target==="group")return {text:roman,reading:""};
  if(script==="hiragana")return {text:reading,reading:""};
  if(script==="katakana")return {text:toKatakana(reading),reading:""};
- if(script==="kanji"||script==="furigana")return {text:written,reading:script==="furigana"&&written!==reading?reading:""};
+ if(script==="kanji"||script==="furigana"||script==="furigana_fr")return {text:written,reading:script!=="kanji"&&written!==reading?reading:""};
  return {text:roman,reading:""};
 }
 export function matchesWriting(input,verb,target,script="all"){

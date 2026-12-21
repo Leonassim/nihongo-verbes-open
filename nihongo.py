@@ -54,7 +54,7 @@ VOCAB = {"fr_ja":"Vocabulaire · français → japonais", "ja_fr":"Vocabulaire �
 QUESTION_LABELS = {**FORMS, **VOCAB}
 VOCAB_RATES = ("0 %", "20 %", "40 %", "60 %", "100 %")
 GROUPS = {1:"1 · Godan (五段)",2:"2 · Ichidan (一段)",3:"3 · Irréguliers (不規則)"}
-SCRIPTS = ("Romaji","Hiragana","Kanji / kana","Kanji + furigana")
+SCRIPTS = ("Romaji","Kanji + furigana","Kanji seuls","Kanji + furigana + français")
 ANSWER_SCRIPTS = ("Toutes les écritures","Romaji","Japonais")
 TARGETED = ("Irréguliers · suru / kuru","Exceptions du groupe 1","Famille TE / TA","Formes polies","Famille NAI","Causatif / impératif / volitif")
 
@@ -187,11 +187,11 @@ def display_form(v,target,script):
     written=" / ".join(japanese_forms(v,target))
     with_reading=written if written==reading else f"{written}（{reading}）"
     return {"Romaji":roman,"Hiragana":reading,"Kanji / kana":written,
-            "Kanji + furigana":with_reading}[script]
+            "Kanji + furigana":with_reading,"Kanji seuls":written,"Kanji + furigana + français":with_reading}[script]
 
 def display_parts(v,target,script):
     """Main text and optional small reading for interfaces that support real furigana."""
-    if script!="Kanji + furigana" or target=="group": return display_form(v,target,script),""
+    if script not in ("Kanji + furigana","Kanji + furigana + français") or target=="group": return display_form(v,target,script),""
     reading=hiragana(conjugate(v)[target])
     written=" / ".join(japanese_forms(v,target))
     return written,(reading if written!=reading else "")
@@ -1423,7 +1423,8 @@ def main():
     group_vars={k:tk.BooleanVar(value=k in preferences.get("groups",[1,2,3])) for k in GROUPS}
     question_script=tk.StringVar(value=preferences.get("question_script","Romaji"))
     answer_script=tk.StringVar(value=preferences.get("answer_script",ANSWER_SCRIPTS[0]))
-    if question_script.get()=="Mixte": question_script.set("Kanji + furigana")
+    if question_script.get() in ("Mixte","Hiragana"): question_script.set("Kanji + furigana")
+    if question_script.get()=="Kanji / kana": question_script.set("Kanji seuls")
     if question_script.get() not in SCRIPTS: question_script.set(SCRIPTS[0])
     if answer_script.get() not in ANSWER_SCRIPTS: answer_script.set(ANSWER_SCRIPTS[0])
     topic=tk.StringVar(value=preferences.get("topic",TARGETED[0]))
@@ -1872,11 +1873,15 @@ def main():
             v,target=queue[0]
             card=study_card(heading,QUESTION_LABELS[target],session["total"]-len(queue),session["total"])
             label(card,f"Question {session['total']-len(queue)+1} / {session['total']}",bg=WHITE,size=10,color=MUTED).pack(anchor="w")
-            prompt=french_title(v.francais) if target=="fr_ja" else ui_form(v,"dict",question_script.get())
+            prompt=french_title(v.francais) if target=="fr_ja" else ui_parts(v,"dict",question_script.get())[0]
             reviewed=False
             can_hover=lambda:active=="learning" and reviewed
+            if target!="fr_ja":
+                _,reading=ui_parts(v,"dict",question_script.get())
+                if reading:label(card,reading,size=12,color=MUTED,bg=WHITE).pack(pady=(9,0))
             hover_kanji(label(card,prompt,size=28,bold=True,bg=WHITE,kanji_hover=False,wraplength=540),
                         enabled=can_hover).pack(pady=(15,8))
+            if target not in VOCAB and question_script.get()=="Kanji + furigana + français":label(card,french_title(v.francais),bg=WHITE,color=MUTED).pack()
             instruction="Donne le verbe en japonais." if target=="fr_ja" else "Donne le sens en français." if target=="ja_fr" else "Donne : "+FORMS[target]
             label(card,instruction,bg=WHITE,size=11,color=MUTED).pack(pady=(0,6))
             answer=tk.StringVar(); inp=entry(card,answer); inp.pack(fill="x",ipady=7); inp.focus_set()
@@ -2288,7 +2293,7 @@ def main():
                 else:
                     main,reading=ui_parts(v,s,question_script.get()); fit_word(main,reading)
                 # No dictionary kanji displayed in a non-dictionary question: it can give away the answer.
-                gloss.configure(text="Correction en "+question_script.get().lower() if s=="fr" else french_title(v.francais))
+                gloss.configure(text=french_title(v.francais) if s!="fr" and question_script.get()=="Kanji + furigana + français" else "")
                 target_l.configure(text="Donne : "+FORMS[t])
             if t not in ("group","ja_fr") and answer_script.get()!=ANSWER_SCRIPTS[0]:
                 target_l.configure(text=target_l.cget("text")+" · "+answer_script.get())
@@ -2382,7 +2387,8 @@ def main():
     def fit_table_columns(tree,columns,headings,values):
         cell_font=tkfont.Font(root=root,family=FONT,size=11)
         header_font=tkfont.Font(root=root,family=FONT,size=10,weight="bold")
-        widths=measured_column_widths(headings,values,header_font.measure,cell_font.measure)
+        from functools import lru_cache
+        widths=measured_column_widths(headings,values,lru_cache(maxsize=None)(header_font.measure),lru_cache(maxsize=None)(cell_font.measure))
         for column,width in zip(columns,widths):
             # Never shrink below the content. If the window is narrower, use horizontal scrolling.
             tree.column(column,minwidth=width,width=width)
@@ -2394,7 +2400,7 @@ def main():
         count_label=label(title,f"{len(trainer.verbs)} verbes",color=MUTED); count_label.pack(side="right")
         summary=frame(content); summary.pack(fill="x",pady=(0,12))
         summary_labels={}
-        for ix,(name,color) in enumerate((("À découvrir",PALE_BLUE),("Vocabulaire confirmé",PALE_GREEN),("Bases consolidées",PALE_ORANGE))):
+        for ix,(name,color) in enumerate((("Verbes à découvrir","#F4EFFB"),("Sens validé (≥ 1)","#E7F7F6"),("6 bases validées","#EEEFFF"))):
             box=frame(summary,color,highlightbackground=LINE,highlightthickness=1)
             box.pack(side="left",fill="x",expand=True,padx=(0,7 if ix<2 else 0))
             label(box,name,bg=color,color=MUTED,size=9).pack(anchor="w",padx=12,pady=(8,0))
@@ -2599,7 +2605,7 @@ def main():
             showing[0]=not showing[0]
             if showing[0]:
                 dashboard_outer.pack_forget(); detail_panel.pack(fill="both",expand=True)
-                global_button.configure(text="Activité récente")
+                global_button.configure(text="Activité récente"); refresh_detail()
             else:
                 detail_panel.pack_forget(); dashboard_outer.pack(fill="both",expand=True)
                 global_button.configure(text="Maîtrise globale"); refresh_dashboard()
@@ -2609,7 +2615,7 @@ def main():
         label(retention_panel,"Ton apprentissage du vocabulaire",size=15,bold=True).pack(anchor="w",pady=(0,8))
         metrics=frame(retention_panel); metrics.pack(fill="x",pady=(0,10))
         ret_values={}
-        for i,(key,title,color) in enumerate((("consolidated","Consolidés",PALE_GREEN),("known","Connus",PALE_BLUE),("learning","En apprentissage",PALE_ORANGE),("new","À découvrir",WHITE))):
+        for i,(key,title,color) in enumerate((("consolidated","Mémorisés durablement",PALE_GREEN),("known","2 sens réussis",PALE_BLUE),("learning","Vocabulaire en cours",PALE_ORANGE),("new","Pas encore étudiés","#F1F3F5"))):
             metrics.columnconfigure(i,weight=1,uniform="memory")
             tile=frame(metrics,color,highlightbackground=LINE,highlightthickness=1)
             tile.grid(row=0,column=i,sticky="nsew",padx=(0,6 if i<3 else 0))
@@ -2619,23 +2625,28 @@ def main():
         graph_panel=frame(retention_panel,WHITE,highlightbackground=LINE,highlightthickness=1)
         graph_panel.pack(fill="x",pady=(0,10))
         graph_head=frame(graph_panel,WHITE); graph_head.pack(fill="x",padx=12,pady=(8,0))
-        label(graph_head,"Verbes consolidés dans le temps",size=13,bold=True,bg=WHITE).pack(side="left")
+        label(graph_head,"Vocabulaire mémorisé dans le temps",size=13,bold=True,bg=WHITE).pack(side="left")
         memory_period=tk.StringVar(value="30 jours")
         memory_select=combo(graph_head,memory_period,["7 jours","30 jours","6 mois","1 an"],10); memory_select.pack(side="right")
         memory_plot=tk.Canvas(graph_panel,bg=WHITE,height=155,highlightthickness=0); memory_plot.pack(fill="x",padx=12,pady=4)
-        memory_hint=label(graph_panel,"Deux jours de réussite dans chaque sens, depuis la dernière erreur.",bg=WHITE,color=MUTED,size=10,wraplength=550,justify="left")
+        memory_hint=label(graph_panel,"Mémorisé = deux jours de réussite dans chaque sens, depuis la dernière erreur.",bg=WHITE,color=MUTED,size=10,wraplength=550,justify="left")
         memory_hint.pack(anchor="w",padx=12,pady=(0,8))
         next_panel=frame(retention_panel,PALE_GREEN,highlightbackground=LINE,highlightthickness=1); next_panel.pack(fill="x")
         label(next_panel,"Ta prochaine séance",bg=PALE_GREEN,size=13,bold=True).pack(anchor="w",padx=12,pady=(8,2))
         next_hint=label(next_panel,"",bg=PALE_GREEN,color=MUTED,wraplength=520,justify="left"); next_hint.pack(anchor="w",padx=12)
         button(next_panel,"Ouvrir le vocabulaire",lambda:switch("learning"),True).pack(anchor="w",padx=12,pady=8)
+        memory_result=[None]
         def refresh_retention(_event=None):
             result=trainer.retention_summary({"7 jours":7,"30 jours":30,"6 mois":183,"1 an":365}[memory_period.get()])
             for k,v in ret_values.items(): v.configure(text=str(result["counts"][k]))
             n=len(trainer.resume_verbs())
             next_hint.configure(text=(f"{n} verbes à revoir dans les deux sens. Puis, si tu veux, de nouvelles découvertes." if n else "Découvre quelques verbes, à ton rythme."))
+            memory_result[0]=result
+            draw_retention()
+        def draw_retention(_event=None):
+            if memory_result[0] is None:return
             memory_plot.delete("all")
-            points=result["points"]; w=max(230,memory_plot.winfo_width()); h=155
+            points=memory_result[0]["points"]; w=max(230,memory_plot.winfo_width()); h=155
             ymax=max(1,max(y for _,y in points))
             left,right,top,bottom=36,w-16,18,h-30
             for y in (0,ymax):
@@ -2648,7 +2659,7 @@ def main():
             for i in (0,len(points)-1):
                 memory_plot.create_text(xy[i][0],h-12,text=datetime.fromtimestamp(points[i][0]/1000).strftime("%d/%m"),fill=MUTED,anchor="w" if i==0 else "e",font=(FONT,9))
         memory_select.bind("<<ComboboxSelected>>",refresh_retention)
-        memory_plot.bind("<Configure>",refresh_retention)
+        memory_plot.bind("<Configure>",draw_retention)
         activity_detail=frame(dashboard_panel)
         def toggle_activity():
             if activity_detail.winfo_manager(): activity_detail.pack_forget(); activity_toggle.configure(text="Voir les statistiques détaillées")
@@ -2740,6 +2751,7 @@ def main():
         def refresh_dashboard():
             if not dashboard_panel.winfo_exists(): return
             refresh_retention()
+            if not activity_detail.winfo_manager():return
             d=dashboard.summarize(dashboard.merge_history(trainer.history,trainer.cloud["pending"]),trainer.learning["introduced"],period.get())
             for k,b in period_buttons.items(): b.configure(style=("Primary.TButton" if k==period.get() else "Action.TButton"))
             values={"total":(d["total"],f'{d["distinct"]} verbes distincts'),"rate":("—" if d["rate"] is None else f'{d["rate"]} %',f'{d["ok"]} correctes · {d["bad"]} erreurs'),"discovered":(d["discovered"],"Nouveaux verbes"),"vocab":(d["vocab"],f'{d["conj"]} conj. / groupe')}
@@ -2820,8 +2832,7 @@ def main():
         button(footer,"Sauvegarder ma progression",backup).pack(side="right")
         label(detail_panel,"Une forme ou traduction est consolidée après 3 bonnes réponses consécutives.",color=MUTED,size=10).pack(anchor="w",pady=(8,0))
         generation=[0]
-        def refresh():
-            refresh_dashboard()
+        def refresh_detail():
             stats=trainer.state["stats"]; ok=sum(s["ok"] for s in stats.values()); bad=sum(s["bad"] for s in stats.values())
             active_count=sum(trainer.stats(v,"fr_ja")["ok"]>0 for v in trainer.verbs.values())
             passive_count=sum(trainer.stats(v,"ja_fr")["ok"]>0 for v in trainer.verbs.values())
@@ -2868,7 +2879,10 @@ def main():
                     if previous and tree.exists(previous[0]): tree.selection_set(previous[0])
                     tree.yview_moveto(y); tree.xview_moveto(x)
             root.after_idle(add)
-        sort_state=sortable_headers(tree,columns,headings,"bad",refresh,True)
+        def refresh():
+            if showing[0]:refresh_detail()
+            else:refresh_dashboard()
+        sort_state=sortable_headers(tree,columns,headings,"bad",refresh_detail,True)
         refresh_stats=refresh
         root.after_idle(refresh)
     def close():

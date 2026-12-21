@@ -212,3 +212,15 @@ button.kanji-tap{min-height:0;touch-action:manipulation}
 @media(max-width:560px){.connection-panel{padding:14px}.connection-step{padding:12px}.connection-actions button:first-child{flex:1}.connection-heading button{font-size:13px;padding:9px 12px}}
 .program-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:16px}.program-summary h2{margin:0 0 4px;font-size:1.15rem}.program-summary p{margin:0;color:var(--muted);font-size:.9rem}.program-form{display:grid;gap:12px}.program-form h3{margin:0}.program-form .forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.program-form .forms label{display:flex;gap:6px;align-items:center;white-space:normal}.program-form .forms[hidden]{display:none}.program-preset-buttons,.mastery-actions{display:flex;gap:8px;flex-wrap:wrap}.program-bulk{border-top:1px solid var(--line);padding-top:12px}.program-bulk summary{cursor:pointer;font-weight:600}.mastery-actions{margin-top:10px;justify-content:center}.mastery-actions.hidden{display:none}#program-dialog{width:min(570px,calc(100vw - 24px));max-height:90dvh;overflow:auto}#program-status{color:var(--muted);margin:0}
 @media(max-width:480px){.program-summary{align-items:flex-start;flex-direction:column}.program-form .forms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Separate catalogue coverage from vocabulary retention stages. */
+.connection-panel.connection-bottom{margin:20px 0 0}
+.bank-summary{margin-bottom:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.activity-card.bank-new{background:#f4effb;border-color:#ded0f0}
+.activity-card.bank-vocab{background:#e7f7f6;border-color:#bde1df}
+.activity-card.bank-forms{background:#eeefff;border-color:#ced2ed}
+.activity-card.memory-retained{background:#edf8f0;border-color:#c5e0ce}
+.activity-card.memory-known{background:#eef4fc;border-color:#cfdbed}
+.activity-card.memory-learning{background:#fff5e7;border-color:#efdbb9}
+.activity-card.memory-new{background:#f1f3f5;border-color:#d9dee4}
+.bank-summary .activity-card span{font-size:13px}
+@media(max-width:480px){.bank-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bank-summary .activity-card{padding:9px}.bank-summary .activity-card span{font-size:11px}}

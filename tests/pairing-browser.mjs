@@ -24,6 +24,7 @@ try{
  await page.goto(app);
  await page.locator("#sync").click();
  await page.locator("#connection-wizard").waitFor({state:"visible"});
+ assert.equal(await page.evaluate(()=>document.querySelector("#progress").children[1].id),"connection-panel");
  assert.equal(await page.locator("#connection-token-link").getAttribute("aria-disabled"),"true");
  await page.locator("#connection-owner").fill("Akiko");
  assert.match(await page.locator("#connection-token-link").getAttribute("href"),/target_name=Akiko/);
@@ -32,9 +33,15 @@ try{
  await page.waitForFunction(()=>document.getElementById("pair-result").textContent.includes("Dépôt relié."));
  assert.equal(await page.evaluate(k=>localStorage.getItem(k),configKey),"Akiko/nihongo-progress:github_pat_example");
  assert.ok(writes>=1);
+ assert.equal(await page.evaluate(()=>document.querySelector("#progress").lastElementChild.id),"connection-panel");
  await page.reload();
  await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
  await page.locator('button[data-view="progress"]').click();
+ assert.equal(await page.evaluate(()=>document.querySelector("#progress").lastElementChild.id),"connection-panel");
+ assert.equal(await page.locator("#form-chart").locator(".form-chart-row").count(),0);
+ await page.locator("#advanced-stats > summary").click();
+ await page.waitForFunction(()=>document.querySelector("#form-chart").children.length>0);
+ await page.locator("#advanced-stats > summary").click();
  await page.locator("#connection-open").click();
  assert.equal(await page.locator("#connection-owner").inputValue(),"Akiko");
  assert.equal(await page.locator("#connection-owner").getAttribute("readonly"),"");
@@ -59,6 +66,35 @@ try{
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).history.length),0);
  await page.reload();await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["suru|te"]),true);
+ // Display settings: no French hint except explicit French mode, and never for JP → FR.
+ const displayContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
+ const displayPage=await displayContext.newPage();displayPage.on("pageerror",e=>errors.push(e.message));
+ await displayPage.goto(app);
+ await displayPage.evaluate(()=>{const key="nihongo-open:/",d=JSON.parse(localStorage.getItem(key)||"{}");d.events=[{id:"example",verb:"taberu",form:"te",ok:1,bad:0,streak:1,rev:0,at:Date.now(),kind:"answer"}];localStorage.setItem(key,JSON.stringify(d))});
+ await displayPage.reload();
+ await displayPage.locator('button[data-view="train"]').click();
+ await displayPage.locator("#toggle-settings").click();
+ await displayPage.locator("#mode").selectOption("dict");
+ await displayPage.locator("#deck").selectOption("all");
+ await displayPage.locator("#vocab").selectOption("0");
+ for(const input of await displayPage.locator("#forms input").all()){if(await input.getAttribute("value")==="te")await input.check();else await input.uncheck()}
+ await displayPage.locator("#restart").click();
+ await displayPage.locator("#writing").selectOption("furigana");
+ assert.equal(await displayPage.locator("#gloss").textContent(),"");
+ assert.equal(await displayPage.locator("#word .furigana").count(),1);
+ await displayPage.locator("#writing").selectOption("kanji");
+ assert.equal(await displayPage.locator("#word .furigana").count(),0);
+ assert.equal(await displayPage.locator("#gloss").textContent(),"");
+ await displayPage.locator("#writing").selectOption("furigana_fr");
+ assert.match(await displayPage.locator("#gloss").textContent(),/Manger/i);
+ await displayPage.locator('button[data-view="learning"]').click();
+ await displayPage.locator("#learning-setup").click();
+ await displayPage.locator("#review-direction").selectOption("ja_fr");
+ // Seed a known vocabulary answer so this direction is selectable.
+ await displayPage.evaluate(()=>{const key="nihongo-open:/",d=JSON.parse(localStorage.getItem(key));d.events.push({id:"example-vocab",verb:"taberu",form:"fr_ja",ok:1,bad:0,streak:1,rev:0,at:Date.now(),kind:"answer"});localStorage.setItem(key,JSON.stringify(d))});
+ await displayPage.reload();await displayPage.locator("#learning-setup").click();await displayPage.locator("#review-direction").selectOption("ja_fr");await displayPage.locator("#learning-start-review").click();
+ assert.equal(await displayPage.locator("#gloss").textContent(),"");
+ await displayContext.close();
  // Do not permit public repositories and do not store an unverified credential.
  const second=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  await mockApi(second,false);const other=await second.newPage();other.on("pageerror",e=>errors.push(e.message));

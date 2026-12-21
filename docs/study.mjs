@@ -26,10 +26,17 @@ try{Object.assign(data,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch{}
 data.verbs=[...new Map([...(data.verbs||[]),...CATALOGUE,...data.custom].map(v=>[v.id,v])).values()];data.authenticated=true;
 data.learning={...newLearning(),...data.learning};
 data.learningRecords=data.learningRecords||{};captureLearning(data.learning,data.learningRecords,0);
-data.writing=["romaji","hiragana","katakana","kanji","furigana"].includes(data.writing)?data.writing:"romaji";
+data.writing=["hiragana","katakana"].includes(data.writing)?"furigana":["romaji","kanji","furigana","furigana_fr"].includes(data.writing)?data.writing:"romaji";
 let pairingBusy=false,busy=false,current=null,answered=false,total=0,hits=0,latest=null,recent=[],due=[],active="train",reverse=false,started=false,session={forms:CORE,rate:20,length:"10",mode:"mix",deck:"essential",errors:false};
 function persist(){if(!KEY)return false;try{captureLearning(data.learning,data.learningRecords);localStorage.setItem(KEY,JSON.stringify(data));return true}catch{$("sync-status").textContent="Stockage local indisponible";return false}}
-function stats(){return addEvents({},merge({...empty(),events:data.history||[]},{events:data.events}).events)}
+let statsCache=null;
+function stats(){
+ const history=data.history,events=data.events;
+ if(!statsCache||statsCache.history!==history||statsCache.events!==events||statsCache.length!==events.length){
+  statsCache={history,events,length:events.length,value:addEvents({},merge({...empty(),events:history||[]},{events}).events)};
+ }
+ return statsCache.value;
+}
 function setStatus(s){$("sync-status").textContent=s}
 function qSettings(){return {selection:deckNames[$("deck").value]||defaults.selection,source:modes[$("mode").value]||defaults.source,length:$("length").value,targets:[...document.querySelectorAll("#forms input:checked")].map(x=>x.value),vocab_rate:$("vocab").value+" %"}}
 function controls(){const s={...defaults,...data.settings};$("deck").value=Object.keys(deckNames).find(k=>deckNames[k]===s.selection)||"essential";$("mode").value=Object.keys(modes).find(k=>modes[k]===s.source)||"mix";$("length").value=["5","10","20","Libre"].includes(s.length)?s.length:"10";$("vocab").value=["0","20","40","60","100"].includes(String(parseInt(s.vocab_rate)))?String(parseInt(s.vocab_rate)):"20";for(const el of document.querySelectorAll("#forms input"))el.checked=s.targets?.includes(el.value)}
@@ -44,8 +51,8 @@ async function sync(options={}){if(busy||(pairingBusy&&!options.fromPair))return
  data.base=result.stats;data.personalIds=(result.custom||[]).map(v=>v.id);if(Array.isArray(result.history))data.history=result.history;data.verbs=[...new Map([...CATALOGUE,...result.custom].map(v=>[v.id,v])).values()];if(Array.isArray(result.learning)){captureLearning(data.learning,data.learningRecords);mergeLearning(data.learning,data.learningRecords,result.learning)}
  if(!data.dirty||data.changed===changed){if(dirty)data.dirty=false;if(result.settings){data.settings={...defaults,...result.settings};data.changed=result.changed||0; if(!started)controls()}}
  for(const v of data.custom){const i=data.verbs.findIndex(x=>x.id===v.id);if(i>=0)data.verbs[i]=v;else data.verbs.push(v)}
- const saved=persist();if(saved)setStatus(data.events.length?data.events.length+" réponses en attente":"Synchronisé");$("bank-count").textContent=personal().length;
- if(active==="bank")renderBank();if(active==="learning")refreshLearning();if(active==="progress"){renderProgress();renderLearningMetrics();renderDevices()}if(!started&&data.verbs.length&&active==="train"){controls();newSession(false)}
+ data.syncedRepository=parse(config).repo;const saved=persist();if(saved)setStatus(data.events.length?data.events.length+" réponses en attente":"Synchronisé");$("bank-count").textContent=personal().length;
+ if(active==="bank")renderBank();if(active==="learning")refreshLearning();if(active==="progress"){renderProgress();renderDevices()}if(!started&&data.verbs.length&&active==="train"){controls();newSession(false)}
  return saved;
  }catch(e){setStatus("Non synchronisé · données locales");connectionStatus(pairingError(e),"error");return false}
  finally{busy=false;$("sync").disabled=false;if(synchronized&&navigator.onLine&&(data.events.length>0||data.custom.length>0||data.dirty||pendingLearning(data.learningRecords).length>0))setTimeout(sync,200)}
@@ -72,12 +79,12 @@ function next(){closeKanji();latest=null;answered=false;$("accept").classList.ad
 }
 const titleCase=text=>text?text.charAt(0).toLocaleUpperCase("fr")+text.slice(1):"";
 function renderWritten(element,v,target,enable=true){const form=display(v,target,data.writing);renderKanji(element,data.writing==="romaji"||target==="ja_fr"?titleCase(form.text):form.text,enable);if(form.reading){const rt=make("small",form.reading,"furigana");element.prepend(rt)}}
-function renderCurrentWriting(){if(!current)return;const {v,s,t}=current;const word=$("word");word.classList.toggle("one-line",s!=="fr");if(s==="fr")word.textContent=titleCase(v.francais);else renderWritten(word,v,s,answered);fitVerb(word);const gloss=t==="ja_fr"||s==="fr"?"":titleCase(v.francais);renderKanji($("gloss"),gloss+(answered&&data.writing==="romaji"&&s==="dict"&&t!=="ja_fr"?" · "+v.japonais:""),answered)}
+function renderCurrentWriting(){if(!current)return;const {v,s,t}=current;const word=$("word");word.classList.toggle("one-line",s!=="fr");if(s==="fr")word.textContent=titleCase(v.francais);else renderWritten(word,v,s,answered);fitVerb(word);const gloss=t!=="ja_fr"&&s!=="fr"&&data.writing==="furigana_fr"?titleCase(v.francais):"";renderKanji($("gloss"),gloss,answered)}
 function appendMemory(parent,tip){if(!tip)return;const box=make("div",undefined,"memory-tip");const text=make("p");renderKanji(text,tip.text);box.append(make("strong",tip.label),text);parent.append(box)}
 function feedback(correct,expected,info){closeKanji();const el=$("feedback");el.replaceChildren();el.className=correct?"good":"bad";const title=document.createElement("strong");title.textContent=correct?"Correct !  ":"Réponse :  ";if(current){const part=make("span");renderWritten(part,current.v,current.t);title.append(part)}else title.append(document.createTextNode(expected));const p=document.createElement("p");renderKanji(p,info);el.append(title,p);if(current&&!info.includes(current.v.japonais)){const written=document.createElement("p");renderKanji(written,current.v.japonais);el.append(written)}if(current)appendMemory(el,errorMemoryTip(current.v,current.t,correct,DISCOVERY[current.v.id],extraSenses(current.v)))}
 let priorReview=null;
 function verify(skip=false){if(!current)return;if(answered){next();return}const val=$("answer").value;if(!skip&&!val.trim()){$("answer").focus();return}const {v,t}=current,correct=!skip&&matchesWriting(val,v,t,$("answer-writing").value);const id=crypto.randomUUID();latest={id,verb:v.id,form:t,ok:correct?1:0,bad:correct?0:1,streak:correct?1:0,rev:0,at:Date.now(),kind:"answer"};priorReview=data.learning.reviews[v.id+"|"+t];schedule(data.learning,v,t,correct);queue(latest);total++;if(correct)hits++;else due.push({id:v.id,t,step:total+3});answered=true;$("mastery-actions").classList.add("hidden");renderCurrentWriting();feedback(correct,conjugate(v)[t],rule(v,t));if(!["fr_ja","ja_fr","group"].includes(t)){const help=$("family-help");$("family-rule").textContent=familyRule(v,t);help.classList.remove("hidden");help.open=!correct}$("submit").textContent="Suivant";$("skip").disabled=true;$("hint").disabled=true;if(!correct&&!skip)$("accept").classList.remove("hidden");counter();$("answer").focus({preventScroll:true})}
-function view(name){closeKanji();if(!data.authenticated){$("login").classList.remove("hidden");return}active=name;for(const n of ["train","learning","bank","progress"])$(n).hidden=n!==name;for(const b of document.querySelectorAll(".nav"))b.classList.toggle("active",b.dataset.view===name);if(name==="bank")renderBank();if(name==="learning")showLearning("home");else restoreExercise();if(name==="train"&&(!started||session.review))newSession(false);if(name==="progress"){renderProgress();renderDevices();renderLearningMetrics()}window.scrollTo(0,0);fitSoon()}
+function view(name){closeKanji();if(!data.authenticated){$("login").classList.remove("hidden");return}active=name;for(const n of ["train","learning","bank","progress"])$(n).hidden=n!==name;for(const b of document.querySelectorAll(".nav"))b.classList.toggle("active",b.dataset.view===name);if(name==="bank")renderBank();if(name==="learning")showLearning("home");else restoreExercise();if(name==="train"&&(!started||session.review))newSession(false);if(name==="progress"){renderProgress();renderDevices()}window.scrollTo(0,0);fitSoon()}
 function fitVerb(el){
  if(!el)return;
  el.style.removeProperty("font-size");
@@ -87,7 +94,13 @@ function fitVerb(el){
   el.style.fontSize=Math.max(15,Math.floor(size*el.clientWidth/el.scrollWidth*.98))+"px";
  }
 }
-function fitVisible(){document.querySelectorAll(".one-line,.fit-verb").forEach(fitVerb)}
+function fitVisible(){
+ const elements=[...document.querySelectorAll(".one-line,.fit-verb")].filter(el=>el.getClientRects().length);
+ // Batch writes and measurements to avoid repeated layout recalculation.
+ for(const el of elements)el.style.removeProperty("font-size");
+ const sizes=elements.map(el=>{const w=el.clientWidth,sw=el.scrollWidth;return w&&sw>w?Math.max(15,Math.floor(parseFloat(getComputedStyle(el).fontSize)*w/sw*.98))+"px":null});
+ elements.forEach((el,i)=>{if(sizes[i])el.style.fontSize=sizes[i]});
+}
 let fitFrame=0;function fitSoon(){cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitVisible)}
 window.addEventListener("resize",fitSoon);
 if("ResizeObserver" in window){new ResizeObserver(fitSoon).observe(document.querySelector("main"))}
@@ -152,7 +165,12 @@ let bankReverse=false,progressReverse=false;
 function completions(v,st){return {vocab:["fr_ja","ja_fr"].filter(t=>statsFor(st,v,t).ok>0).length,conj:CORE.filter(t=>statsFor(st,v,t).streak>=3).length}}
 function compare(a,b){return typeof a==="number"?a-b:String(a??"").localeCompare(String(b??""),"fr")}
 function miniCompletion(label,n,total){const wrap=make("div",undefined,"mini-completion"),head=make("span",label+" · "+n+"/"+total),track=make("div",undefined,"mini-track"),fill=make("i");fill.style.width=n/total*100+"%";track.append(fill);wrap.append(head,track);return wrap}
-function renderBank(){const query=$("search").value.toLowerCase().normalize("NFD").replace(/\p{M}/gu,""),list=$("verb-list"),st=stats(),key=$("bank-sort").value;closeKanji();list.replaceChildren();const rows=personal().filter(v=>(v.romaji+" "+v.japonais+" "+v.francais).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").includes(query)).map(v=>({v,...completions(v,st)}));rows.sort((a,b)=>(bankReverse?-1:1)*(compare(a[key]??a.v[key],b[key]??b.v[key])||compare(a.v.romaji,b.v.romaji)));for(const {v,vocab,conj} of rows){const row=make("div",undefined,"list-item bank-item"),left=make("div"),title=make("strong",undefined,"fit-verb"),completion=make("div",undefined,"row-completions");renderKanji(title,titleCase(v.romaji)+"  "+v.japonais);left.append(title,make("small",titleCase(v.francais)));completion.append(miniCompletion("Vocabulaire",vocab,2),miniCompletion("Bases",conj,CORE.length));const button=action("Fiche · G"+v.groupe,()=>detail(v),true);button.classList.add("bank-detail");row.append(left,completion,button);list.append(row)}if(!list.children.length)list.append(make("p","Aucun verbe trouvé.","empty"));fitSoon()}
+function renderBankSummary(st){
+ const box=$("bank-summary"),verbs=data.verbs;box.replaceChildren();
+ const metrics=[["Verbes à découvrir",verbs.filter(v=>!vocabularyLearned(data.learning,st,v)).length,"bank-new"],["Sens validé (≥ 1)",verbs.filter(v=>vocabularyConfirmed(st,v)).length,"bank-vocab"],["6 bases validées",verbs.filter(v=>CORE.every(t=>statsFor(st,v,t).streak>=3)).length,"bank-forms"]];
+ for(const [label,n,cls] of metrics){const c=make("div",undefined,"activity-card "+cls);c.append(make("span",label),make("strong",String(n)));box.append(c)}
+}
+function renderBank(){const query=$("search").value.toLowerCase().normalize("NFD").replace(/\p{M}/gu,""),list=$("verb-list"),st=stats(),key=$("bank-sort").value;renderBankSummary(st);closeKanji();list.replaceChildren();const rows=personal().filter(v=>(v.romaji+" "+v.japonais+" "+v.francais).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").includes(query)).map(v=>({v,...completions(v,st)}));rows.sort((a,b)=>(bankReverse?-1:1)*(compare(a[key]??a.v[key],b[key]??b.v[key])||compare(a.v.romaji,b.v.romaji)));for(const {v,vocab,conj} of rows){const row=make("div",undefined,"list-item bank-item"),left=make("div"),title=make("strong",undefined,"fit-verb"),completion=make("div",undefined,"row-completions");renderKanji(title,titleCase(v.romaji)+"  "+v.japonais);left.append(title,make("small",titleCase(v.francais)));completion.append(miniCompletion("Vocabulaire",vocab,2),miniCompletion("Bases",conj,CORE.length));const button=action("Fiche · G"+v.groupe,()=>detail(v),true);button.classList.add("bank-detail");row.append(left,completion,button);list.append(row)}if(!list.children.length)list.append(make("p","Aucun verbe trouvé.","empty"));fitSoon()}
 let detailedVerb=null;
 function detail(v){detailedVerb=v;closeKanji();renderWritten($("detail-title"),v,"dict");$("detail-title").classList.add("fit-verb");const box=$("detail-content");box.replaceChildren(make("p",titleCase(v.francais)+" · Groupe "+v.groupe));const writing=make("p");renderKanji(writing,v.japonais);box.append(writing);const controls=make("div",undefined,"program-preset-buttons");controls.append(action("Tout maîtrisé",()=>{if(!confirm("Déclarer le vocabulaire et toutes les formes de ce verbe maîtrisés ?"))return;declare(data.learning,[v],formKeys,true,allowed);persist();sync();detail(v)},true),action("Réactiver ce verbe",()=>{declare(data.learning,[v],formKeys,false,allowed);persist();sync();detail(v)},true));box.append(controls);if(formKeys.some(t=>data.learning.mastery?.[v.id+"|"+t]))box.append(make("p",formKeys.filter(t=>data.learning.mastery?.[v.id+"|"+t]).map(t=>FORMS[t]).join(" · ")+" — déclarées maîtrisées","scope-info"));appendMemory(box,memoryTip(v));const extra=extraSenses(v);if(extra){const section=make("section",undefined,"verb-senses"),note=make("p",undefined,"sense-note");renderKanji(note,extra.note);section.append(make("h3","Autres sens et usages"),make("p",extra.sens.split(" / ").map(titleCase).join(" · ")),note);box.append(section)}const metadata=DISCOVERY[v.id];if(metadata){const example=make("p",undefined,"detail-example");renderKanji(example,metadata.exemple);box.append(example,make("p",metadata.traduction,"gloss"))}for(const k of Object.keys(conjugate(v))){if(["group","fr_ja","ja_fr"].includes(k))continue;const row=make("div",undefined,"form-row"),form=make("strong",undefined,"fit-verb");renderWritten(form,v,k);row.append(make("span",FORMS[k]),form);box.append(row)}if(!$("detail").open)$("detail").showModal();fitSoon()}
 const levelName={mastered:"Consolidé",learning:"En cours",new:"Non révisé"};
@@ -208,7 +226,7 @@ function renderActivity(){
 for(const b of document.querySelectorAll("[data-period]"))b.onclick=()=>{activityPeriod=b.dataset.period;for(const other of document.querySelectorAll("[data-period]"))other.setAttribute("aria-pressed",String(other===b));renderActivity()};
 function renderMemory(){
  const r=retention(mergeHistory(data.history,data.events),data.learning.introduced,data.verbs,stats(),Date.now(),Number($("memory-period").value)),box=$("memory-metrics");box.replaceChildren();
- for(const [key,label,cls] of [["consolidated","Consolidés","success"],["known","Connus","vocab"],["learning","En apprentissage","discover"],["new","À découvrir","volume"]]){const c=make("div",undefined,"activity-card "+cls);c.append(make("span",label),make("strong",String(r.counts[key])));box.append(c)}
+ for(const [key,label,cls] of [["consolidated","Mémorisés durablement","memory-retained"],["known","2 sens réussis","memory-known"],["learning","Vocabulaire en cours","memory-learning"],["new","Pas encore étudiés","memory-new"]]){const c=make("div",undefined,"activity-card "+cls);c.append(make("span",label),make("strong",String(r.counts[key])));box.append(c)}
  const graph=$("memory-chart");graph.replaceChildren();const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 480 158");svg.setAttribute("role","img");svg.setAttribute("aria-label","Évolution : "+r.points.map(p=>new Date(p.at).toLocaleDateString("fr-FR")+": "+p.count).join(", "));
  const node=(name,attrs,text)=>{const n=document.createElementNS(svg.namespaceURI,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;svg.append(n);return n};
  const max=Math.max(1,...r.points.map(p=>p.count)),left=34,right=460,top=17,bottom=128,xy=r.points.map((p,i)=>[left+(right-left)*i/6,bottom-(bottom-top)*p.count/max]);
@@ -220,7 +238,8 @@ function renderMemory(){
 }
 $("memory-period").onchange=renderMemory;
 $("memory-resume").onclick=()=>{view("learning");dailyDiscovery=false;startResume()};
-function renderProgress(){renderMemory();renderActivity();
+function renderProgress(){renderMemory();if($("advanced-stats").open)renderDetailedProgress()}
+function renderDetailedProgress(){renderActivity();renderLearningMetrics();
  const summary=progressSummary(progressScope(),stats()),total=summary.total;
  $("mastery").textContent=summary.counts.mastered;
  $("mastery-detail").textContent="sur "+total+" verbes";
@@ -248,6 +267,7 @@ function renderProgress(){renderMemory();renderActivity();
  $("more-errors").hidden=summary.errors.length<=errorLimit;
  renderVerbProgress(summary);fitSoon();
 }
+ $("advanced-stats").addEventListener("toggle",()=>{if($("advanced-stats").open&&active==="progress")renderDetailedProgress()});
 function renderVerbProgress(summary=progressSummary(progressScope(),stats())){
  const query=$("progress-search").value.toLowerCase().normalize("NFD").replace(/\p{M}/gu,""),level=$("progress-level").value,el=$("verb-progress-list");el.replaceChildren();
  const rows=summary.rows.filter(({v,level:k})=>(level==="all"||level===k)&&(v.romaji+" "+v.japonais+" "+v.francais).toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").includes(query));
@@ -280,6 +300,13 @@ function renderDevices(){
  const existing=config?parse(config).repo:null;
  $("device-list").textContent=existing?"Dépôt privé : "+existing:"Progression conservée sur cet appareil.";
  $("connection-open").textContent=existing?"Gérer la connexion":"Relier mes appareils";
+ if($("connection-wizard").hidden){
+  const linked=Boolean(existing&&(data.syncedRepository===existing||(data.syncedRepository===undefined&&Array.isArray(data.history))));
+  const panel=$("connection-panel"),progress=$("progress");
+  if(linked&&progress.lastElementChild!==panel)progress.append(panel);
+  else if(!linked&&progress.firstElementChild.nextElementSibling!==panel)progress.firstElementChild.after(panel);
+  panel.classList.toggle("connection-bottom",linked);
+ }
 }
 function openConnection(){
  const existing=config?parse(config).repo:null;
@@ -293,7 +320,7 @@ function openConnection(){
 }
 function closeConnection(){
  $("connection-wizard").hidden=true;$("connection-open").setAttribute("aria-expanded","false");
- $("device-label").value="";
+ $("device-label").value="";renderDevices();
 }
 async function pair(){
  if(pairingBusy||busy){connectionStatus("Une synchronisation est déjà en cours. Réessaie dans un instant.");return}

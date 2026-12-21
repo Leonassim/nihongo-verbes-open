@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.9.0-open-beta"
+APP_VERSION = "5.10.0-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -2605,10 +2605,66 @@ def main():
             # Never shrink below the content. If the window is narrower, use horizontal scrolling.
             tree.column(column,minwidth=width,width=width)
 
+    def lexical_dialog():
+        import lexicon
+        dialog=popup("Lexique intégral · JMdict",BG)
+        dialog.geometry("920x650")
+        body=frame(dialog);body.pack(fill="both",expand=True,padx=18,pady=14)
+        label(body,"Lexique de référence",size=21,bold=True).pack(anchor="w")
+        label(body,"Les entrées non préparées restent hors des exercices et de la progression.",color=MUTED,size=10,wraplength=790).pack(anchor="w",pady=(4,10))
+        tools=frame(body);tools.pack(fill="x")
+        q=tk.StringVar();scope=tk.StringVar(value="Priorité JMdict")
+        scopes={"Priorité JMdict":"common","Toutes les entrées":"all","Fiches associées":"ready"}
+        entry(tools,q).pack(side="left",fill="x",expand=True,ipady=4)
+        combo(tools,scope,list(scopes),20).pack(side="right",padx=5)
+        status=label(body,"Chargement…",color=MUTED,size=10);status.pack(anchor="w",pady=5)
+        cols=("word","reading","sense")
+        area=frame(body);area.pack(fill="both",expand=True)
+        tree=ttk.Treeview(area,columns=cols,show="headings",height=9)
+        for key,title,width in zip(cols,("Japonais","Lecture","Sens (anglais)"),(190,170,370)):
+            tree.heading(key,text=title);tree.column(key,width=width,minwidth=80)
+        table_scrollbars(area,tree)
+        detail=tk.Text(body,height=10,wrap="word",bg=WHITE,fg=INK,font=(FONT,11),relief="flat")
+        detail.pack(fill="both",expand=True,pady=8);detail.configure(state="disabled")
+        source=frame(body);source.pack(fill="x")
+        label(source,"Données : JMdict © EDRDG et James William Breen · CC BY-SA 4.0",size=9,color=MUTED).pack(side="left")
+        button(source,"Sources et licence",lambda:webbrowser.open("https://www.edrdg.org/edrdg/licence.html")).pack(side="right")
+        visible={};french={v.id:v.francais for v in trainer.verbs.values()}
+        french_detail={i:fr+(" · "+trainer.discovery_metadata[i]["difficulte"] if i in trainer.discovery_metadata else "") for i,fr in french.items()}
+        try: manifest,rows=lexicon.load()
+        except (OSError,ValueError) as e:
+            status.configure(text="Lexique indisponible : "+str(e));return
+        limit=100
+        def refresh(*_):
+            visible.clear();tree.delete(*tree.get_children())
+            matches=list(lexicon.matching(rows,q.get(),scopes[scope.get()],french))
+            for row in matches[:limit]:
+                visible[row[0]]=row
+                text=" / ".join(row[3][0][4])
+                tree.insert("","end",iid=row[0],values=(lexicon.label(row)," / ".join(r[0] for r in row[2]),text))
+            status.configure(text=f"{len(matches):,} résultats · {manifest['entries']:,} entrées · {min(len(matches),limit)} affichés")
+            detail.configure(state="normal");detail.delete("1.0","end");detail.configure(state="disabled")
+        def more():
+            nonlocal limit
+            limit+=100;refresh()
+        button(source,"Afficher 100 de plus",more).pack(side="right",padx=5)
+        def select(_):
+            chosen=tree.selection()
+            if chosen and chosen[0] in visible:
+                detail.configure(state="normal");detail.delete("1.0","end")
+                detail.insert("1.0",lexicon.detail(visible[chosen[0]],french_detail));detail.configure(state="disabled")
+        def reset(*_):
+            nonlocal limit
+            limit=100;refresh()
+        q.trace_add("write",reset);scope.trace_add("write",reset)
+        tree.bind("<<TreeviewSelect>>",select)
+        refresh()
+
     def bank_page():
         nonlocal refresh_bank,bank_filter_var
         title=frame(content); title.pack(fill="x",pady=(0,12))
         label(title,"Mes verbes",size=22,bold=True).pack(side="left")
+        button(title,"Lexique intégral",lambda: lexical_dialog()).pack(side="right",padx=8)
         count_label=label(title,f"{len(trainer.verbs)} verbes",color=MUTED); count_label.pack(side="right")
         summary=frame(content); summary.pack(fill="x",pady=(0,12))
         summary_labels={}; summary_details={}

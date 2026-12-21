@@ -18,4 +18,6 @@ Le script installe l'application et associe automatiquement un dépôt privé de
 
 Pour migrer une ancienne progression ou configurer la PWA, voir le [guide](GUIDE.md).
 
-[Licence GPL-3.0](LICENSE) · Bêta · 300 verbes.
+[Licence GPL-3.0](LICENSE) · Bêta · 300 fiches d’apprentissage et lexique intégral JMdict (27 456 entrées verbales).
+
+Données du lexique : [JMdict, EDRDG — CC BY-SA 4.0](docs/lexicon-data/NOTICE.txt). [Méthode et mise à jour](CATALOGUE.md).

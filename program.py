@@ -13,7 +13,7 @@ def selected(verbs, metadata, preset, levels=()):
 
 def in_program(learning, v, verbs, metadata, custom=()):
     p = learning.get("program")
-    return not p or v.id in custom or v.id in {x.id for x in selected(verbs, metadata, p["preset"], p.get("levels", []))}
+    return not p or v.id in custom or learning.get("added",{}).get(v.id,False) or v.id in {x.id for x in selected(verbs, metadata, p["preset"], p.get("levels", []))}
 
 def enabled(learning, v, target):
     p = learning.get("program")

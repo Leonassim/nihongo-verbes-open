@@ -2,7 +2,7 @@ import {VOCAB,known} from "./program.mjs";
 export const knownVocabulary=(v,stats,mastery)=>VOCAB.every(t=>mastery?.[v.id+"|"+t]||(stats[v.id+"|"+t]?.ok||0)>0);
 export function bankInsights(verbs,personal,forms,stats,learning,allowed){
  const mastery=learning.mastery||{},introduced=learning.introduced||{},scope=new Set(verbs.map(v=>v.id));
- const remaining=verbs.filter(v=>!(Object.hasOwn(introduced,v.id)||known(learning,v)||VOCAB.some(t=>(stats[v.id+"|"+t]?.ok||0)>0))).length;
+ const remaining=verbs.filter(v=>!(Object.hasOwn(introduced,v.id)||learning.added?.[v.id]||known(learning,v)||VOCAB.some(t=>(stats[v.id+"|"+t]?.ok||0)>0))).length;
  let done=0,total=0;const weaknesses=new Map();
  for(const v of personal){if(!scope.has(v.id))continue;for(const t of forms){
   if(!allowed(v,t))continue;const key=v.id+"|"+t,x=stats[key]||{},mastered=mastery[key]||(x.streak||0)>=3;

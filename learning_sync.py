@@ -5,6 +5,7 @@ import json
 def capture(learning, records, now):
     values={"limit":learning["limit"],"priority":learning["priority"]}
     if learning.get("program") is not None: values["program"]=learning["program"]
+    values.update({"added|"+key:value for key,value in learning.get("added",{}).items()})
     values.update({"mastery|"+key:value for key,value in learning.get("mastery",{}).items()})
     values.update({"introduced|"+key:value for key,value in learning["introduced"].items()})
     values.update({"review|"+key:value for key,value in learning["reviews"].items()})
@@ -33,6 +34,7 @@ def merge(learning, records, incoming):
     for key,record in records.items():
         value=deepcopy(record["value"])
         if key in ("limit","priority","program"): learning[key]=value
+        elif key.startswith("added|"): learning.setdefault("added",{})[key[6:]]=value
         elif key.startswith("mastery|"): learning.setdefault("mastery",{})[key[8:]]=value
         elif key.startswith("introduced|"): learning["introduced"][key[11:]]=value
         elif key.startswith("review|"): learning["reviews"][key[7:]]=value

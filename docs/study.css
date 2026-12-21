@@ -231,3 +231,12 @@ button.kanji-tap{min-height:0;touch-action:manipulation}
 .level-indicator-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
 .level-indicator-head select{width:auto;min-width:0;padding:4px 6px;font-size:12px}
 @media(max-width:480px){.memory-dashboard #memory-metrics{gap:6px}.memory-dashboard #memory-metrics .activity-card{padding:9px}.memory-dashboard #memory-metrics .activity-card span{font-size:11px}.level-indicator-head{gap:3px}}
+
+.bank-scope,.bank-selection{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.bank-scope button[aria-pressed="true"]{background:#126d65;color:#fff;border-color:#126d65}
+.bank-selection[hidden]{display:none}.bank-selection #bank-add-selected{margin-left:auto}
+.bank-name{display:flex;align-items:center;gap:10px;min-width:0}.bank-name>div{min-width:0;flex:1}
+.bank-name .catalogue-checkbox{flex:0 0 22px;width:22px;height:22px;min-height:0;accent-color:#126d65;margin:0;cursor:pointer}
+.bank-name .catalogue-checkbox:disabled{cursor:default;opacity:.55}
+#bank-selection-status:empty{display:none}
+@media(max-width:480px){.bank-scope button{flex:1}.bank-selection button{font-size:12px;padding:8px 9px}}

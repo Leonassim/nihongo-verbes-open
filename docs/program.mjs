@@ -7,7 +7,7 @@ export function selected(verbs,metadata,preset,levels=[]){
 }
 export function inProgram(learning,verbs,metadata,custom=[]){
  const p=learning.program;if(!p)return verbs;
- const ids=new Set([...selected(verbs,metadata,p.preset,p.levels).map(v=>v.id),...custom]);return verbs.filter(v=>ids.has(v.id));
+ const ids=new Set([...selected(verbs,metadata,p.preset,p.levels).map(v=>v.id),...custom,...Object.entries(learning.added||{}).filter(([,v])=>v).map(([id])=>id)]);return verbs.filter(v=>ids.has(v.id));
 }
 export const enabled=(learning,v,t)=>(!learning.program||learning.program.forms.includes(t))&&!learning.mastery?.[v.id+"|"+t];
 export const known=(learning,v)=>VOCAB.every(t=>learning.mastery?.[v.id+"|"+t]);

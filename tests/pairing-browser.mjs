@@ -72,12 +72,31 @@ try{
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).history.length),0);
  await page.reload();await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.mastery["suru|te"]),true);
+ // Add two N4 verbs to the N5 programme, retaining selection through searches.
+ await page.locator('button[data-view="bank"]').click();
+ await page.locator("#bank-catalogue").click();
+ await page.locator("#search").fill("hiraku");
+ await page.locator('input[data-verb="hiraku"]').check();
+ await page.locator("#search").fill("sasou");
+ await page.locator('input[data-verb="sasou"]').check();
+ assert.match(await page.locator("#bank-add-selected").textContent(),/2/);
+ await page.locator("#bank-add-selected").click();
+ await page.waitForFunction(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).learning.added?.hiraku===true);
+ await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
+ assert.ok(remote.learning.some(e=>e.key==="added|hiraku"&&e.value===true));
+ assert.ok(remote.learning.some(e=>e.key==="added|sasou"&&e.value===true));
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem("nihongo-open:/")).history.length),0);
+ await page.reload();await page.waitForFunction(()=>document.getElementById("sync-status").textContent==="Synchronisé");
+ await page.locator('button[data-view="bank"]').click();
+ await page.locator("#search").fill("hiraku");assert.match(await page.locator("#verb-list").textContent(),/Hiraku/);
+ await page.locator("#search").fill("sasou");assert.match(await page.locator("#verb-list").textContent(),/Sasou/);
  // Display settings: no French hint except explicit French mode, and never for JP → FR.
  const displayContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
  const displayPage=await displayContext.newPage();displayPage.on("pageerror",e=>errors.push(e.message));
  await displayPage.goto(app);
  // Search the catalogue without introducing or reviewing a verb.
  await displayPage.locator('button[data-view="bank"]').click();
+ await displayPage.locator("#bank-catalogue").click();
  for(const query of ["Tabemashita","食べた","タベナカッタ"]){
   await displayPage.locator("#search").fill(query);
   assert.match(await displayPage.locator("#verb-list .bank-item").first().textContent(),/Taberu/);
@@ -85,6 +104,7 @@ try{
  await displayPage.locator("#search").fill("imasu");
  assert.match(await displayPage.locator("#verb-list .bank-item").first().textContent(),/Iru/);
  await displayPage.locator("#search").fill("");
+ await displayPage.locator("#bank-personal").click();
  assert.equal(await displayPage.locator("#verb-list .bank-item").count(),0);
 
  await displayPage.evaluate(()=>{const key="nihongo-open:/",d=JSON.parse(localStorage.getItem(key)||"{}");d.events=[{id:"example",verb:"taberu",form:"te",ok:1,bad:0,streak:1,rev:0,at:Date.now(),kind:"answer"}];localStorage.setItem(key,JSON.stringify(d))});

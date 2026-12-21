@@ -7,7 +7,7 @@ def known_vocabulary(v, stats, mastery):
 def bank_insights(verbs, personal, forms, stats, learning, allowed):
     mastery=learning.get("mastery",{})
     introduced=learning.get("introduced",{})
-    remaining=sum(not (v.id in introduced or known(learning,v) or any(stats.get(v.id+"|"+t,{}).get("ok",0)>0 for t in VOCAB)) for v in verbs)
+    remaining=sum(not (v.id in introduced or learning.get("added",{}).get(v.id,False) or known(learning,v) or any(stats.get(v.id+"|"+t,{}).get("ok",0)>0 for t in VOCAB)) for v in verbs)
     scope={v.id for v in verbs}
     done=total=0; weaknesses={}
     for v in personal:

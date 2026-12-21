@@ -32,6 +32,28 @@ class ProgramTests(unittest.TestCase):
             later=Trainer(trainer.path)
             self.assertTrue(later.enabled(v,"te"));self.assertFalse(later.enabled(v,"fr_ja"))
 
+    def test_catalogue_addition_is_synced_without_fake_discovery(self):
+        with tempfile.TemporaryDirectory() as temp:
+            trainer=Trainer(Path(temp)/"progress.json")
+            trainer.learning["program"]={"preset":"jlpt","levels":["N5"],"forms":["te","fr_ja","ja_fr"]}
+            before=trainer.discovery()
+            self.assertNotIn(trainer.verbs["hiraku"],trainer.program_verbs())
+            self.assertEqual(trainer.add_catalogue(["hiraku","sasou","hiraku","unknown"]),2)
+            self.assertEqual(trainer.add_catalogue(["hiraku"]),0)
+            self.assertEqual(trainer.discovery(),before)
+            self.assertEqual(trainer.discovered_today(),[])
+            self.assertEqual(trainer.state["stats"],{})
+            self.assertEqual({v.id for v in trainer.personal_verbs()},{"hiraku","sasou"})
+            self.assertTrue(set(trainer.personal_verbs()).issubset(trainer.program_verbs()))
+            self.assertEqual({v.id for v,t in trainer.vocabulary_reviews("fr_ja","due")},{"hiraku","sasou"})
+            self.assertEqual(trainer.vocabulary_reviews("fr_ja","confirmed"),[])
+            other=Trainer(Path(temp)/"other.json")
+            learning_sync.merge(other.learning,other.learning_records,learning_sync.pending(trainer.learning_records))
+            self.assertEqual({v.id for v in other.personal_verbs()},{"hiraku","sasou"})
+            self.assertEqual({v.id for v,t in other.due_reviews()},{"hiraku","sasou"})
+            self.assertEqual(other.learning["introduced"],{})
+            self.assertEqual(Trainer(trainer.path).learning["added"],{"hiraku":True,"sasou":True})
+
     def test_records_merge_independently_and_reactivation(self):
         l={"limit":3,"priority":[],"introduced":{},"reviews":{},"mastery":{"a|te":True},"program":{"preset":"all","forms":["te"],"levels":[]}}
         records={};learning_sync.capture(l,records,10)

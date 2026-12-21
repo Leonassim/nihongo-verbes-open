@@ -1,13 +1,19 @@
 import {enabled,known} from "./program.mjs";
 export const localDay=(day=new Date())=>`${day.getFullYear()}-${String(day.getMonth()+1).padStart(2,"0")}-${String(day.getDate()).padStart(2,"0")}`;
-export const newLearning=()=>({limit:3,introduced:{},priority:[],reviews:{},mastery:{}});
-export const seen=(learning,stats,v)=>Object.hasOwn(learning.introduced,v.id)||Object.keys(stats).some(key=>key.startsWith(v.id+"|")&&stats[key].ok+stats[key].bad>0);
+export const newLearning=()=>({limit:3,introduced:{},priority:[],reviews:{},mastery:{},added:{}});
+export const seen=(learning,stats,v)=>Object.hasOwn(learning.introduced,v.id)||Boolean(learning.added?.[v.id])||Object.keys(stats).some(key=>key.startsWith(v.id+"|")&&stats[key].ok+stats[key].bad>0);
 export function personalVerbs(learning,stats,verbs,customIds=[]){
- const ids=new Set([...Object.keys(learning.introduced),...customIds,...Object.entries(learning.mastery||{}).filter(([,v])=>v).map(([key])=>key.split("|")[0]),...Object.entries(stats).filter(([,v])=>v.ok+v.bad>0).map(([key])=>key.split("|")[0])]);
+ const ids=new Set([...Object.keys(learning.introduced),...Object.entries(learning.added||{}).filter(([,v])=>v).map(([id])=>id),...customIds,...Object.entries(learning.mastery||{}).filter(([,v])=>v).map(([key])=>key.split("|")[0]),...Object.entries(stats).filter(([,v])=>v.ok+v.bad>0).map(([key])=>key.split("|")[0])]);
  return verbs.filter(v=>ids.has(v.id));
 }
 export const vocabularyConfirmed=(stats,v)=>["fr_ja","ja_fr"].some(t=>(stats[v.id+"|"+t]?.ok||0)>0);
-export const vocabularyLearned=(learning,stats,v)=>Object.hasOwn(learning.introduced,v.id)||vocabularyConfirmed(stats,v)||known(learning,v);
+export const vocabularyLearned=(learning,stats,v)=>Object.hasOwn(learning.introduced,v.id)||Boolean(learning.added?.[v.id])||vocabularyConfirmed(stats,v)||known(learning,v);
+export function addCatalogue(learning,verbs,ids,personalIds=[],programIds=[]){
+ const eligible=new Set(verbs.map(v=>v.id)),personal=new Set(personalIds),program=new Set(programIds);
+ const added=[...new Set(ids)].filter(id=>eligible.has(id)&&!(personal.has(id)&&program.has(id)));
+ learning.added??={};for(const id of added)learning.added[id]=true;
+ learning.priority=learning.priority.filter(id=>!added.includes(id));return added.length;
+}
 export const todayVerbs=(learning,verbs,day=localDay())=>Object.keys(learning.introduced).filter(id=>learning.introduced[id]===day).map(id=>verbs.find(v=>v.id===id)).filter(Boolean);
 export function discoveries(learning,verbs,stats,metadata,day=localDay()){
  const remaining=Math.max(0,learning.limit-todayVerbs(learning,verbs,day).length);
@@ -41,7 +47,7 @@ export function schedule(learning,v,target,correct,date=new Date()){
  const interval=correct?Math.min(90,Math.max(1,(previous?.interval||0)*2)):0;
  const due=new Date(date);due.setDate(due.getDate()+interval);learning.reviews[key]={interval,due:localDay(due),last:day};
 }
-function values(learning){return {limit:learning.limit,priority:learning.priority,...(learning.program?{program:learning.program}:{}),...Object.fromEntries(Object.entries(learning.mastery||{}).map(([key,value])=>["mastery|"+key,value])),...Object.fromEntries(Object.entries(learning.introduced).map(([id,value])=>["introduced|"+id,value])),...Object.fromEntries(Object.entries(learning.reviews).map(([key,value])=>["review|"+key,value]))}}
+function values(learning){return {limit:learning.limit,priority:learning.priority,...(learning.program?{program:learning.program}:{}),...Object.fromEntries(Object.entries(learning.added||{}).map(([key,value])=>["added|"+key,value])),...Object.fromEntries(Object.entries(learning.mastery||{}).map(([key,value])=>["mastery|"+key,value])),...Object.fromEntries(Object.entries(learning.introduced).map(([id,value])=>["introduced|"+id,value])),...Object.fromEntries(Object.entries(learning.reviews).map(([key,value])=>["review|"+key,value]))}}
 const serial=v=>JSON.stringify(v,(_,x)=>x&&typeof x==="object"&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 const equal=(a,b)=>serial(a)===serial(b);
 export function captureLearning(learning,records,now=Date.now()){
@@ -49,6 +55,6 @@ export function captureLearning(learning,records,now=Date.now()){
 }
 export function mergeLearning(learning,records,incoming){
  for(const server of incoming){const local=records[server.key],introduced=server.key.startsWith("introduced|");const wins=!local||(introduced?server.value<=local.value:server.changed>local.changed||(server.changed===local.changed&&serial(server.value)>=serial(local.value)));if(wins)records[server.key]={...server,pending:false};}
- for(const {key,value} of Object.values(records)){if(key==="limit"||key==="priority"||key==="program")learning[key]=structuredClone(value);else if(key.startsWith("mastery|"))(learning.mastery??={})[key.slice(8)]=value;else if(key.startsWith("introduced|"))learning.introduced[key.slice(11)]=value;else if(key.startsWith("review|"))learning.reviews[key.slice(7)]=structuredClone(value)}
+ for(const {key,value} of Object.values(records)){if(key==="limit"||key==="priority"||key==="program")learning[key]=structuredClone(value);else if(key.startsWith("added|"))(learning.added??={})[key.slice(6)]=value;else if(key.startsWith("mastery|"))(learning.mastery??={})[key.slice(8)]=value;else if(key.startsWith("introduced|"))learning.introduced[key.slice(11)]=value;else if(key.startsWith("review|"))learning.reviews[key.slice(7)]=structuredClone(value)}
 }
 export const pendingLearning=records=>Object.values(records).filter(x=>x.pending).slice(0,400).map(({key,value,changed})=>({key,value,changed}));

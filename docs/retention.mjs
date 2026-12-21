@@ -9,7 +9,7 @@ export function lastDiscovery(learning,verbs,today=localDay()){
 }
 export function resumeVerbs(learning,verbs,stats,today=localDay(),limit=6){
  const done=v=>directions.every(t=>learning.reviews[v.id+"|"+t]?.last===today&&learning.reviews[v.id+"|"+t]?.interval>0),recent=lastDiscovery(learning,verbs,today).verbs.filter(v=>!done(v)),due=v=>directions.map(t=>learning.reviews[v.id+"|"+t]?.due||"").sort()[0],cmp=(a,b)=>due(a).localeCompare(due(b))||a.id.localeCompare(b.id);
- const known=verbs.filter(v=>!recent.includes(v)&&!done(v)&&(Object.hasOwn(learning.introduced,v.id)||directions.some(t=>stats[v.id+"|"+t]?.ok>0))&&due(v)<=today);
+ const known=verbs.filter(v=>!recent.includes(v)&&!done(v)&&(Object.hasOwn(learning.introduced,v.id)||learning.added?.[v.id]||directions.some(t=>stats[v.id+"|"+t]?.ok>0))&&due(v)<=today);
  return [...recent.sort(cmp),...known.sort(cmp)].slice(0,limit);
 }
 export const recallQuestions=verbs=>directions.flatMap(t=>verbs.map(v=>({v,t,s:t==="fr_ja"?"fr":"dict"})));

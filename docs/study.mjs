@@ -1,4 +1,5 @@
 import {syncGit,parse,merge,empty} from "./git-progress.mjs";
+import {DEFAULT_REPO,setupLinks,composeConnection,pairingError} from "./pairing.mjs";
 import {CATALOGUE} from "./catalogue.mjs";
 import {memoryTip,errorMemoryTip} from "./mnemos.mjs";
 import {RecallCoach,mixedQuestions} from "./guided.mjs";
@@ -25,13 +26,13 @@ data.verbs=[...new Map([...(data.verbs||[]),...CATALOGUE,...data.custom].map(v=>
 data.learning={...newLearning(),...data.learning};
 data.learningRecords=data.learningRecords||{};captureLearning(data.learning,data.learningRecords,0);
 data.writing=["romaji","hiragana","katakana","kanji","furigana"].includes(data.writing)?data.writing:"romaji";
-let busy=false,current=null,answered=false,total=0,hits=0,latest=null,recent=[],due=[],active="train",reverse=false,started=false,session={forms:CORE,rate:20,length:"10",mode:"mix",deck:"essential",errors:false};
+let pairingBusy=false,busy=false,current=null,answered=false,total=0,hits=0,latest=null,recent=[],due=[],active="train",reverse=false,started=false,session={forms:CORE,rate:20,length:"10",mode:"mix",deck:"essential",errors:false};
 function persist(){if(!KEY)return false;try{captureLearning(data.learning,data.learningRecords);localStorage.setItem(KEY,JSON.stringify(data));return true}catch{$("sync-status").textContent="Stockage local indisponible";return false}}
 function stats(){return addEvents({},merge({...empty(),events:data.history||[]},{events:data.events}).events)}
 function setStatus(s){$("sync-status").textContent=s}
 function qSettings(){return {selection:deckNames[$("deck").value]||defaults.selection,source:modes[$("mode").value]||defaults.source,length:$("length").value,targets:[...document.querySelectorAll("#forms input:checked")].map(x=>x.value),vocab_rate:$("vocab").value+" %"}}
 function controls(){const s={...defaults,...data.settings};$("deck").value=Object.keys(deckNames).find(k=>deckNames[k]===s.selection)||"essential";$("mode").value=Object.keys(modes).find(k=>modes[k]===s.source)||"mix";$("length").value=["5","10","20","Libre"].includes(s.length)?s.length:"10";$("vocab").value=["0","20","40","60","100"].includes(String(parseInt(s.vocab_rate)))?String(parseInt(s.vocab_rate)):"20";for(const el of document.querySelectorAll("#forms input"))el.checked=s.targets?.includes(el.value)}
-async function sync(){if(busy)return;if(!config){setStatus("Local · non relié");return}busy=true;$("sync").disabled=true;setStatus("Synchronisation…");
+async function sync(options={}){if(busy||(pairingBusy&&!options.fromPair))return false;if(!config){setStatus("Local · non relié");return false}busy=true;$("sync").disabled=true;setStatus("Synchronisation…");
  let synchronized=false;
  try{
  captureLearning(data.learning,data.learningRecords);const learning=pendingLearning(data.learningRecords),outgoing=data.events.slice(0,400), custom=[...data.custom], dirty=data.dirty, changed=data.changed, settings={...data.settings};
@@ -42,9 +43,10 @@ async function sync(){if(busy)return;if(!config){setStatus("Local · non relié"
  data.base=result.stats;data.personalIds=(result.custom||[]).map(v=>v.id);if(Array.isArray(result.history))data.history=result.history;data.verbs=[...new Map([...CATALOGUE,...result.custom].map(v=>[v.id,v])).values()];if(Array.isArray(result.learning)){captureLearning(data.learning,data.learningRecords);mergeLearning(data.learning,data.learningRecords,result.learning)}
  if(!data.dirty||data.changed===changed){if(dirty)data.dirty=false;if(result.settings){data.settings={...defaults,...result.settings};data.changed=result.changed||0; if(!started)controls()}}
  for(const v of data.custom){const i=data.verbs.findIndex(x=>x.id===v.id);if(i>=0)data.verbs[i]=v;else data.verbs.push(v)}
- persist();setStatus(data.events.length?data.events.length+" réponses en attente":"Synchronisé");$("bank-count").textContent=personal().length;
+ const saved=persist();if(saved)setStatus(data.events.length?data.events.length+" réponses en attente":"Synchronisé");$("bank-count").textContent=personal().length;
  if(active==="bank")renderBank();if(active==="learning")refreshLearning();if(active==="progress"){renderProgress();renderLearningMetrics();renderDevices()}if(!started&&data.verbs.length&&active==="train"){controls();newSession(false)}
- }catch(e){setStatus("Non synchronisé · données locales");$("pair-result").textContent=e.message}
+ return saved;
+ }catch(e){setStatus("Non synchronisé · données locales");connectionStatus(pairingError(e),"error");return false}
  finally{busy=false;$("sync").disabled=false;if(synchronized&&navigator.onLine&&(data.events.length>0||data.custom.length>0||data.dirty||pendingLearning(data.learningRecords).length>0))setTimeout(sync,200)}
 }
 function queue(e){data.events=data.events.filter(x=>x.id!==e.id);data.events.push(e);persist();sync()}
@@ -260,23 +262,65 @@ function renderVerbProgress(summary=progressSummary(progressScope(),stats())){
  $("more-verbs").hidden=rows.length<=verbLimit;fitSoon();
 }
 async function importProgress(file){if(!file)return;try{const p=JSON.parse(await file.text());if(!p.stats||typeof p.stats!=="object")throw Error("Fichier de progression non reconnu.");const ordered=Object.entries(p.stats).filter(([k,x])=>k.includes("|")&&FORMS[k.split("|")[1]]&&x&&Number.isInteger(x.ok)&&Number.isInteger(x.bad)&&Number.isInteger(x.streak)&&x.ok>=0&&x.bad>=0&&x.streak>=0&&x.streak<=x.ok).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([k,x])=>[k,x.ok,x.bad,x.streak]);if(!ordered.length)throw Error("Pas de réponses à importer.");if(!confirm("Importer cette progression ? Importe une seule fois chaque sauvegarde distincte ; un même fichier est dédupliqué."))return;const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(ordered))))].map(x=>x.toString(16).padStart(2,"0")).join("");const ev=ordered.map(([key,ok,bad,streak],i)=>({id:"import_"+hash+"_"+i,verb:key.split("|")[0],form:key.split("|")[1],ok,bad,streak,rev:0,at:0,kind:"import"}));for(const e of ev)if(!data.events.some(x=>x.id===e.id))data.events.push(e);if(p.custom){for(const v of Object.values(p.custom))if(v&&v.id&&v.romaji&&v.francais){data.custom=data.custom.filter(x=>x.id!==v.id);data.custom.push(v)}}if(p.settings){data.settings={...defaults,...p.settings};data.changed=Date.now();data.dirty=true;controls()}persist();renderProgress();$("import-status").textContent="Import en attente de synchronisation…";await sync();$("import-status").textContent=data.events.length?"Import conservé localement ; synchronisation en attente.":"Progression importée et synchronisée."}catch(e){$("import-status").textContent=e.message}}
-function renderDevices(){ $("device-list").textContent=config?"Dépôt relié : "+parse(config).repo:"Aucun dépôt relié." }
+function connectionStatus(message,state=""){const el=$("pair-result");el.textContent=message;el.dataset.state=state}
+function updateConnectionLinks(){
+ try{
+  const links=setupLinks($("connection-owner").value,$("connection-repo").value);
+  $("connection-name").textContent=links.repo;
+  for(const [id,url] of [["connection-create-link",links.create],["connection-token-link",links.token]]){const a=$(id);a.href=url;a.removeAttribute("aria-disabled");a.removeAttribute("tabindex")}
+ }catch{
+  $("connection-name").textContent=$("connection-repo").value||DEFAULT_REPO;
+  for(const id of ["connection-create-link","connection-token-link"]){const a=$(id);a.removeAttribute("href");a.setAttribute("aria-disabled","true");a.tabIndex=-1}
+ }
+}
+function renderDevices(){
+ const existing=config?parse(config).repo:null;
+ $("device-list").textContent=existing?"Dépôt privé : "+existing:"Progression conservée sur cet appareil.";
+ $("connection-open").textContent=existing?"Gérer la connexion":"Relier mes appareils";
+}
+function openConnection(){
+ const existing=config?parse(config).repo:null;
+ if(existing){const [owner,repo]=existing.split("/");$("connection-owner").value=owner;$("connection-repo").value=repo}
+ $("connection-owner").readOnly=Boolean(existing);$("connection-repo").readOnly=Boolean(existing);
+ $("connection-create").hidden=Boolean(existing);$("connection-signup").hidden=Boolean(existing);
+ $("connection-advanced").hidden=Boolean(existing);
+ if(existing)$("connection-advanced").open=false;
+ $("connection-wizard").hidden=false;$("connection-open").setAttribute("aria-expanded","true");
+ connectionStatus("");updateConnectionLinks();
+}
+function closeConnection(){
+ $("connection-wizard").hidden=true;$("connection-open").setAttribute("aria-expanded","false");
+ $("device-label").value="";
+}
 async function pair(){
- const value=$("device-label").value.trim(),el=$("pair-result");
- const next=parse(value);
- if(config&&parse(config).repo.toLowerCase()!==next.repo.toLowerCase())throw Error("Ce profil est déjà relié à un autre dépôt.");
- await syncGit(value);
- localStorage.setItem(KEY+":connection",value);config=value;$("device-label").value="";el.textContent="Dépôt privé vérifié.";renderDevices();await sync();
+ if(pairingBusy||busy){connectionStatus("Une synchronisation est déjà en cours. Réessaie dans un instant.");return}
+ const value=composeConnection($("connection-owner").value,$("connection-repo").value,$("device-label").value,config);
+ pairingBusy=true;$("pair").disabled=true;connectionStatus("Vérification du dépôt privé…");
+ try{
+  await syncGit(value);
+  // The first read succeeded. Lock the local profile to this repository before
+  // uploading any answers; retries cannot accidentally target a different account.
+  localStorage.setItem(KEY+":connection",value);config=value;
+  $("device-label").value="";renderDevices();
+  const ok=await sync({fromPair:true});
+  if(ok){const pending=data.events.length||data.custom.length||data.dirty||pendingLearning(data.learningRecords).length;closeConnection();connectionStatus(pending?"Dépôt relié. Envoi des données en cours.":"Dépôt relié. Ta progression est synchronisée.","ok")}
+  else {const reason=$("pair-result").textContent;openConnection();connectionStatus(reason||"Dépôt privé vérifié, mais la synchronisation n’a pas abouti. Réessaie.","error")}
+ }finally{pairingBusy=false;$("pair").disabled=false}
 }
 
 for(const [k,name] of Object.entries(FORMS)){if(["fr_ja","ja_fr"].includes(k))continue;const l=make("label"),inp=document.createElement("input");inp.type="checkbox";inp.value=k;inp.checked=CORE.includes(k);l.append(inp,document.createTextNode(name));$("forms").append(l)}
-controls();$("sync").onclick=sync;$("toggle-settings").onclick=()=>{$("settings").open=!$("settings").open;$("toggle-settings").setAttribute("aria-expanded",String($("settings").open))};$("restart").onclick=()=>newSession();$("again").onclick=()=>newSession();$("answerform").onsubmit=e=>{e.preventDefault();verify()};$("answer").addEventListener("keydown",e=>{if(answered&&e.key==="Enter"&&!e.isComposing){e.preventDefault();next()}});$("skip").onclick=()=>verify(true);$("hint").onclick=()=>{if(current&&!answered){const {v,t}=current;$("feedback").textContent=t==="fr_ja"?"Commence par "+v.romaji.slice(0,2)+"…":t==="ja_fr"?"Commence par "+v.francais.slice(0,2)+"…":"Groupe "+v.groupe}};$("accept").onclick=()=>{if(!latest||latest.ok)return;latest={...latest,ok:1,bad:0,streak:1,rev:1};queue(latest);hits++;due=due.filter(d=>d.id!==latest.verb||d.t!==latest.form);feedback(true,conjugate(current.v)[current.t],rule(current.v,current.t));$("accept").classList.add("hidden");counter()};
+controls();$("sync").onclick=()=>{if(config)sync();else{view("progress");openConnection();$("connection-panel").scrollIntoView({block:"start",behavior:"smooth"})}};$("toggle-settings").onclick=()=>{$("settings").open=!$("settings").open;$("toggle-settings").setAttribute("aria-expanded",String($("settings").open))};$("restart").onclick=()=>newSession();$("again").onclick=()=>newSession();$("answerform").onsubmit=e=>{e.preventDefault();verify()};$("answer").addEventListener("keydown",e=>{if(answered&&e.key==="Enter"&&!e.isComposing){e.preventDefault();next()}});$("skip").onclick=()=>verify(true);$("hint").onclick=()=>{if(current&&!answered){const {v,t}=current;$("feedback").textContent=t==="fr_ja"?"Commence par "+v.romaji.slice(0,2)+"…":t==="ja_fr"?"Commence par "+v.francais.slice(0,2)+"…":"Groupe "+v.groupe}};$("accept").onclick=()=>{if(!latest||latest.ok)return;latest={...latest,ok:1,bad:0,streak:1,rev:1};queue(latest);hits++;due=due.filter(d=>d.id!==latest.verb||d.t!==latest.form);feedback(true,conjugate(current.v)[current.t],rule(current.v,current.t));$("accept").classList.add("hidden");counter()};
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>view(b.dataset.view));$("search").oninput=renderBank;$("close-detail").onclick=()=>$("detail").close();$("review").onclick=()=>{const scope=$("progress-deck").value;view("train");$("deck").value=scope;$("errors").checked=true;$("vocab").value="20";document.querySelectorAll("#forms input").forEach(el=>el.checked=true);newSession()};$("import").onchange=e=>importProgress(e.target.files[0]);$("export").onclick=()=>{const blob=new Blob([JSON.stringify({stats:stats(),custom:Object.fromEntries(data.verbs.filter(v=>personal().some(p=>p.id===v.id)&&((data.personalIds||[]).includes(v.id)||data.custom.some(x=>x.id===v.id))).map(v=>[v.id,v])),settings:data.settings,history:mergeHistory(data.history||[],data.events),learning:data.learning},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download="nihongo-progression-web.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$("progress-deck").onchange=()=>{errorLimit=6;verbLimit=12;renderProgress();renderLearningMetrics()};
 $("progress-search").oninput=()=>{verbLimit=12;renderVerbProgress()};
 $("progress-level").onchange=()=>{verbLimit=12;renderVerbProgress()};
 $("more-errors").onclick=()=>{errorLimit+=12;renderProgress()};
 $("more-verbs").onclick=()=>{verbLimit+=20;renderVerbProgress()};
-$("pair").onclick=()=>pair().catch(e=>$("pair-result").textContent=e.message);
+$("connection-owner").addEventListener("input",updateConnectionLinks);
+$("connection-repo").addEventListener("input",updateConnectionLinks);
+$("connection-open").onclick=()=>{$("connection-wizard").hidden?openConnection():closeConnection()};
+$("connection-close").onclick=closeConnection;
+$("connection-form").onsubmit=e=>{e.preventDefault();pair().catch(err=>connectionStatus(pairingError(err),"error"))};
+updateConnectionLinks();renderDevices();
 $("add-verb").onclick=()=>{const dialog=$("detail");$("detail-title").classList.remove("fit-verb");$("detail-title").style.removeProperty("font-size");$("detail-title").textContent="Nouveau verbe";const div=$("detail-content");div.replaceChildren();const form=make("form");for(const [name,title] of [["romaji","Dictionnaire (romaji)"],["japonais","Kanji / kana"],["francais","Signification"]]){const l=make("label",title),i=make("input");i.name=name;i.type="text";i.required=name!=="japonais";l.append(i);form.append(l)}const l=make("label","Groupe"),select=make("select");select.name="groupe";[1,2,3].forEach(g=>{const o=make("option","Groupe "+g);o.value=g;select.append(o)});l.append(select);form.append(l,make("button","Enregistrer"));form.onsubmit=e=>{e.preventDefault();const f=new FormData(form),d=String(f.get("romaji")).trim().toLowerCase();if(!/^[a-z]+(?: [a-z]+)*$/.test(d)){alert("Utilise le romaji.");return}const groupe=Number(f.get("groupe"));if(groupe===3?d!=="kuru"&&!d.endsWith("suru"):groupe===2?!/(iru|eru)$/.test(d):!d.endsWith("u")){alert("Vérifie le groupe.");return}let id=d.replace(/ /g,"_");while(data.verbs.some(v=>v.id===id))id+="_2";const v={id,romaji:d,japonais:f.get("japonais"),francais:f.get("francais"),groupe,lecon:8,essentiel:1};data.verbs.push(v);data.custom.push(v);persist();sync();dialog.close();renderBank()};div.append(form);dialog.showModal()};
 window.addEventListener("online",sync);window.addEventListener("focus",sync);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden && (data.events.length || data.custom.length || data.dirty || pendingLearning(data.learningRecords).length))sync()},15000);setInterval(()=>{if(!document.hidden)sync()},60000);$("login").classList.add("hidden");$("signout").hidden=true;queueMicrotask(()=>{view("learning");sync()});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});

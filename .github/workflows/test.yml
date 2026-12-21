@@ -1,7 +1,7 @@
 name: Tests
 on:
   push:
-    branches: [onboarding-migration, main]
+    branches: [onboarding-migration, guided-connection, main]
   pull_request:
     branches: [main]
 permissions:
@@ -21,3 +21,13 @@ jobs:
       - run: python nihongo.py --check
       - run: bash -n setup.sh installer.sh
       - run: node --check docs/study.mjs
+      - run: node --test tests/pairing.test.mjs
+      - name: Mobile browser test
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+          python -m http.server 8765 --bind 127.0.0.1 --directory docs >/tmp/nihongo-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/pairing-browser.mjs

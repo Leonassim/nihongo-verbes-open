@@ -23,6 +23,36 @@
 <section id="bank" hidden><div class="page-title"><div><h1>Mes verbes</h1><p>Consulte les conjugaisons et le vocabulaire.</p></div><button id="add-verb">Ajouter</button></div><div class="bank-tools"><input id="search" class="search" placeholder="Rechercher un verbe, un kanji, un sens…"><label>Trier<select id="bank-sort"><option value="romaji">Romaji</option><option value="japonais">Japonais</option><option value="francais">Français</option><option value="groupe">Groupe</option><option value="lecon">Leçon</option><option value="vocab">Traductions</option><option value="conj">Conjugaisons</option></select></label><button id="bank-order" class="secondary" aria-label="Inverser le tri">↑</button></div><div id="verb-list" class="surface list"></div></section>
 <section id="progress" hidden>
 <div class="page-title"><div><h1>Progression</h1><p>En commun sur tous tes appareils.</p></div></div>
+<section id="connection-panel" class="surface connection-panel" aria-labelledby="connection-title">
+ <div class="connection-heading"><div><h2 id="connection-title">Synchronisation</h2><p id="device-list">Progression conservée sur cet appareil.</p></div><button id="connection-open" class="secondary" type="button" aria-expanded="false">Relier mes appareils</button></div>
+ <div id="connection-wizard" hidden>
+  <p class="connection-intro">Garde tes résultats sur plusieurs appareils grâce à un dépôt privé gratuit. Tu peux aussi continuer sans compte.</p>
+  <form id="connection-form" autocomplete="off">
+   <div class="connection-step" id="connection-account">
+    <div class="step-heading"><span class="step-dot" aria-hidden="true">1</span><h3>Ton compte GitHub</h3></div>
+    <label for="connection-owner">Nom d’utilisateur GitHub</label>
+    <input id="connection-owner" type="text" placeholder="Ex. Akiko" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+    <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer" class="connection-text-link" id="connection-signup">Pas encore de compte ? Créer un compte gratuit ↗</a>
+    <details id="connection-advanced"><summary>Utiliser un autre nom de dépôt</summary><label for="connection-repo">Nom du dépôt</label><input id="connection-repo" type="text" value="nihongo-progress" autocapitalize="none" autocorrect="off" spellcheck="false" required></details>
+   </div>
+   <div class="connection-step" id="connection-create">
+    <div class="step-heading"><span class="step-dot" aria-hidden="true">2</span><h3>Ton espace de progression</h3></div>
+    <p>Sur GitHub, crée le dépôt <strong id="connection-name">nihongo-progress</strong>. Choisis <strong>Private</strong>, active <strong>Add README</strong>, puis valide. Si tu l’as déjà créé, passe à l’étape suivante.</p>
+    <a id="connection-create-link" class="connection-action" href="https://github.com/new" target="_blank" rel="noopener noreferrer">Créer mon dépôt privé ↗</a>
+   </div>
+   <div class="connection-step">
+    <div class="step-heading"><span class="step-dot" aria-hidden="true">3</span><h3>Autoriser la synchronisation</h3></div>
+    <p id="connection-token-instructions">Ouvre le formulaire prérempli. Sélectionne <strong>Only select repositories</strong>, choisis ton dépôt, puis vérifie <strong>Contents : Read and write</strong>. Clique sur <strong>Generate token</strong>.</p>
+    <a id="connection-token-link" class="connection-action" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Générer mon jeton ↗</a>
+    <label for="device-label">Ton jeton GitHub</label>
+    <input id="device-label" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Colle le jeton ici" required>
+    <p class="connection-note">Le jeton reste dans le stockage de cet appareil et n’est transmis qu’à GitHub. Ne le partage pas. Utilise uniquement un site dont tu maîtrises le code.</p>
+   </div>
+   <div class="connection-actions"><button id="pair" type="submit">Vérifier et connecter</button><button id="connection-close" class="quiet" type="button">Plus tard</button></div>
+  </form>
+ </div>
+ <p id="pair-result" class="connection-result" role="status" aria-live="polite"></p>
+</section>
 <section class="memory-dashboard" aria-label="Apprentissage du vocabulaire">
 <h2>Ton apprentissage du vocabulaire</h2><div id="memory-metrics" class="activity-metrics"></div>
 <div class="surface activity-panel"><div class="progress-heading"><h2>Verbes consolidés dans le temps</h2><select id="memory-period" aria-label="Période de progression"><option value="7">7 jours</option><option value="30" selected>30 jours</option><option value="183">6 mois</option><option value="365">1 an</option></select></div><div id="memory-chart"></div><p class="progress-note">Deux jours de réussite dans chaque sens, depuis la dernière erreur. Les anciens résultats non datés restent dans les statistiques détaillées.</p></div>
@@ -41,6 +71,6 @@
 <div class="surface progress-panel"><div class="progress-heading"><h2>Par forme</h2></div><div class="progress-legend compact-legend"><span><i class="level-dot mastered"></i>Consolidé</span><span><i class="level-dot learning"></i>En cours</span><span><i class="level-dot new"></i>Non révisé</span></div><div id="form-chart" class="form-chart"></div><details class="advanced-progress"><summary>Autres formes et vocabulaire</summary><div id="advanced-chart" class="form-chart"></div></details><p class="progress-note">Les barres indiquent le nombre de verbes par niveau, pas seulement le pourcentage de bonnes réponses.</p></div>
 <div class="surface progress-panel"><div class="progress-heading"><h2>À retravailler en priorité</h2><span id="error-count"></span></div><div id="stats-list" class="list priority-list"></div><button id="more-errors" class="quiet show-more" hidden>Afficher plus</button></div>
 <div class="surface progress-panel"><div class="progress-heading"><h2>Maîtrise par verbe</h2></div><div class="verb-progress-tools"><input id="progress-search" type="search" placeholder="Chercher un verbe" aria-label="Chercher un verbe"><select id="progress-level" aria-label="Niveau de maîtrise"><option value="all">Tous les niveaux</option><option value="learning">En cours</option><option value="mastered">Consolidés</option><option value="new">Non révisés</option></select><select id="progress-sort" aria-label="Trier les verbes"><option value="priority">Priorité</option><option value="romaji">Romaji</option><option value="japonais">Japonais</option><option value="francais">Français</option><option value="mastery">Bases consolidées</option></select><button id="progress-order" class="secondary" aria-label="Inverser le tri">↑</button></div><p class="progress-note tiles-note">Les 6 cases correspondent à : dictionnaire, TE, MASU, NAI, MASEN, TA.</p><div id="verb-progress-list" class="verb-progress-list"></div><button id="more-verbs" class="quiet show-more" hidden>Afficher plus</button></div>
-</details><div class="surface transfer"><h2>Sauvegarde locale</h2><p>Exporte tes résultats pour conserver une copie. La migration de l’ancienne version sera validée séparément.</p><label class="upload" hidden>Importer progression.json<input id="import" type="file" accept=".json,application/json"></label><button id="export" class="secondary">Sauvegarder les résultats web</button><p id="import-status" role="status"></p></div><div class="surface transfer"><h2>Synchronisation privée GitHub</h2><p>Utilise un dépôt privé de progression et un jeton limité à ce dépôt (Contents : lecture/écriture). Le jeton est conservé sur cet appareil ; utilise uniquement une version du site dont tu maîtrises le code.</p><input id="device-label" type="password" autocomplete="off" placeholder="propriétaire/dépôt:jeton"><button id="pair">Relier le dépôt</button><div id="pair-result" role="status"></div><div id="device-list"></div></div></section>
+</details><div class="surface transfer"><h2>Sauvegarde locale</h2><p>Exporte tes résultats pour conserver une copie. La migration de l’ancienne version sera validée séparément.</p><label class="upload" hidden>Importer progression.json<input id="import" type="file" accept=".json,application/json"></label><button id="export" class="secondary">Sauvegarder les résultats web</button><p id="import-status" role="status"></p></div></section>
 </main></div><dialog id="detail"><div class="dialog-head"><h2 id="detail-title"></h2><button id="close-detail" class="quiet">Fermer</button></div><div id="detail-content"></div></dialog>
 <script type="module" src="./study.mjs"></script></body></html>

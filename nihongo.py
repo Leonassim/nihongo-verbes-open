@@ -23,7 +23,7 @@ import retention
 import guided
 import program
 import insights
-from adaptive import adaptive_question, study_gap
+from adaptive import adaptive_question, study_gap, session_options
 from datetime import date, timedelta, datetime
 from pathlib import Path
 from dataclasses import dataclass, asdict
@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.10.0-open-beta"
+APP_VERSION = "5.11.0-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -1061,70 +1061,44 @@ class Trainer:
                        intermediate_wins>=min(3,len(bank)*len(intermediate))))
             if unlocked and allowed(v,t):result.append(t)
         return result
-    def choose_optimized(self, selection="Mes essentiels"):
-        """Pick the most useful next question, using dictionary form as the hub."""
+    def optimized_pairs(self):
         bank=self.personal_verbs()
         if self.learning.get("program"):
             ids={v.id for v in self.program_verbs()};bank=[v for v in bank if v.id in ids]
-            pairs=[(v,t) for v in bank for t in self.learning["program"]["forms"] if allowed(v,t) and self.enabled(v,t)]
-            if not pairs:return None
-            if self.step==0:self.optimized_gap=study_gap(self.learning)
-            self.step+=1
-            retry=next((q for q in self.retries if q[0]<=self.step and (self.verbs[q[1]],q[2]) in pairs),None)
-            if retry:self.retries.remove(retry);v,t=self.verbs[retry[1]],retry[2]
-            else:v,t=adaptive_question(pairs,self.stats,self.learning,self.recent,self.step-1,self.optimized_gap)
-            self.recent=(self.recent+[(v.id,t)])[-5:]
-            return v,"fr" if t in ("dict","fr_ja") else "dict",t
-        if self.step==0: self.optimized_gap=study_gap(self.learning)
+            return [(v,t) for v in bank for t in self.learning["program"]["forms"] if allowed(v,t) and self.enabled(v,t)]
         wins=(sum(self.stats(v,t)["ok"]>0 for v in bank for t in CORE),
               sum(self.stats(v,t)["ok"]>0 for v in bank for t in ("mashita","nakatta","masendeshita","vol","tara","tari")))
-        unlocked={v.id:self.optimized_targets(bank,v,wins) for v in bank}
-        pairs=[(v,t) for v in bank for t in unlocked[v.id] if self.enabled(v,t)]
-        adaptive_pairs=pairs+[(v,t) for v in bank for t in VOCAB if self.enabled(v,t)]
-        if not adaptive_pairs:return None
+        intermediate=("mashita","nakatta","masendeshita","vol","tara","tari")
+        def ready(v,t):
+            if t in CORE or t in VOCAB or self.stats(v,t)["ok"]+self.stats(v,t)["bad"] or v.id+"|"+t in self.learning["reviews"]:return True
+            def has(form):
+                return self.stats(v,form)["ok"]>0 or self.learning.get("mastery",{}).get(v.id+"|"+form,False)
+            base=sum(has(form) for form in CORE)
+            return base>=2 if t in intermediate else base>=4 and sum(has(form) for form in intermediate)>=2
+        return [(v,t) for v in bank for t in dict.fromkeys((*self.optimized_targets(bank,v,wins),*VOCAB,*(t for t in FORMS if t!="group" and (self.stats(v,t)["ok"]+self.stats(v,t)["bad"] or v.id+"|"+t in self.learning["reviews"])))) if allowed(v,t) and self.enabled(v,t) and ready(v,t)]
+
+    def optimized_plan(self,today=None):
+        return session_options(self.optimized_pairs(),self.stats,self.learning,today)
+
+    def choose_optimized(self, selection="Mes essentiels"):
+        """Select an eligible, outstanding skill; one spaced retry at most per pair."""
+        pairs=self.optimized_pairs()
+        if not pairs:return None
+        if self.step==0 or not hasattr(self,"optimized_asked"):
+            self.optimized_gap=study_gap(self.learning)
+            self.optimized_asked=[]
         self.step+=1
-        existing={(v.id,t) for v,t in adaptive_pairs}
-        due=next((q for q in self.retries if q[0]<=self.step and (q[1],q[2]) in existing),None)
-        if due:
-            self.retries.remove(due);v,t=self.verbs[due[1]],due[2]
-        elif self.learning["introduced"] or self.learning["reviews"] or self.learning.get("mastery"):
-            v,t=adaptive_question(adaptive_pairs,self.stats,self.learning,self.recent,self.step-1,getattr(self,"optimized_gap",0))
-        elif self.step==1:
-            # Start a fresh optimized session by actively recalling a dictionary form.
-            candidates=[v for v in bank if self.stats(v,"dict")["streak"]<3] or bank
-            v=random.choice(candidates);t="dict"
-        else:
-            pattern=("weak","learning","weak","new","learning","review","weak","vocab","learning","review")
-            kind=pattern[(self.step-1)%len(pattern)]
-            if kind=="vocab":
-                t="fr_ja" if ((self.step-1)//len(pattern))%2==0 else "ja_fr"
-                eligible=[(v,t) for v in bank]
-            else:
-                if kind=="new":
-                    eligible=[]
-                    for candidate in bank:
-                        target=next((x for x in unlocked[candidate.id] if self.stats(candidate,x)["ok"]+self.stats(candidate,x)["bad"]==0),None)
-                        if target:eligible.append((candidate,target))
-                elif kind=="weak":
-                    eligible=[q for q in pairs if self.stats(*q)["bad"]>0 and self.stats(*q)["streak"]<3]
-                elif kind=="learning":
-                    eligible=[q for q in pairs if 0<self.stats(*q)["ok"]+self.stats(*q)["bad"] and self.stats(*q)["streak"]<3]
-                else:
-                    eligible=[q for q in pairs if self.stats(*q)["streak"]>=3]
-                eligible=eligible or pairs
-            fresh=[q for q in eligible if q not in self.recent[-4:] and q[0].id not in [x[0] for x in self.recent[-2:]]]
-            eligible=fresh or eligible
-            importance={"dict":1.8,"te":1.6,"ta":1.4,"nai":1.4,"masu":1.15,"masen":1.0,
-                        "mashita":.8,"nakatta":.9,"masendeshita":.65,"vol":.8,"tara":.9,"tari":.9,
-                        "caus":.55,"imp":.45,"fr_ja":1.2,"ja_fr":1.0}
-            def weight(q):
-                s=self.stats(*q)
-                group_errors=sum(self.stats(q[0],form)["bad"] for form in FORMS if self.stats(q[0],form)["streak"]<3)
-                return importance[q[1]]*max(.2,(1+min(s["bad"],6)*.8)/(1+s["streak"]*1.1))*(1+min(group_errors,8)*.15)
-            v,t=random.choices(eligible,weights=[weight(q) for q in eligible],k=1)[0]
-        self.recent.append((v.id,t));self.recent=self.recent[-5:]
-        source="fr" if t in ("dict","fr_ja") else "dict"
-        return v,source,t
+        existing={(v.id,t) for v,t in pairs}
+        retry=next((q for q in self.retries if q[0]<=self.step and (q[1],q[2]) in existing
+                    and self.optimized_asked.count((q[1],q[2]))<2),None)
+        choice=adaptive_question(pairs,self.stats,self.learning,self.recent,self.step-1,self.optimized_gap,asked=self.optimized_asked)
+        if retry and (self.step%4==0 or self.step==1 or choice is None):
+            self.retries.remove(retry);choice=self.verbs[retry[1]],retry[2]
+        if not choice:return None
+        v,t=choice
+        self.optimized_asked.append((v.id,t))
+        self.recent=(self.recent+[(v.id,t)])[-5:]
+        return v,"fr" if t=="fr_ja" else "masu" if t=="dict" else "dict",t
     def upsert(self, verbs):
         for v in verbs:
             previous = self.verbs.get(v.id)
@@ -1580,12 +1554,14 @@ def main():
     if topic.get() not in TARGETED: topic.set(TARGETED[0])
     mode=tk.StringVar(value=preferences.get("mode","optimized"))
     if mode.get() not in ("optimized","targeted","manual"): mode.set("optimized")
+    optimized_duration=tk.StringVar(value=preferences.get("optimized_duration","Moyenne"))
+    if optimized_duration.get() not in ("Courte","Moyenne","Optimale"): optimized_duration.set("Moyenne")
     session_message=tk.StringVar()
 
     def save_settings():
         trainer.state["native_preferences"]={"groups":[k for k,v in group_vars.items() if v.get()],
                                              "question_script":question_script.get(),"answer_script":answer_script.get(),
-                                             "mode":mode.get(),"topic":topic.get()}
+                                             "mode":mode.get(),"topic":topic.get(),"optimized_duration":optimized_duration.get()}
         trainer.mark_settings({"selection":selection.get(),"source":source_mode.get(),"length":length.get(),"vocab_rate":vocab_rate.get(),
              "targets":[k for k,v in form_vars.items() if v.get() and k!="group"]})
         try: trainer.save()
@@ -2217,6 +2193,7 @@ def main():
         nonlocal current,answered,total,hits
         total=hits=0; trainer.retries=[]; trainer.recent=[]
         reverse_vocab=False; previous_streak=0; can_accept=False; finished=False; last_correct=False
+        optimized_goal=0; duration_keys={"Courte":"short","Moyenne":"medium","Optimale":"optimal"}
         title=frame(content); title.pack(fill="x",pady=(0,12))
         label(title,"Conjugaison",size=22,bold=True).pack(side="left")
         counter=label(title,"",size=11,bold=True,color=ACCENT); counter.pack(side="right")
@@ -2229,8 +2206,15 @@ def main():
             control=button(controls,name,lambda value=key: select_mode(value))
             control.pack(fill="x",pady=(0,3)); mode_buttons[key]=control
         globals_panel=frame(controls,WHITE); globals_panel.pack(fill="x",pady=(7,3))
-        for row,(title,var,values) in enumerate((("Questions",length,["5","10","20","Libre"]),
-                ("Affichage",question_script,SCRIPTS),("Réponse",answer_script,ANSWER_SCRIPTS))):
+        manual_length_label=label(globals_panel,"Questions",bold=True,size=10,bg=WHITE)
+        manual_length_label.grid(row=0,column=0,sticky="w",padx=(0,5),pady=2)
+        manual_length=combo(globals_panel,length,["5","10","20","Libre"],17)
+        manual_length.grid(row=0,column=1,sticky="ew",pady=2)
+        duration_label=label(globals_panel,"Session",bold=True,size=10,bg=WHITE)
+        duration_control=combo(globals_panel,optimized_duration,list(duration_keys),17)
+        duration_label.grid(row=0,column=0,sticky="w",padx=(0,5),pady=2)
+        duration_control.grid(row=0,column=1,sticky="ew",pady=2)
+        for row,(title,var,values) in enumerate((("Affichage",question_script,SCRIPTS),("Réponse",answer_script,ANSWER_SCRIPTS)),1):
             label(globals_panel,title,bold=True,size=10,bg=WHITE).grid(row=row,column=0,sticky="w",padx=(0,5),pady=2)
             control=combo(globals_panel,var,values,17)
             control.grid(row=row,column=1,sticky="ew",pady=2)
@@ -2259,12 +2243,20 @@ def main():
                "mashita":"MASHITA","nakatta":"NAKATTA","masendeshita":"MASEN DESH.",
                "vol":"Volitif","caus":"Causatif","imp":"Impératif","tara":"TARA","tari":"TARI","pot":"Potentiel","pass":"Passif","causpass":"Causatif-passif","ba":"BA"}
         def render_options():
+            optimized=mode.get()=="optimized"
+            for widget in (manual_length_label,manual_length): widget.grid_remove() if optimized else widget.grid()
+            for widget in (duration_label,duration_control): widget.grid() if optimized else widget.grid_remove()
             for key,control in mode_buttons.items():
                 control.configure(style="Primary.TButton" if key==mode.get() else "Action.TButton")
             for child in options_body.winfo_children(): child.destroy()
             if mode.get()=="optimized":
-                label(options_body,"Les questions s’adaptent à tes difficultés.",size=10,color=MUTED,bg=WHITE,
-                      wraplength=240,justify="left").pack(anchor="w",pady=4)
+                plan=trainer.optimized_plan()
+                label(options_body,f"{plan['due']} rappels à échéance",size=11,bold=True,bg=WHITE).pack(anchor="w",pady=(4,2))
+                for title,key in duration_keys.items():
+                    label(options_body,f"{title} · {plan[key]} questions",size=10,bg=WHITE,color=ACCENT if title==optimized_duration.get() else MUTED).pack(anchor="w",pady=2)
+                label(options_body,"Les échéances et les nouveaux apprentissages sont mélangés. Reviens demain pour consolider.",size=10,color=MUTED,bg=WHITE,wraplength=240,justify="left").pack(anchor="w",pady=5)
+                if trainer.discovery():
+                    button(options_body,"Découvrir les verbes du jour",lambda:switch("learning")).pack(fill="x",pady=4)
             elif mode.get()=="targeted":
                 label(options_body,"Famille à réviser",bold=True,bg=WHITE).pack(anchor="w",pady=(4,2))
                 selector=combo(options_body,topic,TARGETED,23)
@@ -2369,9 +2361,10 @@ def main():
         label(right,"Entrée : vérifier, puis continuer. Saisie japonaise ou romaji selon tes réglages.",size=10,color=MUTED,wraplength=640,justify="left").pack(anchor="w",pady=(8,0))
 
         def update_counter():
-            goal=length.get()
+            goal=str(optimized_goal) if mode.get()=="optimized" else length.get()
             counter.configure(text=f"{total} / {goal if goal!='Libre' else '∞'}  ·  {hits} bonnes réponses")
         def goal_reached():
+            if mode.get()=="optimized":return total>=optimized_goal
             return length.get()!="Libre" and total>=int(length.get())
         def set_text(w,text):
             w.configure(text=text)
@@ -2417,18 +2410,31 @@ def main():
             finished=True
             end_panel("Série terminée !")
             set_text(feedback,f"{hits} / {total} correctes")
-            set_text(explanation,"Augmente le nombre de questions pour continuer, ou lance une nouvelle série.")
+            if mode.get()=="optimized":
+                plan=trainer.optimized_plan()
+                set_text(explanation,f"{plan['due']} rappels restent à échéance. " + ("Une autre courte série peut aider." if plan["due"] else "À jour pour les rappels ! Reviens demain ou découvre de nouveaux verbes."))
+                render_options()
+            else: set_text(explanation,"Augmente le nombre de questions pour continuer, ou lance une nouvelle série.")
         def new_session():
-            nonlocal total,hits,answered,current,reverse_vocab,finished
+            nonlocal total,hits,answered,current,reverse_vocab,finished,optimized_goal
             reverse_vocab=bool(sum(s["ok"]+s["bad"] for k,s in trainer.state["stats"].items()
                                    if k.rsplit("|",1)[-1] in VOCAB)%2)
             save_settings(); total=hits=0; finished=False; trainer.step=0; trainer.retries=[]; trainer.recent=[]
-            current=None; answered=False; update_counter(); next_question()
+            current=None; answered=False
+            if mode.get()=="optimized":
+                optimized_goal=trainer.optimized_plan()[duration_keys[optimized_duration.get()]]
+                render_options()
+                if not optimized_goal:
+                    update_counter();end_panel("À jour pour l’instant")
+                    set_text(explanation,"Pas de rappel à échéance ni de compétence nouvelle. Découvre des verbes dans Vocabulaire ou révise manuellement.")
+                    return
+            update_counter(); next_question()
         def select_mode(value):
             if mode.get()==value: return
             mode.set(value)
             render_options()
-            change_selection()
+            new_session()
+        duration_control.bind("<<ComboboxSelected>>",lambda event:new_session())
         def change_selection():
             save_settings()
             if not finished and not answered:
@@ -2452,7 +2458,7 @@ def main():
                 if answered: render_feedback()
                 elif explanation.cget("text"): give_hint()
         def next_question(focus=True):
-            nonlocal current,answered,can_accept,finished
+            nonlocal current,answered,can_accept,finished,optimized_goal
             can_accept=False; accept.pack_forget()
             hide_question_tooltips()
             clear_rules()
@@ -2473,6 +2479,8 @@ def main():
                 alternatives=list(dict.fromkeys((forms if rate<100 else [])+(list(VOCAB) if rate>0 else [])))
                 current=trainer.choose(selection.get(),alternatives,SOURCES[source_mode.get()],only_errors.get(),groups)
             if not current:
+                if optimized and total:
+                    optimized_goal=total;update_counter();finish_session();return
                 end_panel("Aucune question : découvre d’abord des verbes dans Vocabulaire." if not trainer.personal_verbs() else "Aucune question disponible pour cette sélection")
                 set_text(explanation,"Vérifie les verbes, les formes et le filtre d’erreurs sélectionnés.")
                 return

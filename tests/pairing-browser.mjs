@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {CATALOGUE} from "../docs/catalogue.mjs";
 import {chromium} from "playwright";
 const browser=await chromium.launch({headless:true});
 const app="http://127.0.0.1:8765/";
@@ -241,6 +242,27 @@ try{
  await other.waitForFunction(()=>document.getElementById("pair-result").textContent==="Le dépôt de progression doit être privé.");
  assert.equal(await other.evaluate(k=>localStorage.getItem(k),configKey),null);
  assert.equal(writes,prior);await second.close();
+ // Optimized duration is independent of the manual series length.
+ const smartContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});
+ await smartContext.addInitScript(ids=>{
+  const now=new Date(),day=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  localStorage.setItem("nihongo-open:/",JSON.stringify({learning:{limit:3,priority:[],reviews:{},introduced:Object.fromEntries(ids.map(id=>[id,day])),program:{preset:"all",levels:[],forms:["fr_ja","ja_fr","te"]}}}));
+ },CATALOGUE.slice(0,15).map(v=>v.id));
+ const smartPage=await smartContext.newPage();smartPage.on("pageerror",e=>errors.push(e.message));
+ await smartPage.goto(app);
+ await smartPage.locator('button[data-view="train"]').click();
+ assert.match(await smartPage.locator('#smart-duration option[value="short"]').textContent(),/12 questions/);
+ assert.match(await smartPage.locator('#smart-duration option[value="medium"]').textContent(),/24 questions/);
+ assert.match(await smartPage.locator('#smart-duration option[value="optimal"]').textContent(),/40 questions/);
+ await smartPage.locator("#smart-duration").selectOption("short");
+ await smartPage.locator("#smart-start").click();
+ assert.match(await smartPage.locator("#counter").textContent(),/1 \/ 12/);
+ assert.equal(await smartPage.locator("#length").inputValue(),"10");
+ await smartPage.locator("#skip").click();
+ await smartPage.locator("#submit").click();
+ assert.match(await smartPage.locator("#counter").textContent(),/2 \/ 12/);
+ assert.equal(await smartPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+5),true);
+ await smartContext.close();
  assert.deepEqual(errors,[]);
  console.log("Mobile pairing, persistence, renewal, public repository rejection: OK");
 }finally{await browser.close()}

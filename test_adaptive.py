@@ -1,0 +1,84 @@
+import tempfile
+import unittest
+from collections import Counter
+from datetime import date, timedelta
+from pathlib import Path
+
+from adaptive import adaptive_question, session_options
+from nihongo import Trainer
+
+class AdaptiveTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.trainer=Trainer(Path(self.temp.name)/"progress.json")
+        self.today=date(2026,12,22)
+        self.words=list(self.trainer.verbs.values())
+
+    def fixture(self):
+        # 60 overdue old skills, 12 new skills across three newly discovered words,
+        # 5 already successful and scheduled in the future.
+        old=self.words[:60];young=self.words[60:63];future=self.words[63:68]
+        l=self.trainer.learning;stats=self.trainer.state["stats"]
+        for v in old:
+            l["reviews"][v.id+"|te"]={"interval":4,"due":"2026-12-14","last":"2026-12-10"}
+            stats[v.id+"|te"]={"ok":3,"bad":0,"streak":3}
+        for v in young:l["introduced"][v.id]=self.today.isoformat()
+        for v in future:
+            l["reviews"][v.id+"|te"]={"interval":8,"due":"2026-12-29","last":"2026-12-21"}
+            stats[v.id+"|te"]={"ok":4,"bad":0,"streak":4}
+        pairs=[(v,"te") for v in old+future]+[(v,t) for v in young for t in ("fr_ja","ja_fr","te","masu")]
+        return pairs,old,young,future
+
+    def test_recommended_length_and_balance(self):
+        pairs,old,young,future=self.fixture()
+        l=self.trainer.learning
+        plan=session_options(pairs,self.trainer.stats,l,self.today)
+        self.assertEqual(plan,dict(due=60,new=12,recent=12,pending=72,short=14,medium=33,optimal=72))
+        asked=[]
+        for i in range(plan["short"]):
+            v,t=adaptive_question(pairs,self.trainer.stats,l,asked[-5:],i,4,self.today,asked)
+            asked.append((v.id,t))
+        self.assertEqual(len(set(asked)),len(asked))
+        self.assertGreaterEqual(sum(i in {v.id for v in old} for i,t in asked),6)
+        self.assertGreaterEqual(sum(i in {v.id for v in young} for i,t in asked),2)
+        self.assertFalse(any(i in {v.id for v in future} for i,t in asked))
+        self.assertTrue({"fr_ja","ja_fr"}<=set(t for i,t in asked))
+        for i in range(len(asked),plan["pending"]):
+            v,t=adaptive_question(pairs,self.trainer.stats,l,asked[-5:],i,4,self.today,asked)
+            asked.append((v.id,t))
+        self.assertIsNone(adaptive_question(pairs,self.trainer.stats,l,asked[-5:],len(asked),4,self.today,asked))
+        self.assertEqual(len(set(asked)),72)
+
+    def test_due_intervals_and_new_day(self):
+        v=self.words[0];t=self.trainer
+        t.learning["introduced"][v.id]=self.today.isoformat()
+        pairs=[(v,"fr_ja")]
+        self.assertEqual(session_options(pairs,t.stats,t.learning,self.today)["short"],1)
+        t.schedule_review(v,"fr_ja",True,self.today)
+        self.assertEqual(session_options(pairs,t.stats,t.learning,self.today)["pending"],0)
+        tomorrow=self.today+timedelta(days=1)
+        self.assertEqual(session_options(pairs,t.stats,t.learning,tomorrow)["due"],1)
+        t.schedule_review(v,"fr_ja",True,tomorrow)
+        self.assertEqual(t.learning["reviews"][v.id+"|fr_ja"]["interval"],2)
+        self.assertEqual(session_options(pairs,t.stats,t.learning,tomorrow)["pending"],0)
+
+    def test_personal_only_and_retry_cap(self):
+        t=self.trainer;words=self.words[:5]
+        t.learning["program"]={"preset":"all","levels":[],"forms":["fr_ja","ja_fr","te"]}
+        t.learning["introduced"]={v.id:date.today().isoformat() for v in words}
+        t.declare([words[0]],["te"])
+        self.assertEqual(t.optimized_plan()["pending"],14)
+        count=Counter()
+        for _ in range(40):
+            q=t.choose_optimized()
+            if q is None:break
+            v,_,target=q
+            self.assertIn(v,words)
+            self.assertTrue(t.enabled(v,target))
+            count[v.id,target]+=1
+            t.record(v,target,False)
+        self.assertEqual(len(count),14)
+        self.assertLessEqual(max(count.values()),2)
+        self.assertGreater(sum(count.values()),14)
+        self.assertIsNone(t.choose_optimized())

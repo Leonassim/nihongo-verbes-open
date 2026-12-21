@@ -23,13 +23,17 @@ class ProgramTests(unittest.TestCase):
             self.assertEqual(before,trainer.state["stats"])
             self.assertFalse(trainer.enabled(v,"te"))
             self.assertIsNone(trainer.choose("Tous les verbes",["te"],"dict"))
-            for _ in range(10):
-                q=trainer.choose_optimized()
-                self.assertIn(q[2],program.VOCAB)
+            targets={trainer.choose_optimized()[2] for _ in range(2)}
+            self.assertEqual(targets,set(program.VOCAB))
+            self.assertIsNone(trainer.choose_optimized())
             trainer.declare([v],program.VOCAB)
             self.assertIsNone(trainer.choose_optimized())
             self.assertEqual(before,trainer.state["stats"])
             trainer.declare([v],["te"],False)
+            # Reactivating a skill preserves its existing future schedule.
+            self.assertIsNone(trainer.choose_optimized())
+            from datetime import date
+            trainer.learning["reviews"][v.id+"|te"]["due"]=date.today().isoformat()
             self.assertEqual(trainer.choose_optimized()[2],"te")
             self.assertNotIn(v,trainer.discovery())
             trainer.save()

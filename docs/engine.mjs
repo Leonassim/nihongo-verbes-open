@@ -90,13 +90,26 @@ export function optimizedTargets(bank,stats,v,wins=optimizedWins(bank,stats)){
  const advancedBase=Math.min(14,bank.length*OPT_BASE.length),advancedIntermediate=Math.min(3,bank.length*OPT_INTERMEDIATE.length);
  return OPT_TARGETS.filter(t=>allowed(v,t)&&(OPT_BASE.includes(t)||statsFor(stats,v,t).ok+statsFor(stats,v,t).bad>0||(OPT_INTERMEDIATE.includes(t)&&baseWins>=6)||(OPT_ADVANCED.includes(t)&&baseWins>=advancedBase&&intermediateWins>=advancedIntermediate)));
 }
+export function optimizedPairs(bank,stats,learning){
+ const wins=optimizedWins(bank,stats);
+ return bank.flatMap(v=>{
+  const attempted=t=>{const x=statsFor(stats,v,t);return x.ok+x.bad>0||Boolean(learning.reviews?.[v.id+"|"+t])};
+  const has=t=>statsFor(stats,v,t).ok>0||Boolean(learning.mastery?.[v.id+"|"+t]);
+  const base=OPT_BASE.filter(has).length,middle=OPT_INTERMEDIATE.filter(has).length;
+  const ready=t=>OPT_BASE.includes(t)||["fr_ja","ja_fr"].includes(t)||attempted(t)||(OPT_INTERMEDIATE.includes(t)?base>=2:base>=4&&middle>=2);
+  const targets=learning.program?.forms||[...new Set([...optimizedTargets(bank,stats,v,wins),"fr_ja","ja_fr",...Object.keys(FORMS).filter(t=>t!=="group"&&attempted(t))])].filter(ready);
+  return targets.filter(t=>allowed(v,t)&&enabled(learning,v,t)).map(t=>({v,t}));
+ });
+}
 export function chooseOptimized(bank,stats,recent=[],due=[],step=0,context=null){
  if(!bank.length)return null;
  if(context){
-  const wins=optimizedWins(bank,stats),pairs=bank.flatMap(v=>(context.learning.program?.forms||[...optimizedTargets(bank,stats,v,wins).filter(t=>t!=="group"),"fr_ja","ja_fr"]).filter(t=>allowed(v,t)&&enabled(context.learning,v,t)).map(t=>({v,t})));
-  const retry=due.filter(q=>q.step<=step).map(q=>pairs.find(p=>p.v.id===q.id&&p.t===q.t)).find(Boolean);
-  const p=retry||adaptiveQuestion(pairs,stats,context.learning,recent,step,context.gap,context.today);
-  return p?{...p,s:p.t==="dict"||p.t==="fr_ja"?"fr":"dict"}:null;
+  const pairs=optimizedPairs(bank,stats,context.learning),asked=context.asked??recent;
+  const retry=due.filter(q=>q.step<=step+1&&asked.filter(r=>r.id===q.id&&r.t===q.t).length<2).map(q=>pairs.find(p=>p.v.id===q.id&&p.t===q.t)).find(Boolean);
+  const index=asked.length;
+  const candidate=adaptiveQuestion(pairs,stats,context.learning,recent,index,context.gap,context.today,asked);
+  const p=retry&&((index+1)%4===0||index===0||!candidate)?retry:candidate;
+  return p?{...p,s:p.t==="fr_ja"?"fr":p.t==="dict"?"masu":"dict"}:null;
  }
  const vocab=OPT_PATTERN[step%OPT_PATTERN.length]==="vocab";
  if(vocab){

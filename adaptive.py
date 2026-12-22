@@ -48,7 +48,7 @@ def session_options(pairs,stats,learning,today=None):
                 medium=min(pending,48,max(24,ceil(due*.35)+min(12,recent))),
                 optimal=min(pending,90,max(40,due+min(12,new))))
 
-def adaptive_question(pairs,stats,learning,recent,step,gap,today=None,asked=None):
+def adaptive_question(pairs,stats,learning,recent,step,gap,today=None,asked=None,rng=None):
     today=today or date.today()
     previously=set(asked if asked is not None else recent)
     rows=[pair_info(p,stats,learning,today) for p in pairs if (p[0].id,p[1]) not in previously]
@@ -86,7 +86,8 @@ def adaptive_question(pairs,stats,learning,recent,step,gap,today=None,asked=None
         return importance+2+(max(0,7-r["age"])*.15 if r["recent"] else 0)
     # Random ties keep sessions from being mechanically identical.
     best=max(map(score,choices))
-    return random.choice([r["pair"] for r in choices if score(r)>=best-.15])
+    window=2.5 if all(r["pair"][1] in VOCABULARY for r in rows) else .15
+    return (rng or random).choice([r["pair"] for r in choices if score(r)>=best-window])
 
 
 class ErrorReplay:
@@ -135,7 +136,7 @@ class ErrorReplay:
             fresh=[key for key in ready if key[0] not in {v for v,_ in recent[-2:]}]
             return eligible[self.rng.choice(fresh or ready)]
         if len(self.first)<self.base:
-            candidate=adaptive_question(pairs,stats,learning,recent,len(self.first),gap,today,asked=self.first)
+            candidate=adaptive_question(pairs,stats,learning,recent,len(self.first),gap,today,asked=self.first,rng=self.rng)
             if candidate:return candidate
         # At the end (or a tiny deck), there are no more independent questions to
         # insert. Drain even late errors rather than losing their promised replay.

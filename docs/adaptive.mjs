@@ -19,7 +19,7 @@ export function sessionOptions(pairs,stats,learning,today=localDay()){
  const rows=pairs.map(p=>info(p,stats,learning,today)),due=rows.filter(r=>r.due).length,novel=rows.filter(r=>r.novel).length,recent=rows.filter(r=>r.recent&&r.active).length,pending=due+novel;
  return {due,new:novel,recent,pending,short:Math.min(pending,24,Math.max(12,Math.ceil(due*.12)+Math.min(6,recent))),medium:Math.min(pending,48,Math.max(24,Math.ceil(due*.35)+Math.min(12,recent))),optimal:Math.min(pending,90,Math.max(40,due+Math.min(12,novel)))};
 }
-export function adaptiveQuestion(pairs,stats,learning,recent,step,gap,today=localDay(),asked=null){
+export function adaptiveQuestion(pairs,stats,learning,recent,step,gap,today=localDay(),asked=null,rng=Math.random){
  const previously=new Set((asked??recent).map(r=>r.id+"|"+r.t));
  const rows=pairs.filter(p=>!previously.has(key(p))).map(p=>info(p,stats,learning,today)).filter(r=>r.active);
  if(!rows.length)return null;
@@ -34,8 +34,8 @@ export function adaptiveQuestion(pairs,stats,learning,recent,step,gap,today=loca
  function score(r){const importance=IMPORTANCE[r.p.t]??1,difficulty=Math.min(8,r.x.bad)/(1+r.x.streak);
   return r.due?20+Math.min(365,r.days)*.4+Math.min(30,r.days/Math.max(1,r.interval))*2+difficulty+importance*.2:importance+2+(r.recent?Math.max(0,7-r.age)*.15:0);
  }
- const points=choices.map(score),best=Math.max(...points),top=choices.filter((r,i)=>points[i]>=best-.15);
- return top[Math.floor(Math.random()*top.length)].p;
+ const points=choices.map(score),best=Math.max(...points),window=rows.every(r=>VOCAB.includes(r.p.t))?2.5:.15,top=choices.filter((r,i)=>points[i]>=best-window);
+ return top[Math.floor(rng()*top.length)].p;
 }
 
 // First-pass workload plus one extra recall per initially missed skill.
@@ -60,7 +60,7 @@ export class ErrorReplay{
   }
   if(this.first.size<this.base){
    const asked=[...this.first].map(k=>{const p=eligible.get(k);return p?{id:p.v.id,t:p.t}:null}).filter(Boolean);
-   const candidate=adaptiveQuestion(pairs,stats,learning,recent,this.first.size,gap,today,asked);
+   const candidate=adaptiveQuestion(pairs,stats,learning,recent,this.first.size,gap,today,asked,this.rng);
    if(candidate)return candidate;
   }
   if(this.pending.size){

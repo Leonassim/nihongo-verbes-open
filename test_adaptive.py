@@ -120,3 +120,36 @@ class AdaptiveTests(unittest.TestCase):
         single=ErrorReplay(1);v=words[0]
         single.answer(v,"te",False);self.assertEqual(single.goal,2)
         single.accept(v,"te");self.assertEqual(single.goal,1)
+
+    def test_optimized_vocabulary_keeps_directions_and_personal_deck_separate(self):
+        from adaptive import ErrorReplay
+        t=self.trainer;words=self.words[:16]
+        t.learning["introduced"]={v.id:self.today.isoformat() for v in words}
+        t.learning["program"]={"preset":"all","levels":[],"forms":["fr_ja","ja_fr","te"]}
+        t.declare([words[0]],["fr_ja"])
+        t.schedule_review(words[1],"fr_ja",True,self.today)
+        for direction,expected in (("fr_ja",14),("ja_fr",16)):
+            pairs=t.vocabulary_session(direction,"learned",None,self.today)
+            self.assertEqual(session_options(pairs,t.stats,t.learning,self.today)["pending"],expected)
+            r=ErrorReplay(4);recent=[]
+            for n in range(9):
+                q=r.choose(pairs,t.stats,t.learning,recent,0,self.today)
+                if not q:break
+                v,target=q
+                self.assertEqual(target,direction);self.assertIn(v,words)
+                if direction=="fr_ja":self.assertNotIn(v,words[:2])
+                correct=bool(r.first)
+                t.schedule_review(v,target,correct,self.today);r.answer(v,target,correct)
+                recent.append((v.id,target))
+            self.assertEqual(r.goal,5);self.assertEqual(len(recent),5)
+        self.assertEqual(t.learning["reviews"][words[1].id+"|fr_ja"]["due"],"2026-12-23")
+
+    def test_vocabulary_randomizes_nearby_priorities(self):
+        import random
+        t=self.trainer;words=self.words[:5]
+        pairs=[(v,"fr_ja") for v in words]
+        for i,v in enumerate(words):
+            t.learning["reviews"][v.id+"|fr_ja"]={"interval":4,"due":"2026-12-22"}
+            t.state["stats"][v.id+"|fr_ja"]={"ok":1,"bad":i,"streak":1}
+        results={adaptive_question(pairs,t.stats,t.learning,[],1,0,self.today,[],random.Random(seed))[0].id for seed in range(20)}
+        self.assertGreater(len(results),1)

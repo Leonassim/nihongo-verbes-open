@@ -13,6 +13,10 @@ La session utilise uniquement les verbes personnels (découverts, ajoutés ou d�
 
 Les intervalles persistants existants sont conservés : échec = échéance aujourd’hui ; réussite à échéance = 1, 2, 4, 8… jusqu’à 90 jours. Une réussite anticipée ne décale pas l’échéance. Aucun historique n’est réinitialisé.
 
+## Vocabulaire
+
+Dans Vocabulaire → Réviser, les durées Courte, Moyenne et Optimale appliquent la même politique aux traductions FR→JP, JP→FR ou aux deux sens. Les échéances sont séparées par sens ; les verbes découverts ou confirmés sont inclus par défaut, jamais les verbes inconnus du catalogue. Le tirage mélange les priorités proches au lieu de suivre un ordre fixe. Les longueurs numériques et Tous restent des séries manuelles.
+
 ## Durées conseillées
 
 | Durée | Nombre indicatif | Rôle |

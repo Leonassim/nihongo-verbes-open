@@ -181,6 +181,21 @@ try{
  await displayPage.evaluate(()=>{const key="nihongo-open:/",d=JSON.parse(localStorage.getItem(key));d.events.push({id:"example-vocab",verb:"taberu",form:"fr_ja",ok:1,bad:0,streak:1,rev:0,at:Date.now(),kind:"answer"});localStorage.setItem(key,JSON.stringify(d))});
  await displayPage.reload();await displayPage.locator("#learning-setup").click();await displayPage.locator("#review-direction").selectOption("ja_fr");await displayPage.locator("#learning-start-review").click();
  assert.equal(await displayPage.locator("#gloss").textContent(),"");
+ assert.equal(await displayPage.locator("#review-length").inputValue(),"medium");
+ for(const direction of ["JP → FR","FR → JP"]){
+  assert.match(await displayPage.locator("#source").textContent(),new RegExp(direction));
+  assert.match(await displayPage.locator("#counter").textContent(),/1 \/ 1/);
+  await displayPage.locator("#skip").click();await displayPage.locator("#submit").click();
+  assert.match(await displayPage.locator("#counter").textContent(),/2 \/ 2/);
+  assert.match(await displayPage.locator("#source").textContent(),new RegExp(direction));
+  await displayPage.locator("#skip").click();await displayPage.locator("#submit").click();
+  assert.match(await displayPage.locator("#word").textContent(),/Série terminée/);
+  await displayPage.locator("#again").click();
+  if(direction==="JP → FR"){
+   await displayPage.locator("#review-direction").selectOption("fr_ja");
+   await displayPage.locator("#learning-start-review").click();
+  }
+ }
  await displayContext.close();
  // Daily discovery stops at the configured quota; free discovery adds exactly the selected number.
  const dailyContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});

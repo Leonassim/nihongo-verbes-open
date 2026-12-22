@@ -75,3 +75,32 @@ test("all wrong is finite, and accepting a synonym cancels the extra question",a
  const single=new ErrorReplay(1);single.answer(pairs[0].v,"te",false);assert.equal(single.goal,2);
  single.accept(pairs[0].v,"te");assert.equal(single.goal,1);
 });
+
+test("vocabulary sessions respect personal deck, direction, mastery and independent due dates",async()=>{
+ const {ErrorReplay}=await import("../docs/adaptive.mjs");
+ const {vocabularyQuestions}=await import("../docs/learning.mjs");
+ const learning=newLearning(),words=CATALOGUE.slice(0,16),stats={};
+ for(const v of words)learning.introduced[v.id]=today;
+ learning.program={preset:"all",forms:["fr_ja","ja_fr","te"]};
+ learning.mastery[words[0].id+"|fr_ja"]=true;
+ const now=new Date(2026,11,22,12);schedule(learning,words[1],"fr_ja",true,now);
+ for(const [direction,expected] of [["fr_ja",14],["ja_fr",16]]){
+  const pairs=vocabularyQuestions(learning,CATALOGUE,stats,direction,"learned",null,today);
+  assert.equal(sessionOptions(pairs,stats,learning,today).pending,expected);
+  const r=new ErrorReplay(4),recent=[];
+  for(let n=0;n<9;n++){
+   const p=r.choose(pairs,stats,learning,recent,0,today);if(!p)break;
+   assert.equal(p.t,direction);assert.ok(words.includes(p.v));
+   if(direction==="fr_ja")assert.ok(!words.slice(0,2).includes(p.v));
+   const correct=!!r.first.size;schedule(learning,p.v,p.t,correct,now);r.answer(p.v,p.t,correct);recent.push({id:p.v.id,t:p.t});
+  }
+  assert.equal(r.goal,5);assert.equal(recent.length,5);
+ }
+ assert.equal(learning.reviews[words[1].id+"|fr_ja"].due,"2026-12-23");
+});
+test("vocabulary samples nearby priorities, rather than always picking the same score",()=>{
+ const learning=newLearning(),pairs=CATALOGUE.slice(0,5).map(v=>({v,t:"fr_ja"})),stats={};
+ for(const [i,p] of pairs.entries()){learning.reviews[p.v.id+"|fr_ja"]={interval:4,due:today};stats[p.v.id+"|fr_ja"]={ok:1,bad:i,streak:1}}
+ const pick=rng=>adaptiveQuestion(pairs,stats,learning,[],1,0,today,[],rng).v.id;
+ assert.notEqual(pick(()=>0),pick(()=>.999));
+});

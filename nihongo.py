@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.12.0-open-beta"
+APP_VERSION = "5.13.0-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -1682,9 +1682,10 @@ def main():
         body_window=canvas.create_window((0,0),window=body,anchor="nw")
         body.bind("<Configure>",lambda e:canvas.configure(scrollregion=canvas.bbox("all")))
         canvas.bind("<Configure>",lambda e:canvas.itemconfigure(body_window,width=e.width))
-        scopes={"Confirmés":"confirmed","Découverts / confirmés":"learned","À échéance":"due","Tous les verbes":"all"}
-        scope=tk.StringVar(value="Confirmés")
-        series_length=tk.StringVar(value="20")
+        scopes={"Confirmés":"confirmed","Découverts / confirmés":"learned","À échéance":"due","Tous les verbes appris":"all"}
+        scope=tk.StringVar(value="Découverts / confirmés")
+        series_length=tk.StringVar(value="Moyenne")
+        vocab_durations={"Courte":"short","Moyenne":"medium","Optimale":"optimal"}
         directions={"Français → japonais":"fr_ja","Japonais → français":"ja_fr","Les deux sens":"both"}
         direction=tk.StringVar(value="Français → japonais")
         limit=tk.StringVar(value=str(trainer.learning["limit"]))
@@ -1811,26 +1812,28 @@ def main():
             fields=frame(inner,WHITE); fields.pack(fill="x")
             fields.columnconfigure(1,weight=1)
             for row,(name,var,values) in enumerate((("Sens",direction,list(directions)),("Verbes",scope,list(scopes)),
-                                                   ("Questions",series_length,["10","20","50","Tous"]))):
+                                                   ("Questions",series_length,[*vocab_durations,"10","20","50","Tous"]))):
                 label(fields,name,size=11,bold=True,bg=WHITE).grid(row=row,column=0,sticky="w",padx=(0,14),pady=5)
                 control=combo(fields,var,values,22); control.grid(row=row,column=1,sticky="ew",pady=5)
                 if row==0: direction_control=control
                 if row==1: selector=control
-            def update_direction(_event=None):
-                direction_icon.configure(text={"fr_ja":"A → あ","ja_fr":"あ → A","both":"A ↔ あ"}[directions[direction.get()]])
-            direction_control.bind("<<ComboboxSelected>>",update_direction)
-            update_direction()
+                if row==2: length_control=control
             scope_info=note(inner,""); scope_info.pack(fill="x",pady=8)
-            def update_scope(_event=None):
-                key=scopes[scope.get()]
-                confirmed=sum(trainer.vocabulary_confirmed(v) for v in trainer.verbs.values())
-                learned=sum(trainer.vocabulary_learned(v) for v in trainer.verbs.values())
-                scope_info.configure(text={"confirmed":f"{confirmed} verbes avec au moins une traduction réussie.",
-                      "learned":f"{learned} verbes découverts ou confirmés.",
-                      "due":"Verbes appris à réviser maintenant.",
-                      "all":f"{len(trainer.verbs)} verbes, y compris les inconnus."}[key])
-            selector.bind("<<ComboboxSelected>>",update_scope); update_scope()
-            primary_action(inner,"Lancer la révision",lambda:review_vocabulary(directions[direction.get()]))
+            launch=primary_action(inner,"Lancer la révision",lambda:review_vocabulary(directions[direction.get()]))
+            def update_setup(_event=None):
+                target=directions[direction.get()]
+                direction_icon.configure(text={"fr_ja":"A → あ","ja_fr":"あ → A","both":"A ↔ あ"}[target])
+                pairs=trainer.vocabulary_session(target,scopes[scope.get()],None)
+                plan=session_options(pairs,trainer.stats,trainer.learning)
+                duration=vocab_durations.get(series_length.get())
+                if duration:
+                    scope_info.configure(text=f"{plan['due']} rappels à échéance · {plan['new']} non testés\nCourte : {plan['short']} · Moyenne : {plan['medium']} · Optimale : {plan['optimal']}\nRappels supplémentaires en cas d’erreur.")
+                else:
+                    scope_info.configure(text=f"{len(pairs)} questions disponibles · Révision manuelle.")
+                launch.configure(state="normal" if (plan["pending"] if duration else pairs) else "disabled")
+            for control in (direction_control,selector,length_control):
+                control.bind("<<ComboboxSelected>>",update_setup)
+            update_setup()
             secondary=frame(body); secondary.pack(fill="x",pady=10)
             button(secondary,"Verbes du jour",review_today).pack(side="left",padx=(0,6))
             if trainer.previous_discovery()[1]: button(secondary,"Dernière découverte",review_previous).pack(side="left",padx=(0,6))
@@ -2043,6 +2046,13 @@ def main():
         def show_review(queue=None,session=None):
             if queue is None: queue=trainer.due_reviews()
             if session is None: session={"target":None,"total":len(queue),"correct":0}
+            replay=session.get("replay")
+            if replay:
+                pairs=trainer.vocabulary_session(session["target"],session["scope"],None)
+                choice=replay.choose(pairs,trainer.stats,trainer.learning,session["recent"],session["gap"])
+                done=len(replay.first)+len(replay.replayed)
+                session["total"]=replay.goal if choice else done
+                queue=[choice] if choice else []
             before=len(queue);ids={v.id for v in trainer.program_verbs()};queue=[(v,t) for v,t in queue if v.id in ids and trainer.enabled(v,t)];session["total"]-=before-len(queue)
             heading="Vocabulaire" if session["target"] else "Révision"
             if not queue:
@@ -2067,8 +2077,15 @@ def main():
                 layout_done()
                 return
             v,target=queue[0]
-            card=study_card(heading,QUESTION_LABELS[target],session["total"]-len(queue),session["total"])
-            label(card,f"Question {session['total']-len(queue)+1} / {session['total']}",bg=WHITE,size=10,color=MUTED).pack(anchor="w")
+            done=len(replay.first)+len(replay.replayed) if replay else session["total"]-len(queue)
+            card=study_card(heading,QUESTION_LABELS[target],done,session["total"])
+            counter_label=label(card,"",bg=WHITE,size=10,color=MUTED)
+            counter_label.pack(anchor="w")
+            def update_counter():
+                extra=f" (+{replay.extra} rappel{'s' if replay.extra>1 else ''})" if replay and replay.extra else ""
+                counter_label.configure(text=f"Question {done+1} / {session['total']}{extra}")
+            update_counter()
+            if replay:session["recent"]=(session["recent"]+[(v.id,target)])[-5:]
             prompt=french_title(v.francais) if target=="fr_ja" else ui_parts(v,"dict",question_script.get())[0]
             reviewed=False
             can_hover=lambda:active=="learning" and reviewed
@@ -2104,7 +2121,11 @@ def main():
             def declare_review(targets):
                 if reviewed:return
                 trainer.declare([v],targets);root.after(100,start_cloud)
-                session["total"]-=1;show_review(queue[1:],session)
+                if replay:
+                    if (v.id,target) in replay.first:replay.accept(v,target)
+                    else:replay.base=max(len(replay.first),replay.base-1)
+                else:session["total"]-=1
+                show_review(queue[1:],session)
             def verify(skip=False):
                 nonlocal reviewed
                 if reviewed: return
@@ -2113,6 +2134,8 @@ def main():
                 correct=not skip and answer_matches(answer.get(),v,target,answer_script.get())
                 previous_streak=trainer.stats(v,target)["streak"]
                 trainer.record(v,target,correct)
+                if replay:
+                    replay.answer(v,target,correct);session["total"]=replay.goal;update_counter()
                 reviewed=True
                 mastery_row.pack_forget()
                 session["correct"]+=int(correct)
@@ -2122,6 +2145,8 @@ def main():
                     def accept_answer():
                         if trainer.accept_last_synonym(v,target,previous_streak):
                             session["correct"]+=1
+                            if replay:
+                                replay.accept(v,target);session["total"]=replay.goal;update_counter()
                             correction("Réponse validée ! · ")
                             accept_control.destroy()
                             next_button.focus_set()
@@ -2182,6 +2207,14 @@ def main():
         def review_vocabulary(target):
             nonlocal daily
             daily=False
+            duration=vocab_durations.get(series_length.get())
+            if duration:
+                selected_scope=scopes[scope.get()]
+                pairs=trainer.vocabulary_session(target,selected_scope,None)
+                plan=session_options(pairs,trainer.stats,trainer.learning)
+                show_review([],{"target":target,"total":plan[duration],"correct":0,"scope":selected_scope,
+                                "replay":ErrorReplay(plan[duration]),"recent":[],"gap":study_gap(trainer.learning)})
+                return
             count=None if series_length.get()=="Tous" else int(series_length.get())
             queue=trainer.vocabulary_session(target,scopes[scope.get()],count)
             if not queue:

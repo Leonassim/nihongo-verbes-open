@@ -48,11 +48,32 @@ def session_options(pairs,stats,learning,today=None):
                 medium=min(pending,48,max(24,ceil(due*.35)+min(12,recent))),
                 optimal=min(pending,90,max(40,due+min(12,new))))
 
-def adaptive_question(pairs,stats,learning,recent,step,gap,today=None,asked=None,rng=None):
+def vocabulary_session_options(pairs,stats,learning,today=None,allow_early=True):
+    plan=session_options(pairs,stats,learning,today)
+    # Maintain a useful practice length even when the dated workload is small.
+    # Strict "due" scope deliberately does not pull in future reviews.
+    if allow_early:
+        for key,minimum in (("short",12),("medium",24),("optimal",40)):
+            plan[key]=min(len(pairs),max(plan[key],minimum))
+    return plan
+
+
+def adaptive_question(pairs,stats,learning,recent,step,gap,today=None,asked=None,rng=None,allow_early=False):
     today=today or date.today()
     previously=set(asked if asked is not None else recent)
     rows=[pair_info(p,stats,learning,today) for p in pairs if (p[0].id,p[1]) not in previously]
-    rows=[r for r in rows if r["active"]]
+    active=[r for r in rows if r["active"]]
+    if not active and allow_early and rows:
+        # Early maintenance: favor the nearest recalls and weaker memories,
+        # with variety among similarly ranked questions.
+        fresh=[r for r in rows if r["pair"][0].id not in {key for key,_ in recent[-2:]}]
+        def early_score(r):
+            x=r["x"]
+            return r["days"]/max(1,r["interval"])+min(8,x["bad"])/(1+x["streak"])
+        choices=fresh or rows
+        best=max(map(early_score,choices))
+        return (rng or random).choice([r["pair"] for r in choices if early_score(r)>=best-1.5])
+    rows=active
     if not rows:return None
     # Prefer spacing between different skills of the same verb, without excluding
     # the last remaining urgent items on small decks.
@@ -95,12 +116,13 @@ class ErrorReplay:
 
     The session is transient: only the real answers affect persistent scheduling.
     """
-    def __init__(self, base, rng=None):
+    def __init__(self, base, rng=None, allow_early=False):
         self.base=base
         self.first=set()
         self.pending={}
         self.replayed=set()
         self.rng=rng or random
+        self.allow_early=allow_early
 
     @property
     def extra(self):
@@ -136,7 +158,7 @@ class ErrorReplay:
             fresh=[key for key in ready if key[0] not in {v for v,_ in recent[-2:]}]
             return eligible[self.rng.choice(fresh or ready)]
         if len(self.first)<self.base:
-            candidate=adaptive_question(pairs,stats,learning,recent,len(self.first),gap,today,asked=self.first,rng=self.rng)
+            candidate=adaptive_question(pairs,stats,learning,recent,len(self.first),gap,today,asked=self.first,rng=self.rng,allow_early=self.allow_early)
             if candidate:return candidate
         # At the end (or a tiny deck), there are no more independent questions to
         # insert. Drain even late errors rather than losing their promised replay.

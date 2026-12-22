@@ -19,9 +19,21 @@ export function sessionOptions(pairs,stats,learning,today=localDay()){
  const rows=pairs.map(p=>info(p,stats,learning,today)),due=rows.filter(r=>r.due).length,novel=rows.filter(r=>r.novel).length,recent=rows.filter(r=>r.recent&&r.active).length,pending=due+novel;
  return {due,new:novel,recent,pending,short:Math.min(pending,24,Math.max(12,Math.ceil(due*.12)+Math.min(6,recent))),medium:Math.min(pending,48,Math.max(24,Math.ceil(due*.35)+Math.min(12,recent))),optimal:Math.min(pending,90,Math.max(40,due+Math.min(12,novel)))};
 }
-export function adaptiveQuestion(pairs,stats,learning,recent,step,gap,today=localDay(),asked=null,rng=Math.random){
+export function vocabularySessionOptions(pairs,stats,learning,today=localDay(),allowEarly=true){
+ const plan=sessionOptions(pairs,stats,learning,today);
+ if(allowEarly)for(const [k,n] of [["short",12],["medium",24],["optimal",40]])plan[k]=Math.min(pairs.length,Math.max(plan[k],n));
+ return plan;
+}
+export function adaptiveQuestion(pairs,stats,learning,recent,step,gap,today=localDay(),asked=null,rng=Math.random,allowEarly=false){
  const previously=new Set((asked??recent).map(r=>r.id+"|"+r.t));
- const rows=pairs.filter(p=>!previously.has(key(p))).map(p=>info(p,stats,learning,today)).filter(r=>r.active);
+ const all=pairs.filter(p=>!previously.has(key(p))).map(p=>info(p,stats,learning,today));
+ const rows=all.filter(r=>r.active);
+ if(!rows.length&&allowEarly&&all.length){
+  const lastIds=new Set(recent.slice(-2).map(r=>r.id)),fresh=all.filter(r=>!lastIds.has(r.p.v.id)),choices=fresh.length?fresh:all;
+  const score=r=>r.days/Math.max(1,r.interval)+Math.min(8,r.x.bad)/(1+r.x.streak);
+  const best=Math.max(...choices.map(score)),top=choices.filter(r=>score(r)>=best-1.5);
+  return top[Math.floor(rng()*top.length)].p;
+ }
  if(!rows.length)return null;
  const lastIds=new Set(recent.slice(-2).map(r=>r.id));
  const due=rows.filter(r=>r.due),oldDue=due.filter(r=>!r.recent),novel=rows.filter(r=>r.novel),young=rows.filter(r=>r.recent&&RECENT.includes(r.p.t)),weak=due.filter(r=>r.x.bad&&r.x.streak<3),vocab=rows.filter(r=>VOCAB.includes(r.p.t));
@@ -40,7 +52,7 @@ export function adaptiveQuestion(pairs,stats,learning,recent,step,gap,today=loca
 
 // First-pass workload plus one extra recall per initially missed skill.
 export class ErrorReplay{
- constructor(base,rng=Math.random){this.base=base;this.rng=rng;this.first=new Set();this.pending=new Map();this.replayed=new Set()}
+ constructor(base,rng=Math.random,allowEarly=false){this.base=base;this.rng=rng;this.allowEarly=allowEarly;this.first=new Set();this.pending=new Map();this.replayed=new Set()}
  get extra(){return this.pending.size+this.replayed.size}
  get goal(){return this.base+this.extra}
  answer(v,t,correct){
@@ -60,7 +72,7 @@ export class ErrorReplay{
   }
   if(this.first.size<this.base){
    const asked=[...this.first].map(k=>{const p=eligible.get(k);return p?{id:p.v.id,t:p.t}:null}).filter(Boolean);
-   const candidate=adaptiveQuestion(pairs,stats,learning,recent,this.first.size,gap,today,asked,this.rng);
+   const candidate=adaptiveQuestion(pairs,stats,learning,recent,this.first.size,gap,today,asked,this.rng,this.allowEarly);
    if(candidate)return candidate;
   }
   if(this.pending.size){

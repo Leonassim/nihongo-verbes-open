@@ -14,7 +14,7 @@ import {renderKanji,closeKanji} from "./kanji.mjs";
 import {display,matchesWriting,hiragana,verbSearchRank} from "./writing.mjs";
 import {newLearning,localDay,personalVerbs,addCatalogue,masteryStates,editMastery,discoveries,introduce,todayVerbs,seen,vocabularyConfirmed,vocabularyLearned,vocabularyQuestions,reviewQuestions,dueQuestions,schedule,captureLearning,mergeLearning,pendingLearning} from "./learning.mjs";
 import {DISCOVERY} from "./discovery-data.mjs";
-import {studyGap,sessionOptions,ErrorReplay} from "./adaptive.mjs";
+import {studyGap,sessionOptions,vocabularySessionOptions,ErrorReplay} from "./adaptive.mjs";
 const $=id=>document.getElementById(id);
 const KEY="nihongo-open:"+new URL("./",location.href).pathname;
 let config="";try{config=localStorage.getItem(KEY+":connection")||""}catch{}
@@ -176,18 +176,18 @@ function openDiscovery(extra=null){
 function startResume(){const q=dailyQueue();if(!q.length){openDiscovery();return}startReview(q,false,true)}
 function startPrevious(){const q=recallQuestions(lastDiscovery(data.learning,data.verbs).verbs);if(q.length)startReview(q)}
 function vocabPairs(direction,scope,st=stats()){return vocabularyQuestions(data.learning,programPool(),st,direction,scope,null)}
-function vocabPlan(direction,scope){const st=stats();return sessionOptions(vocabPairs(direction,scope,st),st,data.learning)}
+function vocabPlan(direction,scope){const st=stats();return vocabularySessionOptions(vocabPairs(direction,scope,st),st,data.learning,localDay(),scope!=="due")}
 function updateReviewSetup(){
  const dir=$("review-direction").value,scope=$("review-scope").value,length=$("review-length").value;
  $("direction-symbol").textContent={fr_ja:"A → あ",ja_fr:"あ → A",both:"A ↔ あ"}[dir];
- const st=stats(),pairs=vocabPairs(dir,scope,st),plan=sessionOptions(pairs,st,data.learning),smart=Object.hasOwn(durationLabels,length);
+ const st=stats(),pairs=vocabPairs(dir,scope,st),plan=vocabularySessionOptions(pairs,st,data.learning,localDay(),scope!=="due"),smart=Object.hasOwn(durationLabels,length);
  for(const option of $("review-length").options)if(Object.hasOwn(durationLabels,option.value))option.textContent=durationLabels[option.value]+" · "+plan[option.value]+" questions";
- $("review-scope-info").textContent=smart?plan.due+" rappels à échéance · "+plan.new+" non testés · rappels en plus si erreur":pairs.length+" questions disponibles · Révision manuelle.";
- $("learning-start-review").disabled=smart?!plan.pending:!pairs.length;$("learning-today").disabled=!todayVerbs(data.learning,data.verbs).length;
+ $("review-scope-info").textContent=smart?(!pairs.length?(scope==="due"?"À jour ! Choisis Découverts / confirmés pour continuer.":"Aucun verbe disponible. Vérifie la sélection et les sens activés dans ton programme."):plan.due+" rappels à échéance · "+plan.new+" non testés"+(plan[length]>plan.pending?" · Complément de consolidation":"")+" · rappels en plus si erreur"):pairs.length+" questions disponibles · Révision manuelle.";
+ $("learning-start-review").disabled=smart?!plan[length]:!pairs.length;$("learning-today").disabled=!todayVerbs(data.learning,data.verbs).length;
 }
 function startVocabOptimized(direction,scope,duration){
  const plan=vocabPlan(direction,scope);
- session={vocab:{direction,scope},forms:CORE,rate:0,length:String(plan[duration]),mode:"dict",deck:"all",errors:false,optimized:true,gap:studyGap(data.learning),asked:[],replay:new ErrorReplay(plan[duration])};
+ session={vocab:{direction,scope},forms:CORE,rate:0,length:String(plan[duration]),mode:"dict",deck:"all",errors:false,optimized:true,gap:studyGap(data.learning),asked:[],replay:new ErrorReplay(plan[duration],Math.random,scope!=="due")};
  total=hits=0;recent=[];due=[];started=true;showLearning("exercise");next();
 }
 function updatePreferences(){const prior=$("discovery-priority"),saved=prior.value;prior.replaceChildren();const placeholder=make("option","Choisir un verbe");placeholder.value="";prior.append(placeholder);const st=stats();for(const v of data.verbs.filter(v=>!vocabularyLearned(data.learning,st,v)&&!data.learning.priority.includes(v.id)).sort((a,b)=>a.romaji.localeCompare(b.romaji))){const option=make("option",`${titleCase(v.romaji)} · ${titleCase(v.francais)}`);option.value=v.id;prior.append(option)}prior.value=[...prior.options].some(o=>o.value===saved)?saved:"";$("discovery-limit").value=String(data.learning.limit);$("prioritize").disabled=!prior.value;}

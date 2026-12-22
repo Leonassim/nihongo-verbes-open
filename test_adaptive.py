@@ -153,3 +153,33 @@ class AdaptiveTests(unittest.TestCase):
             t.state["stats"][v.id+"|fr_ja"]={"ok":1,"bad":i,"streak":1}
         results={adaptive_question(pairs,t.stats,t.learning,[],1,0,self.today,[],random.Random(seed))[0].id for seed in range(20)}
         self.assertGreater(len(results),1)
+
+    def test_vocabulary_maintenance_when_all_up_to_date(self):
+        from adaptive import ErrorReplay, vocabulary_session_options
+        t=self.trainer;words=self.words[:45];target="fr_ja"
+        t.learning["introduced"]={v.id:self.today.isoformat() for v in words}
+        for v in words:t.schedule_review(v,target,True,self.today)
+        pairs=t.vocabulary_session(target,"learned",None,self.today)
+        plan=vocabulary_session_options(pairs,t.stats,t.learning,self.today)
+        self.assertEqual((plan["pending"],plan["short"],plan["medium"],plan["optimal"]),(0,12,24,40))
+        self.assertEqual(vocabulary_session_options(pairs,t.stats,t.learning,self.today,False)["short"],0)
+        self.assertEqual(vocabulary_session_options([],t.stats,t.learning,self.today)["medium"],0)
+        replay=ErrorReplay(plan["short"],allow_early=True);recent=[]
+        first=None
+        for i in range(14):
+            q=replay.choose(pairs,t.stats,t.learning,recent,0,self.today)
+            if not q:break
+            v,target=q
+            if i==0:first=v
+            correct=i!=0
+            old=t.learning["reviews"][v.id+"|"+target]["due"]
+            t.schedule_review(v,target,correct,self.today)
+            if correct and v!=first:self.assertEqual(t.learning["reviews"][v.id+"|"+target]["due"],old)
+            replay.answer(v,target,correct);recent.append((v.id,target))
+        self.assertEqual(len(recent),13)
+        self.assertEqual(len(set(recent)),12)
+        self.assertEqual(replay.replayed,{(first.id,"fr_ja")})
+        # Due questions precede early maintenance.
+        t.schedule_review(words[0],"fr_ja",False,self.today)
+        r=ErrorReplay(12,allow_early=True)
+        self.assertEqual(r.choose(pairs,t.stats,t.learning,[],0,self.today),(words[0],"fr_ja"))

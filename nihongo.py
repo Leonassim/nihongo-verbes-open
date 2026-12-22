@@ -23,7 +23,7 @@ import retention
 import guided
 import program
 import insights
-from adaptive import adaptive_question, study_gap, session_options, ErrorReplay
+from adaptive import adaptive_question, study_gap, session_options, vocabulary_session_options, ErrorReplay
 from datetime import date, timedelta, datetime
 from pathlib import Path
 from dataclasses import dataclass, asdict
@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.13.0-open-beta"
+APP_VERSION = "5.13.1-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -1824,13 +1824,16 @@ def main():
                 target=directions[direction.get()]
                 direction_icon.configure(text={"fr_ja":"A → あ","ja_fr":"あ → A","both":"A ↔ あ"}[target])
                 pairs=trainer.vocabulary_session(target,scopes[scope.get()],None)
-                plan=session_options(pairs,trainer.stats,trainer.learning)
+                plan=vocabulary_session_options(pairs,trainer.stats,trainer.learning,allow_early=scopes[scope.get()]!="due")
                 duration=vocab_durations.get(series_length.get())
                 if duration:
-                    scope_info.configure(text=f"{plan['due']} rappels à échéance · {plan['new']} non testés\nCourte : {plan['short']} · Moyenne : {plan['medium']} · Optimale : {plan['optimal']}\nRappels supplémentaires en cas d’erreur.")
+                    info=f"{plan['due']} rappels à échéance · {plan['new']} non testés"
+                    if not pairs:info="À jour ! Choisis Découverts / confirmés pour continuer." if scopes[scope.get()]=="due" else "Aucun verbe disponible. Vérifie la sélection et les sens activés dans ton programme."
+                    elif plan[duration]>plan["pending"]:info+=" · Complément de consolidation"
+                    scope_info.configure(text=info+f"\nCourte : {plan['short']} · Moyenne : {plan['medium']} · Optimale : {plan['optimal']}\nRappels supplémentaires en cas d’erreur.")
                 else:
                     scope_info.configure(text=f"{len(pairs)} questions disponibles · Révision manuelle.")
-                launch.configure(state="normal" if (plan["pending"] if duration else pairs) else "disabled")
+                launch.configure(state="normal" if (plan[duration] if duration else pairs) else "disabled")
             for control in (direction_control,selector,length_control):
                 control.bind("<<ComboboxSelected>>",update_setup)
             update_setup()
@@ -2211,9 +2214,9 @@ def main():
             if duration:
                 selected_scope=scopes[scope.get()]
                 pairs=trainer.vocabulary_session(target,selected_scope,None)
-                plan=session_options(pairs,trainer.stats,trainer.learning)
+                plan=vocabulary_session_options(pairs,trainer.stats,trainer.learning,allow_early=selected_scope!="due")
                 show_review([],{"target":target,"total":plan[duration],"correct":0,"scope":selected_scope,
-                                "replay":ErrorReplay(plan[duration]),"recent":[],"gap":study_gap(trainer.learning)})
+                                "replay":ErrorReplay(plan[duration],allow_early=selected_scope!="due"),"recent":[],"gap":study_gap(trainer.learning)})
                 return
             count=None if series_length.get()=="Tous" else int(series_length.get())
             queue=trainer.vocabulary_session(target,scopes[scope.get()],count)

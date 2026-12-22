@@ -104,3 +104,25 @@ test("vocabulary samples nearby priorities, rather than always picking the same 
  const pick=rng=>adaptiveQuestion(pairs,stats,learning,[],1,0,today,[],rng).v.id;
  assert.notEqual(pick(()=>0),pick(()=>.999));
 });
+
+test("vocabulary maintenance remains available with no due questions",async()=>{
+ const {ErrorReplay,vocabularySessionOptions}=await import("../docs/adaptive.mjs");
+ const learning=newLearning(),pairs=CATALOGUE.slice(0,45).map(v=>({v,t:"fr_ja"})),stats={},now=new Date(2026,11,22,12);
+ for(const p of pairs)schedule(learning,p.v,p.t,true,now);
+ const plan=vocabularySessionOptions(pairs,stats,learning,today);
+ assert.deepEqual([plan.pending,plan.short,plan.medium,plan.optimal],[0,12,24,40]);
+ assert.equal(vocabularySessionOptions(pairs,stats,learning,today,false).short,0);
+ assert.equal(vocabularySessionOptions([],stats,learning,today).medium,0);
+ const r=new ErrorReplay(plan.short,Math.random,true),recent=[];let first;
+ for(let i=0;i<14;i++){
+  const p=r.choose(pairs,stats,learning,recent,0,today);if(!p)break;
+  if(!i)first=p.v;
+  const prev=learning.reviews[p.v.id+"|"+p.t].due,correct=i!==0;
+  schedule(learning,p.v,p.t,correct,now);
+  if(correct&&p.v!==first)assert.equal(learning.reviews[p.v.id+"|"+p.t].due,prev);
+  r.answer(p.v,p.t,correct);recent.push({id:p.v.id,t:p.t});
+ }
+ assert.equal(recent.length,13);assert.equal(r.first.size,12);assert.deepEqual([...r.replayed],[first.id+"|fr_ja"]);
+ schedule(learning,pairs[0].v,"fr_ja",false,now);
+ assert.equal(new ErrorReplay(12,Math.random,true).choose(pairs,stats,learning,[],0,today).v,pairs[0].v);
+});

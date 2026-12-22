@@ -196,6 +196,19 @@ try{
    await displayPage.locator("#learning-start-review").click();
   }
  }
+ // Even when both translation directions are already up to date, consolidation is available.
+ await displayPage.evaluate(()=>{
+  const key="nihongo-open:/",d=JSON.parse(localStorage.getItem(key));
+  for(const t of ["fr_ja","ja_fr"])d.learning.reviews["taberu|"+t]={interval:8,due:"2099-01-01",last:"2026-12-22"};
+  localStorage.setItem(key,JSON.stringify(d));
+ });
+ await displayPage.reload();await displayPage.locator("#learning-setup").click();
+ assert.match(await displayPage.locator("#review-scope-info").textContent(),/0 rappels à échéance.*Complément de consolidation/);
+ assert.equal(await displayPage.locator("#learning-start-review").isEnabled(),true);
+ await displayPage.locator("#learning-start-review").click();
+ assert.match(await displayPage.locator("#counter").textContent(),/1 \/ 1/);
+ await displayPage.locator("#skip").click();await displayPage.locator("#submit").click();
+ assert.match(await displayPage.locator("#counter").textContent(),/2 \/ 2/);
  await displayContext.close();
  // Daily discovery stops at the configured quota; free discovery adds exactly the selected number.
  const dailyContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});

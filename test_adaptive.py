@@ -183,3 +183,18 @@ class AdaptiveTests(unittest.TestCase):
         t.schedule_review(words[0],"fr_ja",False,self.today)
         r=ErrorReplay(12,allow_early=True)
         self.assertEqual(r.choose(pairs,t.stats,t.learning,[],0,self.today),(words[0],"fr_ja"))
+
+    def test_personal_vocabulary_includes_conjugation_history_but_not_catalogue(self):
+        from adaptive import vocabulary_session_options
+        t=self.trainer;v,w=self.words[:2]
+        t.record(v,"te",True)
+        t.record(w,"ja_fr",False)
+        for direction in ("fr_ja","ja_fr"):
+            pairs=t.vocabulary_session(direction,"personal",None)
+            self.assertEqual({(x.id,k) for x,k in pairs},{(v.id,direction),(w.id,direction)})
+            self.assertEqual(vocabulary_session_options(pairs,t.stats,t.learning)["short"],2)
+        self.assertEqual(t.vocabulary_session("fr_ja","learned",None),[])
+        t.learning["program"]={"preset":"all","levels":[],"forms":["ja_fr"]}
+        self.assertEqual(t.vocabulary_session("fr_ja","personal",None),[])
+        t.declare([v],["ja_fr"])
+        self.assertEqual(t.vocabulary_session("ja_fr","personal",None),[(w,"ja_fr")])

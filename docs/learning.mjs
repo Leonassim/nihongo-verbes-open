@@ -53,13 +53,14 @@ export function introduce(learning,v,day=localDay()){
 }
 export const reviewQuestions=verbs=>["ja_fr","fr_ja","te"].flatMap(t=>verbs.map(v=>({v,t,s:t==="fr_ja"?"fr":"dict"})));
 export const dueQuestions=(learning,verbs,stats,day=localDay())=>reviewQuestions(verbs.filter(v=>vocabularyLearned(learning,stats,v))).filter(({v,t})=>enabled(learning,v,t)).filter(({v,t})=>(learning.reviews[v.id+"|"+t]?.due||"")<=day);
-export function vocabularyQuestions(learning,verbs,stats,direction,scope="confirmed",limit=20,day=localDay(),rng=Math.random){
+export function vocabularyQuestions(learning,verbs,stats,direction,scope="confirmed",limit=20,day=localDay(),rng=Math.random,customIds=[]){
  if(!["fr_ja","ja_fr","both"].includes(direction))throw Error("Sens de traduction invalide");
- if(!["confirmed","learned","due","all"].includes(scope))throw Error("Sélection de vocabulaire invalide");
+ if(!["confirmed","learned","due","all","personal"].includes(scope))throw Error("Sélection de vocabulaire invalide");
+ const personal=scope==="personal"?new Set(personalVerbs(learning,stats,verbs,customIds).map(v=>v.id)):null;
  const one=target=>{
   const due=v=>learning.reviews[v.id+"|"+target]?.due||"";
   const counts=v=>stats[v.id+"|"+target]||{ok:0,bad:0,streak:0};
-  const candidates=verbs.filter(v=>(scope==="confirmed"?vocabularyConfirmed(stats,v):vocabularyLearned(learning,stats,v))).filter(v=>enabled(learning,v,target)).filter(v=>scope!=="due"||due(v)<=day);
+  const candidates=verbs.filter(v=>(scope==="personal"?personal.has(v.id):scope==="confirmed"?vocabularyConfirmed(stats,v):vocabularyLearned(learning,stats,v))).filter(v=>enabled(learning,v,target)).filter(v=>scope!=="due"||due(v)<=day);
   for(let i=candidates.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
   candidates.sort((a,b)=>Number(due(a)>day)-Number(due(b)>day)||(due(a)||day).localeCompare(due(b)||day)||counts(a).streak-counts(b).streak||counts(b).bad-counts(a).bad);
   return candidates.map(v=>({v,t:target,s:target==="fr_ja"?"fr":"dict"}));

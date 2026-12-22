@@ -177,9 +177,11 @@ try{
  await displayPage.locator('button[data-view="learning"]').click();
  await displayPage.locator("#learning-setup").click();
  await displayPage.locator("#review-direction").selectOption("ja_fr");
- // Seed a known vocabulary answer so this direction is selectable.
- await displayPage.evaluate(()=>{const key="nihongo-open:/",d=JSON.parse(localStorage.getItem(key));d.events.push({id:"example-vocab",verb:"taberu",form:"fr_ja",ok:1,bad:0,streak:1,rev:0,at:Date.now(),kind:"answer"});localStorage.setItem(key,JSON.stringify(d))});
- await displayPage.reload();await displayPage.locator("#learning-setup").click();await displayPage.locator("#review-direction").selectOption("ja_fr");await displayPage.locator("#learning-start-review").click();
+ // Conjugation-only historical progress must be sufficient for the personal vocabulary deck.
+ assert.equal(await displayPage.locator("#app-version").textContent(),"Version 5.13.2");
+ assert.equal(await displayPage.locator("#review-scope").inputValue(),"personal");
+ assert.equal(await displayPage.locator("#learning-start-review").isEnabled(),true);
+ await displayPage.locator("#learning-start-review").click();
  assert.equal(await displayPage.locator("#gloss").textContent(),"");
  assert.equal(await displayPage.locator("#review-length").inputValue(),"medium");
  for(const direction of ["JP → FR","FR → JP"]){

@@ -126,3 +126,18 @@ test("vocabulary maintenance remains available with no due questions",async()=>{
  schedule(learning,pairs[0].v,"fr_ja",false,now);
  assert.equal(new ErrorReplay(12,Math.random,true).choose(pairs,stats,learning,[],0,today).v,pairs[0].v);
 });
+
+test("personal vocabulary uses conjugation history and failed attempts without adding catalogue words",async()=>{
+ const {vocabularyQuestions}=await import("../docs/learning.mjs");
+ const {vocabularySessionOptions}=await import("../docs/adaptive.mjs");
+ const learning=newLearning(),[v,w]=CATALOGUE,stats={[v.id+"|te"]:{ok:1,bad:0,streak:1},[w.id+"|ja_fr"]:{ok:0,bad:1,streak:0}};
+ for(const t of ["fr_ja","ja_fr"]){
+  const pairs=vocabularyQuestions(learning,CATALOGUE,stats,t,"personal",null,today);
+  assert.deepEqual(pairs.map(p=>p.v.id).sort(),[v.id,w.id].sort());
+  assert.ok(pairs.every(p=>p.t===t));assert.equal(vocabularySessionOptions(pairs,stats,learning,today).short,2);
+ }
+ assert.deepEqual(vocabularyQuestions(learning,CATALOGUE,stats,"fr_ja","learned",null,today),[]);
+ learning.program={preset:"all",forms:["ja_fr"]};learning.mastery[v.id+"|ja_fr"]=true;
+ assert.equal(vocabularyQuestions(learning,CATALOGUE,stats,"fr_ja","personal",null,today).length,0);
+ assert.deepEqual(vocabularyQuestions(learning,CATALOGUE,stats,"ja_fr","personal",null,today).map(p=>p.v.id),[w.id]);
+});

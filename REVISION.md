@@ -15,7 +15,7 @@ Les intervalles persistants existants sont conservés : échec = échéance aujo
 
 ## Vocabulaire
 
-Dans Vocabulaire → Réviser, les durées Courte, Moyenne et Optimale appliquent la même politique aux traductions FR→JP, JP→FR ou aux deux sens. Les échéances sont séparées par sens ; les verbes découverts ou confirmés sont inclus par défaut, jamais les verbes inconnus du catalogue. Le tirage mélange les priorités proches au lieu de suivre un ordre fixe. Si le travail à échéance est inférieur à la durée choisie, la série est complétée par des rappels anticipés de verbes déjà appris (12, 24 ou 40 au minimum si disponibles). Une réussite anticipée ne repousse pas l’échéance. La sélection « À échéance » reste stricte, et les longueurs numériques et Tous restent des séries manuelles.
+Dans Vocabulaire → Réviser, les durées Courte, Moyenne et Optimale appliquent la même politique aux traductions FR→JP, JP→FR ou aux deux sens. Les échéances sont séparées par sens ; la sélection Mes verbes inclut par défaut le jeu personnel (découvertes, ajouts, conjugaisons déjà pratiquées et autres compétences déclarées ou testées), jamais les verbes inconnus du catalogue. Le tirage mélange les priorités proches au lieu de suivre un ordre fixe. Si le travail à échéance est inférieur à la durée choisie, la série est complétée par des rappels anticipés de verbes déjà appris (12, 24 ou 40 au minimum si disponibles). Une réussite anticipée ne repousse pas l’échéance. La sélection « À échéance » reste stricte, et les longueurs numériques et Tous restent des séries manuelles.
 
 ## Durées conseillées
 

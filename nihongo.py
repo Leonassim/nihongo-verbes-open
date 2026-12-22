@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.13.1-open-beta"
+APP_VERSION = "5.13.2-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -826,12 +826,13 @@ class Trainer:
         """A single direction of vocabulary practice, independent of conjugation."""
         if target not in VOCAB:
             raise ValueError("Sens de révision du vocabulaire inconnu")
-        if scope not in ("confirmed","learned","seen","due","all"):
+        if scope not in ("confirmed","learned","seen","due","all","personal"):
             raise ValueError("Sélection de vocabulaire inconnue")
         today=(today or date.today()).isoformat()
         # Conjugation attempts, particularly failed ones, are not evidence of vocabulary knowledge.
+        personal_ids={v.id for v in self.personal_verbs()} if scope=="personal" else set()
         candidates=[v for v in self.program_verbs()
-                    if self.enabled(v,target) and ( (scope=="all" and (self.vocabulary_learned(v) or v.id in self.state["custom"])) or (self.vocabulary_confirmed(v) if scope=="confirmed"
+                    if self.enabled(v,target) and ( (scope=="personal" and v.id in personal_ids) or (scope=="all" and (self.vocabulary_learned(v) or v.id in self.state["custom"])) or (self.vocabulary_confirmed(v) if scope=="confirmed"
                                         else self.vocabulary_learned(v)))]
         def due_date(v):
             return self.learning["reviews"].get(v.id+"|"+target,{}).get("due","")
@@ -1682,8 +1683,8 @@ def main():
         body_window=canvas.create_window((0,0),window=body,anchor="nw")
         body.bind("<Configure>",lambda e:canvas.configure(scrollregion=canvas.bbox("all")))
         canvas.bind("<Configure>",lambda e:canvas.itemconfigure(body_window,width=e.width))
-        scopes={"Confirmés":"confirmed","Découverts / confirmés":"learned","À échéance":"due","Tous les verbes appris":"all"}
-        scope=tk.StringVar(value="Découverts / confirmés")
+        scopes={"Mes verbes":"personal","Confirmés":"confirmed","Découverts / confirmés":"learned","À échéance":"due","Tous les verbes appris":"all"}
+        scope=tk.StringVar(value="Mes verbes")
         series_length=tk.StringVar(value="Moyenne")
         vocab_durations={"Courte":"short","Moyenne":"medium","Optimale":"optimal"}
         directions={"Français → japonais":"fr_ja","Japonais → français":"ja_fr","Les deux sens":"both"}
@@ -1820,6 +1821,7 @@ def main():
                 if row==2: length_control=control
             scope_info=note(inner,""); scope_info.pack(fill="x",pady=8)
             launch=primary_action(inner,"Lancer la révision",lambda:review_vocabulary(directions[direction.get()]))
+            edit_program=button(inner,"Modifier mon programme",program_dialog)
             def update_setup(_event=None):
                 target=directions[direction.get()]
                 direction_icon.configure(text={"fr_ja":"A → あ","ja_fr":"あ → A","both":"A ↔ あ"}[target])
@@ -1828,12 +1830,14 @@ def main():
                 duration=vocab_durations.get(series_length.get())
                 if duration:
                     info=f"{plan['due']} rappels à échéance · {plan['new']} non testés"
-                    if not pairs:info="À jour ! Choisis Découverts / confirmés pour continuer." if scopes[scope.get()]=="due" else "Aucun verbe disponible. Vérifie la sélection et les sens activés dans ton programme."
+                    if not pairs:info="À jour ! Choisis Mes verbes pour continuer." if scopes[scope.get()]=="due" else "Aucun verbe disponible. Vérifie la sélection et les sens activés dans ton programme."
                     elif plan[duration]>plan["pending"]:info+=" · Complément de consolidation"
                     scope_info.configure(text=info+f"\nCourte : {plan['short']} · Moyenne : {plan['medium']} · Optimale : {plan['optimal']}\nRappels supplémentaires en cas d’erreur.")
                 else:
                     scope_info.configure(text=f"{len(pairs)} questions disponibles · Révision manuelle.")
                 launch.configure(state="normal" if (plan[duration] if duration else pairs) else "disabled")
+                if not pairs and not edit_program.winfo_manager():edit_program.pack(fill="x",pady=(8,0))
+                elif pairs:edit_program.pack_forget()
             for control in (direction_control,selector,length_control):
                 control.bind("<<ComboboxSelected>>",update_setup)
             update_setup()

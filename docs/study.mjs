@@ -15,6 +15,7 @@ import {display,matchesWriting,hiragana,verbSearchRank} from "./writing.mjs";
 import {newLearning,localDay,personalVerbs,addCatalogue,masteryStates,editMastery,discoveries,introduce,todayVerbs,seen,vocabularyConfirmed,vocabularyLearned,vocabularyQuestions,reviewQuestions,dueQuestions,schedule,captureLearning,mergeLearning,pendingLearning} from "./learning.mjs";
 import {DISCOVERY} from "./discovery-data.mjs";
 import {studyGap,sessionOptions,vocabularySessionOptions,ErrorReplay} from "./adaptive.mjs";
+const APP_VERSION="5.13.2";
 const $=id=>document.getElementById(id);
 const KEY="nihongo-open:"+new URL("./",location.href).pathname;
 let config="";try{config=localStorage.getItem(KEY+":connection")||""}catch{}
@@ -175,14 +176,15 @@ function openDiscovery(extra=null){
 }
 function startResume(){const q=dailyQueue();if(!q.length){openDiscovery();return}startReview(q,false,true)}
 function startPrevious(){const q=recallQuestions(lastDiscovery(data.learning,data.verbs).verbs);if(q.length)startReview(q)}
-function vocabPairs(direction,scope,st=stats()){return vocabularyQuestions(data.learning,programPool(),st,direction,scope,null)}
+function vocabPairs(direction,scope,st=stats()){return vocabularyQuestions(data.learning,programPool(),st,direction,scope,null,localDay(),Math.random,[...data.custom.map(v=>v.id),...(data.personalIds||[])])}
 function vocabPlan(direction,scope){const st=stats();return vocabularySessionOptions(vocabPairs(direction,scope,st),st,data.learning,localDay(),scope!=="due")}
 function updateReviewSetup(){
  const dir=$("review-direction").value,scope=$("review-scope").value,length=$("review-length").value;
  $("direction-symbol").textContent={fr_ja:"A → あ",ja_fr:"あ → A",both:"A ↔ あ"}[dir];
  const st=stats(),pairs=vocabPairs(dir,scope,st),plan=vocabularySessionOptions(pairs,st,data.learning,localDay(),scope!=="due"),smart=Object.hasOwn(durationLabels,length);
  for(const option of $("review-length").options)if(Object.hasOwn(durationLabels,option.value))option.textContent=durationLabels[option.value]+" · "+plan[option.value]+" questions";
- $("review-scope-info").textContent=smart?(!pairs.length?(scope==="due"?"À jour ! Choisis Découverts / confirmés pour continuer.":"Aucun verbe disponible. Vérifie la sélection et les sens activés dans ton programme."):plan.due+" rappels à échéance · "+plan.new+" non testés"+(plan[length]>plan.pending?" · Complément de consolidation":"")+" · rappels en plus si erreur"):pairs.length+" questions disponibles · Révision manuelle.";
+ $("review-scope-info").textContent=smart?(!pairs.length?(scope==="due"?"À jour ! Choisis Mes verbes pour continuer.":"Aucun verbe disponible. Vérifie la sélection et les sens activés dans ton programme."):plan.due+" rappels à échéance · "+plan.new+" non testés"+(plan[length]>plan.pending?" · Complément de consolidation":"")+" · rappels en plus si erreur"):pairs.length+" questions disponibles · Révision manuelle.";
+ $("review-program-open").hidden=!!pairs.length;
  $("learning-start-review").disabled=smart?!plan[length]:!pairs.length;$("learning-today").disabled=!todayVerbs(data.learning,data.verbs).length;
 }
 function startVocabOptimized(direction,scope,duration){
@@ -533,7 +535,29 @@ $("connection-form").onsubmit=e=>{e.preventDefault();pair().catch(err=>connectio
 updateConnectionLinks();renderDevices();
 $("add-verb").onclick=()=>{const dialog=$("detail");$("detail-title").classList.remove("fit-verb");$("detail-title").style.removeProperty("font-size");$("detail-title").textContent="Nouveau verbe";const div=$("detail-content");div.replaceChildren();const form=make("form");for(const [name,title] of [["romaji","Dictionnaire (romaji)"],["japonais","Kanji / kana"],["francais","Signification"]]){const l=make("label",title),i=make("input");i.name=name;i.type="text";i.required=name!=="japonais";l.append(i);form.append(l)}const l=make("label","Groupe"),select=make("select");select.name="groupe";[1,2,3].forEach(g=>{const o=make("option","Groupe "+g);o.value=g;select.append(o)});l.append(select);form.append(l,make("button","Enregistrer"));form.onsubmit=e=>{e.preventDefault();const f=new FormData(form),d=String(f.get("romaji")).trim().toLowerCase();if(!/^[a-z]+(?: [a-z]+)*$/.test(d)){alert("Utilise le romaji.");return}const groupe=Number(f.get("groupe"));if(groupe===3?d!=="kuru"&&!d.endsWith("suru"):groupe===2?!/(iru|eru)$/.test(d):!d.endsWith("u")){alert("Vérifie le groupe.");return}let id=d.replace(/ /g,"_");while(data.verbs.some(v=>v.id===id))id+="_2";const v={id,romaji:d,japonais:f.get("japonais"),francais:f.get("francais"),groupe,lecon:8,essentiel:1};data.verbs.push(v);data.custom.push(v);persist();sync();dialog.close();renderBank()};div.append(form);dialog.showModal()};
 window.addEventListener("online",sync);window.addEventListener("focus",sync);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden && (data.events.length || data.custom.length || data.dirty || pendingLearning(data.learningRecords).length))sync()},15000);setInterval(()=>{if(!document.hidden)sync()},60000);$("login").classList.add("hidden");$("signout").hidden=true;queueMicrotask(()=>{view("learning");sync()});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+$("app-version").textContent="Version "+APP_VERSION;
+if("serviceWorker" in navigator){
+ let registration=null,updateReady=false,hadController=!!navigator.serviceWorker.controller;
+ const updateButton=$("app-update");
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(hadController){updateReady=true;updateButton.textContent="Actualiser";}
+  hadController=true;
+ });
+ navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(r=>{
+  registration=r;updateButton.hidden=false;
+  const check=()=>r.update().catch(()=>{});
+  window.addEventListener("focus",check);check();
+ }).catch(()=>{});
+ updateButton.onclick=async()=>{
+  if(updateReady){location.reload();return}
+  if(!registration)return;
+  updateButton.disabled=true;updateButton.textContent="Vérification…";
+  try{await registration.update();if(!updateReady)updateButton.textContent=registration.installing?"Installation en cours…":"À jour";}
+  catch{updateButton.textContent="Réessayer";}
+  finally{updateButton.disabled=false}
+ };
+}
+$("review-program-open").onclick=()=>$("program-open").click();
 $("detail").addEventListener("close",closeKanji);
 $("smart-duration").value=Object.hasOwn(durationLabels,data.optimizedDuration)?data.optimizedDuration:"medium";$("smart-duration").onchange=()=>{data.optimizedDuration=$("smart-duration").value;persist()};$("smart-start").onclick=newOptimizedSession;$("smart-discover").onclick=()=>{view("learning");withFreshQuota(()=>openDiscovery())};
 $("writing").value=data.writing;
@@ -550,7 +574,7 @@ $("learning-previous-setup").onclick=startPrevious;
 $("learning-today").onclick=()=>{dailyDiscovery=false;startReview(reviewQuestions(todayVerbs(data.learning,data.verbs)))};
 $("learning-review").onclick=()=>{dailyDiscovery=false;startReview(dueQuestions(data.learning,programPool(),stats()))};
 $("review-direction").onchange=updateReviewSetup;$("review-scope").onchange=updateReviewSetup;$("review-length").onchange=updateReviewSetup;
-$("learning-start-review").onclick=()=>{const length=$("review-length").value,dir=$("review-direction").value,scope=$("review-scope").value;if(Object.hasOwn(durationLabels,length))startVocabOptimized(dir,scope,length);else startReview(vocabularyQuestions(data.learning,programPool(),stats(),dir,scope,length==="Tous"?null:Number(length)))};
+$("learning-start-review").onclick=()=>{const length=$("review-length").value,dir=$("review-direction").value,scope=$("review-scope").value;if(Object.hasOwn(durationLabels,length))startVocabOptimized(dir,scope,length);else {const pairs=vocabPairs(dir,scope);startReview(length==="Tous"?pairs:pairs.slice(0,Number(length)))}};
 $("bank-sort").onchange=renderBank;$("bank-order").onclick=()=>{bankReverse=!bankReverse;$("bank-order").textContent=bankReverse?"↓":"↑";renderBank()};
 $("progress-sort").onchange=()=>{verbLimit=12;renderVerbProgress()};$("progress-order").onclick=()=>{progressReverse=!progressReverse;$("progress-order").textContent=progressReverse?"↓":"↑";verbLimit=12;renderVerbProgress()};
 $("again").onclick=()=>session.guided?showLearning("home"):session.resume?withFreshQuota(()=>remainingToday()?openDiscovery():showLearning("home")):session.daily?newOptimizedSession():(session.review||session.vocab)?showLearning("setup"):session.optimized?newOptimizedSession():newSession();

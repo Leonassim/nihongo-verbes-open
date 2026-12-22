@@ -183,6 +183,8 @@ button.kanji-tap{min-height:0;touch-action:manipulation}
 .guided-recall{display:grid;gap:10px;text-align:left;max-width:530px;margin:14px auto 0}.guided-recall input{width:100%;font-size:19px;min-height:48px}.guided-feedback{color:var(--muted);font-size:16px;line-height:1.5;min-height:30px;margin:0}.guided-success{color:#167c66;font-weight:650}.guided-context{background:#edf5f2;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.6}.guided-recall .learning-actions{justify-content:flex-start;flex-wrap:wrap}.guided-recall .learning-actions button{flex:0 1 auto}@media(max-width:520px){.guided-recall .learning-actions button{flex:1 1 auto}}
 
 .memory-tip{margin:12px 0 0;padding:11px 13px;background:#edf5f2;border:1px solid #dce6e2;border-radius:10px;text-align:left;color:#254840;line-height:1.5}.memory-tip strong{display:block;color:#126d65;font-size:14px;margin-bottom:4px}.memory-tip p{margin:0;font-size:14px;overflow-wrap:break-word}.guided-feedback .memory-tip{margin-top:10px}
+.memory-tip p.memory-cue{font-weight:600;margin-bottom:4px}
+.memory-tip p.memory-example{margin-top:6px;color:#126d65;font-weight:600}
 
 /* Guided, optional GitHub association. No credentials are displayed. */
 .connection-panel{padding:20px;margin:0 0 20px;min-width:0}

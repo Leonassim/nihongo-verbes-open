@@ -68,8 +68,8 @@ export const DISCOVERY={
     "frequence": "1",
     "contexte": "Vie quotidienne",
     "difficulte": "N4",
-    "exemple": "窓を開く。",
-    "traduction": "Ouvrir la fenêtre."
+    "exemple": "本を開く。",
+    "traduction": "Ouvrir un livre."
   },
   "torikaeru": {
     "id": "torikaeru",
@@ -628,8 +628,8 @@ export const DISCOVERY={
     "frequence": "1",
     "contexte": "Quotidien",
     "difficulte": "N5",
-    "exemple": "窓を開ける。",
-    "traduction": "Ouvrir la fenêtre."
+    "exemple": "ドアを開ける。",
+    "traduction": "Ouvrir une porte."
   },
   "shimeru": {
     "id": "shimeru",

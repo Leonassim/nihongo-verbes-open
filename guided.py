@@ -6,9 +6,10 @@ class RecallCoach:
     hints: int = 0
     revealed: bool = False
 
-    def hint(self, romaji):
+    def hint(self, romaji, cue=None):
         self.hints += 1
-        length = min(max(1,len(romaji)-1), 2 if self.hints==1 else 4)
+        if self.hints==1 and cue: return cue
+        length = min(max(1,len(romaji)-1), 2 if cue or self.hints==1 else 4)
         if self.hints>=3 or len(romaji)<=1:
             self.revealed=True
             return romaji

@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.13.2-open-beta"
+APP_VERSION = "5.14.0-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -464,6 +464,11 @@ def validate_mnemos(bank, mnemos):
             errors.append(f"{key} : écriture japonaise incorrecte")
         if row.get("kind") not in {"Son-image","Repère","Rappel actif"}:
             errors.append(f"{key} : type d’aide invalide")
+        cue=(row.get("indice") or "").strip()
+        if len(cue)<12 or not all((row.get(field) or "").strip() for field in ("amorce","traduction")):
+            errors.append(f"{key} : indice ou expression manquants")
+        if bank[key].romaji.casefold() in cue.casefold() or bank[key].japonais in cue:
+            errors.append(f"{key} : réponse visible dans l’indice")
         tip=(row.get("astuce") or "").strip()
         if len(tip)<=40:
             errors.append(f"{key} : aide vide ou trop courte")
@@ -474,11 +479,31 @@ def validate_mnemos(bank, mnemos):
         raise ValueError("Aides de mémorisation : "+" ; ".join(errors))
 
 MNEMOS=read_mnemos()
+
+def memory_entry(v):
+    row=MNEMOS.get(v.id)
+    return row if row and row["japonais"]==v.japonais else {}
+
+def recall_cue(v):
+    return memory_entry(v).get("indice","")
+
+def french_prompt(v):
+    return french_title(memory_entry(v).get("question") or v.francais)
+
+def recall_context(v,script):
+    row=memory_entry(v)
+    homophones={"kaeru","hiku","nakunaru","naru","tateru","furu","shimeru","kiru","tomeru","tomaru","okoru"}
+    if row and ((script=="Kanji seuls" and v.japonais=="開く") or (script=="Romaji" and v.romaji in homophones)):
+        return row["amorce"]+" …"
+    return ""
+
+
 def memory_tip(v,metadata=None,curated_only=False):
     row=MNEMOS.get(v.id)
     if row:
         if row["japonais"]!=v.japonais: return None
-        return ("Mnémotechnique" if row["kind"]=="Son-image" else "Repère de mémoire" if row["kind"]=="Repère" else "Rappel actif",row["astuce"])
+        label={"Son-image":"Jeu de sons","Repère":"Repère","Rappel actif":"Expression"}[row["kind"]]
+        return label,"\n".join((row["indice"],row["astuce"],row["amorce"]+" "+v.romaji+" — "+row["traduction"]))
     if curated_only: return None
     if metadata: return ("Exemple",metadata["exemple"]+" — "+metadata["traduction"])
     extra=extra_senses(v)
@@ -2010,7 +2035,7 @@ def main():
             def render():
                 coach.reset()
                 card=study_card("Mémoriser","RAPPEL ACTIF")
-                label(card,french_title(v.francais),size=26,bold=True,bg=WHITE,wraplength=520).pack(pady=(8,5))
+                label(card,french_prompt(v),size=26,bold=True,bg=WHITE,wraplength=520).pack(pady=(8,5))
                 label(card,"Retrouve la forme dictionnaire, en romaji ou en japonais.",color=MUTED,bg=WHITE,wraplength=520).pack(pady=(0,10))
                 value=tk.StringVar(); inp=entry(card,value); inp.pack(fill="x",ipady=7)
                 response=hover_kanji(label(card,"",size=15,bg=WHITE,wraplength=520,justify="left"),enabled=lambda:coach.revealed); response.pack(fill="x",pady=8)
@@ -2033,7 +2058,7 @@ def main():
                         bind_enter(nxt,finish); nxt.focus_set(); layout_done()
                     else: reveal("Bien, essaie une fois sans indice." if result=="assisted" else "Pas grave, regarde le mot puis réessaie.")
                 def hint():
-                    value_hint=coach.hint(v.romaji)
+                    value_hint=coach.hint(v.romaji,recall_cue(v))
                     if coach.revealed: reveal("Voici le mot. Essaie ensuite de le retrouver sans aide.")
                     else: guided_difficult.add(v.id); response.configure(text="Indice : "+roman_title(value_hint),fg=MUTED); inp.focus_set()
                 submit=button(controls,"Vérifier  ↵",check,True); submit.pack(side="left",padx=(0,6))
@@ -2093,10 +2118,12 @@ def main():
                 counter_label.configure(text=f"Question {done+1} / {session['total']}{extra}")
             update_counter()
             if replay:session["recent"]=(session["recent"]+[(v.id,target)])[-5:]
-            prompt=french_title(v.francais) if target=="fr_ja" else ui_parts(v,"dict",question_script.get())[0]
+            prompt=french_prompt(v) if target=="fr_ja" else ui_parts(v,"dict",question_script.get())[0]
             reviewed=False
             can_hover=lambda:active=="learning" and reviewed
             if target!="fr_ja":
+                context=recall_context(v,question_script.get()) if target=="ja_fr" else ""
+                if context: label(card,context,size=13,color=MUTED,bg=WHITE).pack(pady=(9,0))
                 _,reading=ui_parts(v,"dict",question_script.get())
                 if reading:label(card,reading,size=12,color=MUTED,bg=WHITE).pack(pady=(9,0))
             hover_kanji(label(card,prompt,size=28,bold=True,bg=WHITE,kanji_hover=False,wraplength=540),
@@ -2145,6 +2172,7 @@ def main():
                     replay.answer(v,target,correct);session["total"]=replay.goal;update_counter()
                 reviewed=True
                 mastery_row.pack_forget()
+                if cue_button: cue_button.pack_forget()
                 session["correct"]+=int(correct)
                 correction("Correct ! · " if correct else "Réponse : ")
                 inp.configure(state="disabled"); submit.pack_forget(); skip_button.pack_forget()
@@ -2170,6 +2198,17 @@ def main():
                     else: verify()
             submit=button(controls,"Vérifier  ↵",verify,True); submit.pack(side="left")
             skip_button=button(controls,"Je ne sais pas",lambda:verify(True)); skip_button.pack(side="left",padx=7)
+            cue_button=None
+            if target=="fr_ja" and recall_cue(v):
+                def show_cue():
+                    if reviewed: return
+                    feedback.configure(text=recall_cue(v),fg=MUTED)
+                    feedback_panel.pack(fill="x",pady=(8,0))
+                    cue_button.pack_forget()
+                    inp.focus_set()
+                    layout_done()
+                cue_button=button(controls,"Indice",show_cue)
+                cue_button.pack(side="left")
             mastery_row=frame(card,WHITE);mastery_row.pack(fill="x",pady=5)
             button(mastery_row,"Je maîtrise ce sens" if target in VOCAB else "Je maîtrise cette forme",lambda:declare_review([target])).pack(side="left")
             def know_word():
@@ -2550,17 +2589,17 @@ def main():
             v,s,t=current
             if t=="fr_ja":
                 prompt.configure(text="VOCABULAIRE · FRANÇAIS → JAPONAIS")
-                fit_word(french_title(v.francais))
+                fit_word(french_prompt(v))
                 gloss.configure(text="Correction en "+question_script.get().lower())
                 target_l.configure(text="Le verbe en japonais (dictionnaire)")
             elif t=="ja_fr":
                 prompt.configure(text="VOCABULAIRE · JAPONAIS → FRANÇAIS")
                 main,reading=ui_parts(v,"dict",question_script.get()); fit_word(main,reading)
-                gloss.configure(text="")
+                gloss.configure(text=recall_context(v,question_script.get()))
                 target_l.configure(text="Que signifie ce verbe en français ?")
             else:
                 prompt.configure(text="FRANÇAIS" if s=="fr" else FORMS[s].upper())
-                if s=="fr": fit_word(french_title(v.francais))
+                if s=="fr": fit_word(french_prompt(v))
                 else:
                     main,reading=ui_parts(v,s,question_script.get()); fit_word(main,reading)
                 # No dictionary kanji displayed in a non-dictionary question: it can give away the answer.
@@ -2588,7 +2627,7 @@ def main():
                 v,s,t=current
                 if t=="fr_ja":
                     text=display_form(v,"dict",question_script.get())
-                    set_text(explanation,f"Commence par « {text[:2]}… » · {GROUPS[v.groupe]}")
+                    set_text(explanation,recall_cue(v) or f"Commence par « {text[:2]}… » · {GROUPS[v.groupe]}")
                 elif t=="ja_fr":
                     set_text(explanation,"Commence par « "+french_title(v.francais)[:2]+"… »")
                 else:

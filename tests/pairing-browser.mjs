@@ -178,7 +178,7 @@ try{
  await displayPage.locator("#learning-setup").click();
  await displayPage.locator("#review-direction").selectOption("ja_fr");
  // Conjugation-only historical progress must be sufficient for the personal vocabulary deck.
- assert.equal(await displayPage.locator("#app-version").textContent(),"Version 5.13.2");
+ assert.equal(await displayPage.locator("#app-version").textContent(),"Version 5.14.0");
  assert.equal(await displayPage.locator("#review-scope").inputValue(),"personal");
  assert.equal(await displayPage.locator("#learning-start-review").isEnabled(),true);
  await displayPage.locator("#learning-start-review").click();
@@ -232,7 +232,18 @@ try{
  await dailyPage.locator("#learning-extra-count").selectOption("1");
  await dailyPage.locator("#learning-extra-start").click();
  assert.match(await dailyPage.locator("#discovery-card").textContent(),/1 nouveau verbe restant/);
+ const memoryCue=await dailyPage.locator("#discovery-card .memory-cue").textContent();
+ assert.ok(memoryCue.length>=12);
+ assert.ok(await dailyPage.locator("#discovery-card .memory-example").isVisible());
  await dailyPage.getByRole("button",{name:"Essayer sans regarder"}).click();
+ assert.equal(await dailyPage.locator("#discovery-card .memory-tip").count(),0);
+ await dailyPage.locator("#discovery-card").getByRole("button",{name:"Indice",exact:true}).click();
+ assert.equal(await dailyPage.locator(".guided-feedback").textContent(),"Indice : "+memoryCue);
+ await dailyPage.getByLabel("Réponse japonaise",{exact:true}).fill("zzzz");
+ await dailyPage.locator("#discovery-card").getByRole("button",{name:"Vérifier",exact:true}).click();
+ assert.equal(await dailyPage.locator(".guided-feedback .memory-cue").textContent(),memoryCue);
+ await dailyPage.getByRole("button",{name:"Réessayer sans aide"}).click();
+ assert.equal(await dailyPage.locator(".guided-feedback").textContent(),"");
  await dailyPage.getByRole("button",{name:"À revoir plus tard"}).click();
  assert.match(await dailyPage.locator("#discovery-card").textContent(),/Découverte terminée/);
  assert.equal(await dailyPage.evaluate(()=>Object.keys(JSON.parse(localStorage.getItem("nihongo-open:/")).learning.introduced).length),4);

@@ -2,1503 +2,2723 @@ export const MNEMOS={
   "suru": {
     "japonais": "する",
     "kind": "Repère",
-    "astuce": "SURU transforme beaucoup de noms en actions : BENKYOU (étude) → BENKYOU SURU (étudier). Cache SURU et complète aussi UNDOU ___ (faire du sport)."
+    "indice": "À chaque sport, le même petit mot te met en action.",
+    "astuce": "Tenisu, le tennis. Tenisu SURU, jouer au tennis. Benkyou, l’étude. Benkyou SURU, étudier. Retiens le geste commun, SURU.",
+    "amorce": "Undou",
+    "traduction": "Faire du sport",
+    "question": ""
   },
   "kuru": {
     "japonais": "来る",
-    "kind": "Repère",
-    "astuce": "KURU : KOCCHI NI KURU (venir par ici). KOI ! (viens !) est la forme impérative. Imagine la flèche vers toi ; IKU, aller ailleurs."
+    "kind": "Rappel actif",
+    "indice": "Un ami vient chez toi en courant dans ta rue.",
+    "astuce": "Il COURt dans ta RUe. Le son « cou » rappelle KU, puis les lettres RU donnent la fin. KU-RU. La forme polie est irrégulière, Kimasu.",
+    "amorce": "Densha ga",
+    "traduction": "Le train arrive",
+    "question": ""
   },
   "iku": {
     "japonais": "行く",
     "kind": "Rappel actif",
-    "astuce": "IKU : KAISHA NI IKU (aller au travail). Imagine la flèche qui part de chez toi, puis complète KAISHA NI ___. KURU : la flèche vient vers toi."
+    "indice": "Tu quittes la maison en lançant « Ittekimasu ! »",
+    "astuce": "Retrouve le I du départ. Pour dire où tu vas, passe de Ikimasu à Iku.",
+    "amorce": "Gakkou ni",
+    "traduction": "Aller à l’école",
+    "question": ""
   },
   "kaeru": {
     "japonais": "帰る",
     "kind": "Son-image",
-    "astuce": "KAERU signifie rentrer et se prononce comme カエル, la grenouille. Imagine une grenouille qui rentre chez elle avec sa petite valise. IE NI KAERU, rentrer à la maison."
+    "indice": "Une grenouille rentre chez elle, sa valise à la patte.",
+    "astuce": "Kaeru veut aussi dire « grenouille » quand on l’écrit カエル. La grenouille qui rentre se dit Kaeru ga kaeru.",
+    "amorce": "Ie ni",
+    "traduction": "Rentrer chez soi",
+    "question": ""
   },
   "hataraku": {
     "japonais": "働く",
-    "kind": "Rappel actif",
-    "astuce": "HATARAKU : SANSOUKEN DE HATARAKU (travailler à l'AIST). Pense à ton trajet au labo et complète SANSOUKEN DE ___ sans regarder."
+    "kind": "Son-image",
+    "indice": "Ton boulot du jour est de hisser un drapeau qui promet un travail facile.",
+    "astuce": "Le drapeau se dit HATA et « facile » se dit RAKU. Sur le drapeau, écris RAKU en gros. Tu travailles en hissant HATA + RAKU.",
+    "amorce": "Kaisha de",
+    "traduction": "Travailler dans une entreprise",
+    "question": ""
   },
   "sumu": {
     "japonais": "住む",
     "kind": "Son-image",
-    "astuce": "Un SUMO (SUMU, son proche) énorme habite dans ton petit appartement ; impossible de passer la porte."
+    "indice": "Un sumo habite dans ton minuscule studio.",
+    "astuce": "Garde SUM de « sumo » et remplace le O par U. Deux U pour cet habitant à l’étroit.",
+    "amorce": "Toukyou ni",
+    "traduction": "Habiter à Tokyo",
+    "question": ""
   },
   "taberu": {
     "japonais": "食べる",
     "kind": "Son-image",
-    "astuce": "« Ta belle table ! » Imagine dévorer même la table tellement tu as faim. TA-BEL rappelle le début de TABERU."
+    "indice": "Un ours affamé dévore ta belle ruche, miel et bois compris.",
+    "astuce": "L’ours mange « TA BElle RUche ». Prends le début des trois mots dans l’ordre, TA-BE-RU.",
+    "amorce": "Pan o",
+    "traduction": "Manger du pain",
+    "question": ""
   },
   "nomu": {
     "japonais": "飲む",
     "kind": "Son-image",
-    "astuce": "« Nos mugs ! » Imagine deux mugs géants dans lesquels tu bois de l'eau après le volley. NO-MU rappelle le début de « nos mugs »."
+    "indice": "Pour boire, on lève nos mugs en même temps.",
+    "astuce": "« NOs MUgs » donne les deux débuts NO et MU. Le verre monte sur NO, tu avales sur MU.",
+    "amorce": "Mizu o",
+    "traduction": "Boire de l’eau",
+    "question": ""
   },
   "neru": {
     "japonais": "寝る",
     "kind": "Son-image",
-    "astuce": "« Les nerfs au repos » : tous tes nerfs se relâchent quand tu t'endors. NER rappelle NERU."
+    "indice": "Un chat roule en boule sur le lit.",
+    "astuce": "Garde NE de NEko, le chat. Il se roule en boule sur RU. Le chat qui va se coucher te donne NE-RU.",
+    "amorce": "Mou",
+    "traduction": "Aller se coucher maintenant",
+    "question": ""
   },
   "miru": {
     "japonais": "見る",
     "kind": "Son-image",
-    "astuce": "Tu MIRES la cible avec des jumelles géantes : MIRU, regarder. « Mirer » fournit MIR."
+    "indice": "Tu regardes dans le viseur, la cible est dans ta mire.",
+    "astuce": "« Mire » donne MIR. Ajoute U à la fin, comme si tu faisais la mise au point.",
+    "amorce": "Eiga o",
+    "traduction": "Regarder un film",
+    "question": ""
   },
   "migaku": {
     "japonais": "磨く",
     "kind": "Son-image",
-    "astuce": "« Mi-gâteau » : la moitié d'un gâteau est coincée entre tes dents et tu dois brosser. MI-GA rappelle MIGAKU ; imagine le gâteau géant."
+    "indice": "Tu te brosses les dents avec un demi-gâteau coincé entre elles.",
+    "astuce": "« MI-GÂteau » donne MI-GA. Brosse la dernière dent sur KU. Pour les dents, Ha o migaku.",
+    "amorce": "Ha o",
+    "traduction": "Se brosser les dents",
+    "question": ""
   },
   "hiku": {
     "japonais": "弾く",
-    "kind": "Son-image",
-    "astuce": "« Un hic ! » Chaque fois que tu pinces une corde de guitare, elle fait HIC au lieu d'une note : HIKU, jouer."
+    "kind": "Repère",
+    "indice": "Ton médiator accroche une corde et la tire.",
+    "astuce": "Hiku, c’est aussi « tirer » avec un autre kanji, 引く. Tire sur la corde pour retrouver le son de 弾く.",
+    "amorce": "Gitaa o",
+    "traduction": "Jouer de la guitare",
+    "question": ""
   },
   "kiku": {
     "japonais": "聞く",
-    "kind": "Rappel actif",
-    "astuce": "KIKU : ONGAKU O KIKU (écouter de la musique), SENSEI NI KIKU (demander au professeur). Les deux actions utilisent tes oreilles ; retrouve le même verbe dans les deux phrases."
+    "kind": "Repère",
+    "indice": "Qui écoute le coucou dans la forêt ?",
+    "astuce": "« Qui » te donne KI et le premier « cou » du coucou rappelle KU. KI-KU. Tu peux aussi poser une question pour écouter la réponse.",
+    "amorce": "Ongaku o",
+    "traduction": "Écouter de la musique",
+    "question": ""
   },
   "benkyou": {
     "japonais": "勉強する",
     "kind": "Repère",
-    "astuce": "BENKYOU est le nom « étude » : imagine ton cahier portant BENKYOU, puis le bouton SURU pour passer à l'action. Rappelle le bloc BENKYOU SURU."
+    "indice": "Tu te demandes si tu dois réviser ce soir. « Ben, qu’y a-t-il au programme ? »",
+    "astuce": "BEN comme ton « ben… », KYOU comme « aujourd’hui » en japonais. BEN + KYOU, l’étude. Avec SURU, tu passes à l’action.",
+    "amorce": "Nihongo o",
+    "traduction": "Étudier le japonais",
+    "question": ""
   },
   "umareru": {
     "japonais": "生まれる",
-    "kind": "Rappel actif",
-    "astuce": "UMARERU : AKACHAN GA UMARERU (un bébé naît). U-MA rappelle la naissance ; complète AKACHAN GA ___ sans regarder, puis imagine le bébé."
+    "kind": "Son-image",
+    "indice": "Dans le berceau, surprise, c’est un petit cheval !",
+    "astuce": "Un cheval se dit UMA. Imagine-le en train de naître et prolonge UMA par RERU.",
+    "amorce": "Akachan ga",
+    "traduction": "Un bébé naît",
+    "question": ""
   },
   "nyuugaku": {
     "japonais": "入学する",
     "kind": "Repère",
-    "astuce": "NYUU (entrée) + GAKU (études) : une porte NYUU mène aux salles GAKU. Ajoute SURU : entrer à l'école. Compare NYUUGAKU et SOTSUGYOU, sortie diplômée."
+    "indice": "À la rentrée, tu passes sous le portail de l’école.",
+    "astuce": "NYUU signifie « entrée », GAKU rappelle Gakkou, l’école. Tu entres dans les études, puis tu ajoutes SURU.",
+    "amorce": "Daigaku ni",
+    "traduction": "Entrer à l’université",
+    "question": ""
   },
   "hairu": {
     "japonais": "入る",
-    "kind": "Rappel actif",
-    "astuce": "HAIRU : HEYA NI HAIRU (entrer dans la pièce). Le H de HAIRU est la poignée que tu franchis toi-même. Cache le verbe et complète HEYA NI ___ ; IRERU, tu insères autre chose."
+    "kind": "Son-image",
+    "indice": "À la porte, on demande « Je peux entrer ? » Tu réponds « Oui ! »",
+    "astuce": "Un HAI japonais permet de franchir la porte. Ajoute RU. Quand tu entres toi-même, c’est Hairu.",
+    "amorce": "Heya ni",
+    "traduction": "Entrer dans la pièce",
+    "question": ""
   },
   "sotsugyou": {
     "japonais": "卒業する",
     "kind": "Repère",
-    "astuce": "SOTSU (fin/diplôme dans ce mot) + GYOU (activité/cursus) : ton diplôme porte SOTSUGYOU. Oppose l'entrée NYUUGAKU à la sortie diplômée SOTSUGYOU."
+    "indice": "À la remise des diplômes, on annonce « Sotsugyou shiki ».",
+    "astuce": "Enlève SHIKI, la cérémonie, et ajoute SURU. Tu passes de la remise du diplôme au fait d’être diplômé.",
+    "amorce": "Daigaku o",
+    "traduction": "Obtenir son diplôme universitaire",
+    "question": ""
   },
   "deru": {
     "japonais": "出る",
-    "kind": "Rappel actif",
-    "astuce": "DERU : IE O DERU (sortir de la maison). En franchissant ta porte, retrouve IE O ___. DASU : faire sortir quelque chose."
+    "kind": "Son-image",
+    "indice": "Un dé roule hors d’une boîte.",
+    "astuce": "Au moment de sortir, le DÉ donne DE. Fais-le rouler sur RU. Pour une réunion, le même verbe signifie y assister.",
+    "amorce": "Ie o",
+    "traduction": "Sortir de chez soi",
+    "question": ""
   },
   "ukeru": {
     "japonais": "受ける",
-    "kind": "Rappel actif",
-    "astuce": "UKERU : SHIKEN O UKERU (passer un examen) ou DENWA O UKERU (recevoir un appel). Imagine recevoir quelque chose et complète SHIKEN O ___ sans regarder."
+    "kind": "Repère",
+    "indice": "Au volley, tu es à la réception du service.",
+    "astuce": "Tu reçois le service comme tu « reçois » un examen en japonais. UKE est aussi le début de Uketsuke, la réception. Ajoute RU.",
+    "amorce": "Shiken o",
+    "traduction": "Passer un examen",
+    "question": ""
   },
   "shuushoku": {
     "japonais": "就職する",
     "kind": "Repère",
-    "astuce": "SHOKU (emploi) comme dans TENSHOKU et TAISHOKU ; SHUU marque ici la prise de poste. Imagine ton premier badge SHUUSHOKU."
+    "indice": "Ton premier emploi commence le jour où tu reçois ton badge.",
+    "astuce": "Sur le badge, SHOKU désigne l’emploi. Pour la prise de poste, commence par le long SHUU, puis SHOKU et SURU.",
+    "amorce": "Kaisha ni",
+    "traduction": "Entrer dans une entreprise",
+    "question": ""
   },
   "tenshoku": {
     "japonais": "転職する",
     "kind": "Repère",
-    "astuce": "TEN (changement) + SHOKU (emploi) : retourne ton badge de travail, d'une entreprise à l'autre. TENSHOKU = changer d'emploi."
+    "indice": "Ton badge d’employé tourne et affiche une autre entreprise.",
+    "astuce": "TEN indique le changement, comme dans Tenkin, la mutation. Garde SHOKU pour l’emploi, puis ajoute SURU.",
+    "amorce": "Raigetsu",
+    "traduction": "Changer d’emploi le mois prochain",
+    "question": ""
   },
   "taishoku": {
     "japonais": "退職する",
     "kind": "Repère",
-    "astuce": "TAI (retrait) + SHOKU (emploi) : le badge SHOKU sort du bureau. TAISHOKU = quitter son poste."
+    "indice": "Le jour du départ, tu rends ton badge à la sortie.",
+    "astuce": "TAI marque le retrait, comme dans Taigaku, quitter l’école. Ici tu quittes ton emploi, SHOKU. Ajoute SURU.",
+    "amorce": "Kaisha o",
+    "traduction": "Quitter son entreprise",
+    "question": ""
   },
   "yameru": {
     "japonais": "辞める",
-    "kind": "Son-image",
-    "astuce": "« Y a marre ! » Tu en as tellement marre du boulot que tu quittes ton poste. YA-MAR rappelle YAMERU."
+    "kind": "Rappel actif",
+    "indice": "Tu poses ta démission en criant « Yamete ! »",
+    "astuce": "Dans Yamete, « arrête ! », remplace TE par RU. Tu as la forme qui sert à dire que tu quittes ton travail.",
+    "amorce": "Shigoto o",
+    "traduction": "Quitter son emploi",
+    "question": ""
   },
   "konyaku": {
     "japonais": "婚約する",
     "kind": "Repère",
-    "astuce": "KON (mariage) + YAKU (promesse) : tu promets le mariage avec une bague de fiançailles ; KON-YAKU."
+    "indice": "Deux bagues et une promesse avant le mariage.",
+    "astuce": "KON du mariage, comme dans Kekkon, puis YAKU de Yakusoku, la promesse. La promesse de mariage, c’est Konyaku.",
+    "amorce": "Kare to",
+    "traduction": "Se fiancer avec lui",
+    "question": ""
   },
   "kekkon": {
     "japonais": "結婚する",
     "kind": "Repère",
-    "astuce": "KETSU (union, devient KEK ici) + KON (mariage) : deux alliances s'unissent. KEKKON SURU ; KON se retrouve dans KONYAKU et RIKON."
+    "indice": "Deux alliances se nouent l’une à l’autre.",
+    "astuce": "Le nœud 結 et le mariage 婚 donnent KEK-KON. Marque la petite pause du double K, comme un « oui » avant le suivant.",
+    "amorce": "Kanojo to",
+    "traduction": "Se marier avec elle",
+    "question": ""
   },
   "dekiru": {
     "japonais": "できる",
     "kind": "Rappel actif",
-    "astuce": "DEKIRU : DEKITA ! (« j'ai réussi ! / c'est fait ! ») quand ton robot fonctionne enfin. Rappelle DEKIRU, pouvoir faire, à partir de DEKITA."
+    "indice": "Tu termines un puzzle et tu cries « Dekita ! »",
+    "astuce": "Dekita ! veut dire « J’ai réussi ! » ou « C’est prêt ! ». Remplace TA par RU pour retrouver « pouvoir » ou « être prêt ».",
+    "amorce": "Ryouri ga",
+    "traduction": "Savoir cuisiner",
+    "question": ""
   },
   "hikkosu": {
     "japonais": "引っ越す",
     "kind": "Repère",
-    "astuce": "HIKKOSHI (déménagement) est la forme nominale liée à HIKKOSU. Imagine le camion marqué HIKKOSHI et retrouve HIKKOSU dans ATARASHII IE NI HIKKOSU (déménager dans une nouvelle maison)."
+    "indice": "Tu tires un canapé pour lui faire passer le seuil du nouvel appartement.",
+    "astuce": "HIKU, tirer, et KOSU, franchir. Le canapé coince au seuil, d’où la petite pause dans HIK-KOSU.",
+    "amorce": "Oosaka ni",
+    "traduction": "Déménager à Osaka",
+    "question": "Déménager (verbe simple)"
   },
   "hikkoshi": {
     "japonais": "引っ越しする",
     "kind": "Repère",
-    "astuce": "HIKKOSHI est le déménagement, dérivé de HIKKOSU. Le camion porte HIKKOSHI ; ajoute SURU pour faire l'action."
+    "indice": "Sur les cartons du camion, on lit le nom du déménagement.",
+    "astuce": "Pars de Hikkosu, déménager. Change SU en SHI pour nommer le déménagement, Hikkoshi, puis ajoute SURU.",
+    "amorce": "Raishuu",
+    "traduction": "Déménager la semaine prochaine",
+    "question": "Déménager (avec Suru)"
   },
   "rikon": {
     "japonais": "離婚する",
     "kind": "Repère",
-    "astuce": "RI (séparation) + KON (mariage) : deux alliances qui se séparent. RIKON = divorce, à l'opposé de KEKKON."
+    "indice": "Les deux alliances s’éloignent l’une de l’autre.",
+    "astuce": "KON reste le mariage, comme dans Kekkon. RI signifie la séparation. Sépare les anneaux sur RI, puis dis KON SURU.",
+    "amorce": "Futari wa",
+    "traduction": "Ils divorcent",
+    "question": ""
   },
   "shinu": {
     "japonais": "死ぬ",
-    "kind": "Rappel actif",
-    "astuce": "SHI-NU (しぬ) : imagine une pile dont l’énergie tombe à zéro ; INOCHI (vie) s’arrête. Cache SHINU et retrouve le verbe « mourir ». Pour parler poliment du décès de quelqu’un, on emploie souvent NAKUNARU."
+    "kind": "Repère",
+    "indice": "Au jeu vidéo, ta barre de vie arrive à zéro.",
+    "astuce": "SHI signifie « mort ». Pour le verbe, ajoute NU. Sa forme en TE est inhabituelle, Shinde.",
+    "amorce": "Geemu de",
+    "traduction": "Mourir dans un jeu",
+    "question": ""
   },
   "nakunaru": {
     "japonais": "亡くなる",
     "kind": "Repère",
-    "astuce": "NAKU (forme adverbiale de NAI, absent) + NARU (devenir) : quelqu'un n'est plus là. NAKUNARU est une façon plus douce de dire décéder."
+    "indice": "Pour parler d’un décès avec délicatesse, tu dis « il n’est plus là ».",
+    "astuce": "Pense à Nai, « il n’y a plus », qui devient NAKU devant NARU, devenir. Pour une personne décédée, on écrit 亡くなる.",
+    "amorce": "Sofu ga",
+    "traduction": "Mon grand-père décède",
+    "question": ""
   },
   "senkou": {
     "japonais": "専攻する",
     "kind": "Repère",
-    "astuce": "SEN (spécialité) + KOU (étude approfondie ici) : un étudiant enferme tous ses cours dans une seule spécialité SENKOU."
+    "indice": "À la fac, tu choisis un domaine et tu l’approfondis.",
+    "astuce": "SEN rappelle Senmon, la spécialité. KOU, c’est l’idée d’attaquer le sujet à fond. Ajoute SURU pour en faire ta spécialité.",
+    "amorce": "Kougaku o",
+    "traduction": "Se spécialiser en ingénierie",
+    "question": ""
   },
   "shuuryou": {
     "japonais": "修了する",
     "kind": "Repère",
-    "astuce": "RYOU (achèvement dans ce mot) : contraste SHUURYOU, terminer une formation, et SOTSUGYOU, obtenir son diplôme. Rappelle le bloc SHUURYOU SURU."
+    "indice": "Tu reçois le certificat qui clôt ta formation.",
+    "astuce": "Sur le certificat, SHUU rappelle la formation suivie et RYOU, son achèvement. Reprends le nom Shuuryou suivi de SURU.",
+    "amorce": "Koosu o",
+    "traduction": "Achever une formation",
+    "question": ""
   },
   "oubo": {
     "japonais": "応募する",
-    "kind": "Son-image",
-    "astuce": "« Au beau poste ! » Imagine une offre superbe : tu envoies immédiatement ta candidature. AU-BO rappelle OUBO."
+    "kind": "Repère",
+    "indice": "Sur l’annonce de recrutement, tu appuies sur le bouton de candidature.",
+    "astuce": "Le recruteur lance un Boshuu, un appel. Tu y réponds, OU, et tu reprends son BO. Ton bouton dit OUBO.",
+    "amorce": "Kyuujin ni",
+    "traduction": "Postuler à une offre d’emploi",
+    "question": ""
   },
   "mousu": {
     "japonais": "申す",
     "kind": "Rappel actif",
-    "astuce": "MOUSU : REO TO MOUSHIMASU (je m'appelle Léo, humblement). Retire la terminaison polie et retrouve MOUSU. Rappelle ce bloc en te présentant."
+    "indice": "Au début d’une présentation très polie, tu dis « … to moushimasu ».",
+    "astuce": "La fin polie SHIMASU remonte ici à SU. Garde le long MOU de Moushimasu pour te présenter humblement.",
+    "amorce": "Tanaka to",
+    "traduction": "Je m’appelle Tanaka",
+    "question": ""
   },
   "kau": {
     "japonais": "買う",
-    "kind": "Rappel actif",
-    "astuce": "KAU : PAN O KAU (acheter du pain). Au konbini, imagine sortir ton portefeuille et complète PAN O ___. KATTA = j'ai acheté."
+    "kind": "Son-image",
+    "indice": "À la caisse, la caissière hésite. « Tu l’achètes ? »",
+    "astuce": "La CAisse te donne KA. Ouvre la main pour payer sur U. Fais entendre les deux temps, KA puis U.",
+    "amorce": "Pan o",
+    "traduction": "Acheter du pain",
+    "question": ""
   },
   "morau": {
     "japonais": "もらう",
-    "kind": "Rappel actif",
-    "astuce": "MORAU : PRESENTO O MORAU (recevoir un cadeau). Imagine que le cadeau entre dans tes mains. Cache MORAU, puis complète PRESENTO O ___. AGERU donne à l'autre."
+    "kind": "Son-image",
+    "indice": "Tu tends les mains pour recevoir encore un morceau.",
+    "astuce": "Le MORceau vient vers toi. Garde MOR, puis ouvre les mains sur A et referme-les sur U.",
+    "amorce": "Purezento o",
+    "traduction": "Recevoir un cadeau",
+    "question": ""
   },
   "naru": {
     "japonais": "なる",
-    "kind": "Son-image",
-    "astuce": "« Naruto devient Hokage » : NARU est le début de Naruto. Visualise sa transformation, le mot signifie devenir."
+    "kind": "Repère",
+    "indice": "Avant, étudiant. Maintenant, professeur. Qu’est-ce qui a changé ?",
+    "astuce": "Dans la formule Ni narimasu, « devenir », garde NA et remplace RIMASU par RU. Le nouveau rôle précède NI.",
+    "amorce": "Sensei ni",
+    "traduction": "Devenir professeur",
+    "question": ""
   },
   "iru": {
     "japonais": "いる",
-    "kind": "Repère",
-    "astuce": "I-RU (いる) : imagine un chat sous une table. NEKO GA IRU (il y a un chat). Cache IRU et retrouve-le. Dans la même scène, TSUKUE GA ARU (il y a une table) : vivant → IRU, objet → ARU."
+    "kind": "Son-image",
+    "indice": "Tu ouvres la porte. Un chien remue la queue, il est bien là.",
+    "astuce": "Le I de Inu, le chien, donne I + RU. Pour dire qu’un animal ou une personne est là, pense à ce chien. Forme polie, Imasu.",
+    "amorce": "Neko ga",
+    "traduction": "Il y a un chat",
+    "question": ""
   },
   "aru": {
     "japonais": "ある",
-    "kind": "Repère",
-    "astuce": "A-RU (ある) : imagine une clé sur une table. KAGI GA ARU (il y a une clé). Cache ARU et retrouve-le. Si c’est un chat, NEKO GA IRU. Négatif de ARU : NAI, sans ARU."
+    "kind": "Son-image",
+    "indice": "Le chien s’en va. Son arbre préféré est toujours là.",
+    "astuce": "L’ARbre donne AR. Ajoute U pour l’objet qui reste. Arimasu est la forme polie.",
+    "amorce": "Tsukue ga",
+    "traduction": "Il y a un bureau",
+    "question": ""
   },
   "yomu": {
     "japonais": "読む",
     "kind": "Son-image",
-    "astuce": "« Yo, mon bouquin ! » Tu lis un livre géant qui t'interpelle : YO-M rappelle YOMU."
+    "indice": "Le livre est si grand que tu lis en faisant descendre un yo-yo le long d’un mur.",
+    "astuce": "Le YO-yo suit les lignes peintes sur le MUr. Lis les deux débuts de haut en bas, YO puis MU.",
+    "amorce": "Hon o",
+    "traduction": "Lire un livre",
+    "question": ""
   },
   "tsukuru": {
     "japonais": "作る",
-    "kind": "Rappel actif",
-    "astuce": "TSUKURU : RYOURI O TSUKURU (préparer un plat), ROBOTTO O TSUKURU (fabriquer un robot). Cache le verbe et retrouve celui commun aux deux créations."
+    "kind": "Son-image",
+    "indice": "Imagine un cuisinier qui fabrique une lune avec une noix.",
+    "astuce": "La lune se dit TSUki. La noix se dit KUrUmi. Mets la lune sur la noix et garde TSU + KURU. Voilà ce que fait le cuisinier.",
+    "amorce": "Gohan o",
+    "traduction": "Préparer le repas",
+    "question": ""
   },
   "tsukau": {
     "japonais": "使う",
-    "kind": "Rappel actif",
-    "astuce": "TSUKAU : PASOKON O TSUKAU (utiliser un ordinateur). Cache le verbe, complète PASOKON O ___ ; puis compare TSUKAERU (pouvoir utiliser)."
+    "kind": "Son-image",
+    "indice": "Tu viens d’acheter un outil. Maintenant, sers-t’en !",
+    "astuce": "Tu sais déjà dire acheter, KAU. Pose TSU devant KAU pour passer de l’achat à l’utilisation.",
+    "amorce": "Dougu o",
+    "traduction": "Utiliser un outil",
+    "question": ""
   },
   "shiraberu": {
     "japonais": "調べる",
-    "kind": "Rappel actif",
-    "astuce": "SHIRABERU : DATA O SHIRABERU (examiner les données). Au labo, tu cherches la cause d'un problème ; cache SHIRABERU et complète DATA O ___."
+    "kind": "Repère",
+    "indice": "Sur un ordinateur, tu veux savoir. Alors tu recherches.",
+    "astuce": "SHIRU, savoir, te donne SHIR. Ajoute A, puis BERU comme dans Kuraberu, comparer. SHIRA-BERU pour chercher, KURA-BERU pour comparer.",
+    "amorce": "Gen’in o",
+    "traduction": "Rechercher la cause",
+    "question": ""
   },
   "matomeru": {
     "japonais": "まとめる",
     "kind": "Son-image",
-    "astuce": "MATO (cible en japonais, association et non étymologie) : toutes tes feuilles volent au centre d'une cible. MATO-MERU, rassembler en un seul ensemble."
+    "indice": "Tes vingt feuilles deviennent une seule liasse sous une agrafe.",
+    "astuce": "« MA » pile de feuilles, je la fixe avec une agrafe. Fixer, c’est TOMERU. MA + TOMERU te rend tout le verbe.",
+    "amorce": "Shiryou o",
+    "traduction": "Rassembler les documents",
+    "question": ""
   },
   "tateru": {
     "japonais": "立てる",
     "kind": "Repère",
-    "astuce": "TATERU : KEIKAKU O TATERU (établir un plan). Image : tu dresses une structure pour organiser ton projet. TATSU, se mettre debout ; TATERU, dresser quelque chose."
+    "indice": "Tu dresses ton plan de voyage sur un chevalet.",
+    "astuce": "TATSU, se mettre debout. Le plan, c’est toi qui le dresses. Remplace TSU par TERU. Le plan tient debout sur le chevalet.",
+    "amorce": "Keikaku o",
+    "traduction": "Établir un plan",
+    "question": ""
   },
   "jikken": {
     "japonais": "実験する",
     "kind": "Repère",
-    "astuce": "JI (réel) + KEN (éprouver/tester ici) : tu passes de la simulation à l'expérience réelle JIKKEN. Rappelle JIKKEN SURU."
+    "indice": "Un seul essai réel vaut mieux que dix suppositions.",
+    "astuce": "JITSU, le réel, rencontre KEN de Keiken, l’expérience vécue. Les sons se resserrent en JIK-KEN. Ajoute SURU.",
+    "amorce": "Rabo de",
+    "traduction": "Faire une expérience au labo",
+    "question": ""
   },
   "kenkyuu": {
     "japonais": "研究する",
     "kind": "Repère",
-    "astuce": "KEN (étudier/affiner) + KYUU (approfondir) : tu creuses un problème de recherche jusqu'au fond. KENKYUU SURU, faire de la recherche."
+    "indice": "Dans le laboratoire, ta carte indique « Kenkyuusha ».",
+    "astuce": "Un chercheur se dit Kenkyuusha. Enlève SHA, la personne, et ajoute SURU. Tu passes du chercheur à son activité.",
+    "amorce": "Robotto o",
+    "traduction": "Étudier les robots",
+    "question": ""
   },
   "mamoru": {
     "japonais": "守る",
-    "kind": "Son-image",
-    "astuce": "« Ma mère » protège son enfant sous un immense bouclier : MA-M(O)R rappelle MAMORU, protéger."
+    "kind": "Repère",
+    "indice": "Le petit porte-bonheur du temple est là pour te protéger.",
+    "astuce": "Le talisman, O-mamori, tient dans ta main. Retire O et change le I en U. MAMORI, la protection, devient MAMORU, protéger.",
+    "amorce": "Kodomo o",
+    "traduction": "Protéger un enfant",
+    "question": ""
   },
   "tameru": {
     "japonais": "ためる",
-    "kind": "Son-image",
-    "astuce": "« Ta mer » de pièces de monnaie monte jusqu'au plafond à force d'accumuler. TA-MER rappelle TAMERU."
+    "kind": "Repère",
+    "indice": "Un réservoir se remplit goutte à goutte.",
+    "astuce": "Un étang de retenue se dit Tameike. Enlève IKE, l’étang. Ajoute RU à TAME pour retenir ou accumuler l’eau.",
+    "amorce": "Okane o",
+    "traduction": "Mettre de l’argent de côté",
+    "question": ""
   },
   "risaikuru": {
     "japonais": "リサイクルする",
     "kind": "Repère",
-    "astuce": "RISAiKURU est emprunté à l'anglais recycle : visualise le symbole de recyclage et ajoute SURU."
+    "indice": "Le logo aux trois flèches tourne en boucle.",
+    "astuce": "Dis l’anglais « recycle » à la japonaise, RI-SAI-KU-RU. Ajoute SURU pour faire repartir les objets dans le circuit.",
+    "amorce": "Kami o",
+    "traduction": "Recycler du papier",
+    "question": ""
   },
   "sanpo": {
     "japonais": "散歩する",
     "kind": "Son-image",
-    "astuce": "« Sans poids » : tu te promènes sans sac, léger comme une plume. SAN-PO rappelle SANPO SURU."
+    "indice": "Trois pas, et te voilà déjà en promenade.",
+    "astuce": "Trois se dit SAN. Compte tes pas avec le PO de Ippo, un pas. SAN-PO est aussi le son de « promenade ».",
+    "amorce": "Kouen o",
+    "traduction": "Se promener dans le parc",
+    "question": ""
   },
   "abiru": {
     "japonais": "浴びる",
-    "kind": "Rappel actif",
-    "astuce": "ABIRU : SHAWAA O ABIRU (prendre une douche). Imagine le jet d'eau qui te tombe dessus, puis cache ABIRU et complète SHAWAA O ___."
+    "kind": "Son-image",
+    "indice": "À peine sous la douche, tu es déjà habillé de mousse.",
+    "astuce": "Le début d’« habillé » donne A-BI. Termine par RU sous le jet. En japonais la douche se « reçoit » sur soi.",
+    "amorce": "Shawaa o",
+    "traduction": "Prendre une douche",
+    "question": ""
   },
   "chokin": {
     "japonais": "貯金する",
-    "kind": "Repère",
-    "astuce": "CHO (mettre en réserve) + KIN (argent/or) : une tirelire pleine de pièces. CHOKIN SURU = économiser."
+    "kind": "Son-image",
+    "indice": "Chaque pièce tombe dans la tirelire avec un grand « tcho-kin ! »",
+    "astuce": "Fais tinter la pièce sur KIN, l’argent de Chokin. CHO puis KIN, à chaque économie. Ajoute SURU.",
+    "amorce": "Maitsuki",
+    "traduction": "Économiser tous les mois",
+    "question": ""
   },
   "shaberu": {
     "japonais": "しゃべる",
     "kind": "Son-image",
-    "astuce": "Un chat bavard parle sans arrêt : « chat-bavard » donne SHA-BA, proche du début SHABERU."
+    "indice": "Un chat bavarde tellement qu’on entend sa voix à travers le mur.",
+    "astuce": "Le CHAT donne SHA. Imagine qu’il parle avec une BELle voix. SHA-BE puis RU, le chat n’arrête plus.",
+    "amorce": "Tomodachi to",
+    "traduction": "Bavarder avec un ami",
+    "question": ""
   },
   "kaku": {
     "japonais": "書く",
-    "kind": "Rappel actif",
-    "astuce": "KAKU : NAMAE O KAKU (écrire son nom). Imagine un formulaire à remplir et retrouve le verbe à partir de NAMAE O ___."
+    "kind": "Son-image",
+    "indice": "Une plume gratte le papier et dessine deux angles.",
+    "astuce": "Kaku signifie aussi « angle » dans une autre écriture. Dessine un angle au stylo en disant KA sur un trait, KU sur l’autre.",
+    "amorce": "Namae o",
+    "traduction": "Écrire son nom",
+    "question": ""
   },
   "hajimeru": {
     "japonais": "始める",
     "kind": "Repère",
-    "astuce": "HAJI- commun à HAJIMERU (tu commences le cours) et HAJIMARU (le cours commence). Fais démarrer une expérience avec un bouton MERU, puis rappelle MARU quand elle démarre seule."
+    "indice": "Juste avant ton exposé, tu dis « Hajimemashou ! »",
+    "astuce": "« Commençons ! » te donne HAJIME. Remplace MASHOU par RU. C’est toi qui lances l’activité.",
+    "amorce": "Jugyou o",
+    "traduction": "Commencer le cours",
+    "question": ""
   },
   "kaihatsu": {
     "japonais": "開発する",
     "kind": "Repère",
-    "astuce": "KAI (ouvrir) + HATSU (départ/essor) : ouvre un prototype qui se développe en produit. KAIHATSU SURU."
+    "indice": "Tu ouvres le premier prototype, puis tu le lances.",
+    "astuce": "KAI est l’ouverture de 開, HATSU le départ de 発. Imagine les deux étapes du développement, ouvrir et lancer.",
+    "amorce": "Apuri o",
+    "traduction": "Développer une application",
+    "question": ""
   },
   "hakaru": {
     "japonais": "測る",
-    "kind": "Son-image",
-    "astuce": "« À carreaux » : mesure une pièce sur du papier à carreaux. HA-KA-R rappelle HAKARU, mesurer."
+    "kind": "Repère",
+    "indice": "Sur la balance, une aiguille mesure le poids du sac.",
+    "astuce": "Une balance se dit Hakari. Change seulement la dernière voyelle, HAKARI devient HAKARU. L’instrument te donne le geste.",
+    "amorce": "Nagasa o",
+    "traduction": "Mesurer la longueur",
+    "question": ""
   },
   "kuraberu": {
     "japonais": "比べる",
-    "kind": "Repère",
-    "astuce": "Compare deux colonnes sur lesquelles tu écris KURABERU. Rappelle le bloc FUTATSU O KURABERU (comparer deux choses), puis cache KURABERU et complète."
+    "kind": "Son-image",
+    "indice": "Tu tiens deux clubs de golf côte à côte pour comparer leur longueur.",
+    "astuce": "Club se dit KURABU. Garde KURA-B et change la fin en ERU pour comparer les deux clubs.",
+    "amorce": "Futatsu o",
+    "traduction": "Comparer deux choses",
+    "question": ""
   },
   "houkoku": {
     "japonais": "報告する",
     "kind": "Repère",
-    "astuce": "HOU (information) + KOKU (annoncer) : tu déposes un rapport au chef. HOUKOKU SURU."
+    "indice": "À la réunion, on demande le premier élément de « hou-ren-sou ».",
+    "astuce": "Au travail, HOU de Houkoku, rapport, REN de Renraku, contact, SOU de Soudan, consultation. Pour ton rapport, repars de HOU et ajoute KOKU.",
+    "amorce": "Kekka o",
+    "traduction": "Communiquer les résultats",
+    "question": ""
   },
   "setsumei": {
     "japonais": "説明する",
     "kind": "Repère",
-    "astuce": "SETSU (expliquer) + MEI (clair) : une idée obscure devient claire sur le tableau. SETSUMEI SURU = expliquer."
+    "indice": "Tu ouvres le mode d’emploi pour comprendre le montage.",
+    "astuce": "Le mode d’emploi s’appelle Setsumeisho. Retire SHO, le document, et ajoute SURU. Tu expliques toi-même le montage.",
+    "amorce": "Tsukaikata o",
+    "traduction": "Expliquer le mode d’emploi",
+    "question": ""
   },
   "junbi": {
     "japonais": "準備する",
-    "kind": "Rappel actif",
-    "astuce": "JUNBI SURU : demain tu pars en voyage ; tu prépares ta valise ce soir. RYOKOU NO JUNBI O SURU. JUNBI est la préparation. Cache JUNBI et retrouve « préparer le voyage »."
+    "kind": "Repère",
+    "indice": "À vos marques, prêts ?",
+    "astuce": "Junbi wa ii ? veut dire « tu es prêt ? ». Garde JUN-BI et ajoute SURU pour faire les préparatifs.",
+    "amorce": "Ashita no tame ni",
+    "traduction": "Se préparer pour demain",
+    "question": ""
   },
   "hanashiau": {
     "japonais": "話し合う",
     "kind": "Repère",
-    "astuce": "HANASHI (parler, forme de HANASU) + AU (ensemble/réciproquement ici) : deux personnes se parlent pour discuter ensemble."
+    "indice": "Deux personnes se renvoient la parole comme une balle.",
+    "astuce": "HANASHI, la parole, puis AU, l’un avec l’autre. Pour discuter, renvoie la parole dans les deux sens.",
+    "amorce": "Futari de",
+    "traduction": "Discuter à deux",
+    "question": ""
   },
   "happyou": {
     "japonais": "発表する",
-    "kind": "Rappel actif",
-    "astuce": "HAPPYOU SURU : KEKKA O HAPPYOU SURU (présenter les résultats). Imagine ta prochaine présentation au laboratoire et retrouve le verbe dans KEKKA O ___."
+    "kind": "Repère",
+    "indice": "Le rideau s’ouvre, ta première diapo apparaît.",
+    "astuce": "Pense à la présentation de recherche, Kenkyuu happyou. Garde HAP-PYOU avec sa pause avant P et ajoute SURU.",
+    "amorce": "Kekka o",
+    "traduction": "Présenter les résultats",
+    "question": ""
   },
   "soudan": {
     "japonais": "相談する",
-    "kind": "Son-image",
-    "astuce": "« Soudain, un conseil ! » Tu vas demander conseil à quelqu'un quand un problème survient. SOU-DAN rappelle SOUDAN."
+    "kind": "Repère",
+    "indice": "Devant un problème, tu demandes « Je peux prendre conseil ? »",
+    "astuce": "Garde la formule Soudan ga aru, « j’ai besoin d’un conseil ». En passant à l’action, remplace GA ARU par SURU.",
+    "amorce": "Sensei ni",
+    "traduction": "Demander conseil au professeur",
+    "question": ""
   },
   "kakunin": {
     "japonais": "確認する",
     "kind": "Repère",
-    "astuce": "KAKU (certain) + NIN (reconnaître/confirmer) : tu coches deux fois une liste pour vérifier. KAKUNIN SURU."
+    "indice": "Juste avant d’envoyer un formulaire, quel bouton permet de vérifier ?",
+    "astuce": "Sur le bouton 確認, lis KAKU puis NIN. Le premier clic vérifie, le suivant envoie. Ajoute SURU au premier bouton.",
+    "amorce": "Yotei o",
+    "traduction": "Vérifier son planning",
+    "question": ""
   },
   "oshieru": {
     "japonais": "教える",
     "kind": "Rappel actif",
-    "astuce": "OSHIERU : OSHIETE KUDASAI (dites-moi / apprenez-moi, s'il vous plaît). Lorsque tu ne sais pas quelque chose, rappelle cette expression puis retrouve OSHIERU."
+    "indice": "Tu demandes le chemin avec « Oshiete kudasai ».",
+    "astuce": "Dans « dites-moi, s’il vous plaît », garde OSHIE et remplace TE par RU. Le même verbe sert à enseigner une langue.",
+    "amorce": "Nihongo o",
+    "traduction": "Enseigner le japonais",
+    "question": ""
   },
   "toru": {
     "japonais": "取る / 撮る",
     "kind": "Son-image",
-    "astuce": "« Tour » : fais le TOUR des monuments en prenant des photos. TOR rappelle TORU ; imagine aussi prendre ton carnet de notes."
+    "indice": "Depuis une tour, tu prends une photo puis des notes.",
+    "astuce": "La TOUR te rappelle TOR. Termine par U. Le son reste identique pour une photo, 撮る, et des notes, 取る.",
+    "amorce": "Shashin o",
+    "traduction": "Prendre une photo",
+    "question": ""
   },
   "ryokou": {
     "japonais": "旅行する",
     "kind": "Repère",
-    "astuce": "RYO (voyage) + KOU (aller) : ta valise quitte la maison. RYOKOU SURU ; ne confonds pas avec KENGAKU (visite pour apprendre)."
+    "indice": "Ton compagnon de voyage prépare son sac de voyage.",
+    "astuce": "Le voyageur se dit Ryokousha. Retire SHA, la personne. Avec RYOKOU et SURU, tu pars toi-même en voyage.",
+    "amorce": "Nihon o",
+    "traduction": "Voyager au Japon",
+    "question": ""
   },
   "kengaku": {
     "japonais": "見学する",
     "kind": "Repère",
-    "astuce": "KEN (voir) + GAKU (étudier) : tu observes un laboratoire pour apprendre. KENGAKU SURU."
+    "indice": "Tu entres dans une usine pour apprendre en regardant.",
+    "astuce": "KEN, voir, s’écrit avec 見 de Miru. GAKU rappelle l’étude. Mets « voir » puis « apprendre » dans cet ordre.",
+    "amorce": "Koujou o",
+    "traduction": "Visiter une usine",
+    "question": ""
   },
   "undou": {
     "japonais": "運動する",
     "kind": "Repère",
-    "astuce": "UN (mouvement/transport) + DOU (bouger) : tes jambes se mettent en mouvement. UNDOU SURU, faire de l'exercice."
+    "indice": "Sur le terrain, tu enfiles tes chaussures de sport.",
+    "astuce": "Elles s’appellent Undougutsu. Enlève les chaussures, GUTSU, et fais l’activité qui reste, UNDOU SURU.",
+    "amorce": "Mainichi",
+    "traduction": "Faire du sport chaque jour",
+    "question": ""
   },
   "omou": {
     "japonais": "思う",
-    "kind": "Son-image",
-    "astuce": "« Au mot ! » Un mot apparaît dans ta bulle de pensée, O-MOU. Tu ne le dis pas : tu le penses."
+    "kind": "Repère",
+    "indice": "Tu viens de donner ton avis en terminant par « … to omoimasu ».",
+    "astuce": "Dans cette fin de phrase, garde OMO et change IMASU en U. Tu obtiens la pensée dans sa forme simple.",
+    "amorce": "Ii to",
+    "traduction": "Penser que c’est bien",
+    "question": ""
   },
   "oboeru": {
     "japonais": "覚える",
-    "kind": "Rappel actif",
-    "astuce": "OBOERU : KOTOBA O OBOERU (mémoriser un mot). Cache OBOERU et complète KOTOBA O ___ ; rappelle ensuite OBOETA ! (je l'ai retenu !)."
+    "kind": "Son-image",
+    "indice": "Un renard a mémorisé tous tes mots de passe. Tu t’exclames « Oh ! Beau et rusé ! »",
+    "astuce": "Pour mémoriser, revois ce renard. « Oh ! BEAU Et RUsé ! » te donne les quatre temps O-BO-E-RU.",
+    "amorce": "Kotoba o",
+    "traduction": "Mémoriser un mot",
+    "question": ""
   },
   "kowareru": {
     "japonais": "壊れる",
-    "kind": "Son-image",
-    "astuce": "« Quoi ? » Ton robot se casse soudain et tu cries KO-WA ! KO-WA-RERU = se casser ; KO-WA-SU = casser quelque chose."
+    "kind": "Repère",
+    "indice": "Le robot tombe en panne tout seul. Personne ne l’a touché.",
+    "astuce": "Garde KOWA de Kowasu, casser. La panne arrive au robot, donc la fin devient RERU. Écoute le contraste avec KOWA-SU.",
+    "amorce": "Robotto ga",
+    "traduction": "Le robot se casse",
+    "question": ""
   },
   "kowasu": {
     "japonais": "壊す",
-    "kind": "Son-image",
-    "astuce": "« Quoi ? » Tu viens de casser ton robot ! KO-WA-SU ; le suffixe SU rappelle l'action que tu fais, RERU l'objet qui se casse."
+    "kind": "Repère",
+    "indice": "Un coup de coude, et tu casses le robot.",
+    "astuce": "Le robot pourrait se casser, KOWA-RERU. Ici tu causes les dégâts. Coupe la fin et donne un seul coup sur SU.",
+    "amorce": "Robotto o",
+    "traduction": "Casser le robot",
+    "question": ""
   },
   "naosu": {
     "japonais": "直す",
     "kind": "Son-image",
-    "astuce": "« Nao, SOS ! » Le robot Nao appelle à l'aide ; tu le répares. NAO-S(U), réparer, à distinguer de NAORU, se rétablir."
+    "indice": "Le petit robot NAO est en panne. Tu sors ton fer à souder.",
+    "astuce": "NAO, c’est le robot. Le S de Soudure donne la fin SU. NAO-SU, tu le répares. NAO-RU, il remarche.",
+    "amorce": "Robotto o",
+    "traduction": "Réparer le robot",
+    "question": ""
   },
   "naoru": {
     "japonais": "直る",
-    "kind": "Repère",
-    "astuce": "Le robot Nao est de nouveau opérationnel : NAO-RU. NAO-SU = tu le répares ; NAO-RU = il se rétablit."
+    "kind": "Son-image",
+    "indice": "Le petit robot NAO se remet à marcher tout seul.",
+    "astuce": "NAO repart sur ses roues. Le R des roues te donne la fin RU. Compare NAO-SU quand c’est toi qui le répares.",
+    "amorce": "Robotto ga",
+    "traduction": "Le robot remarche",
+    "question": ""
   },
   "owaru": {
     "japonais": "終わる",
-    "kind": "Rappel actif",
-    "astuce": "OWARU : SHIGOTO GA OWARU (le travail se termine). À la fin de ta journée, pense OWATTA ! (c'est fini !), puis retrouve la forme OWARU."
+    "kind": "Repère",
+    "indice": "À la fin du film, le générique affiche « Owari ».",
+    "astuce": "Owari, la fin. Change simplement le dernier I en U. Le film arrive à sa fin tout seul.",
+    "amorce": "Eiga ga",
+    "traduction": "Le film se termine",
+    "question": ""
   },
   "oeru": {
     "japonais": "終える",
     "kind": "Repère",
-    "astuce": "O-ERU partage l'idée de fin avec O-WARU. Tu poses le dernier point d'un rapport : SHIGOTO O OERU (achever un travail). OWARU : le travail se termine."
+    "indice": "Tu coches toi-même la dernière tâche de la journée.",
+    "astuce": "Le travail se termine, Owaru. Pour dire que tu l’achèves, garde O et remplace WARU par ERU.",
+    "amorce": "Shigoto o",
+    "traduction": "Finir son travail",
+    "question": ""
   },
   "hajimaru": {
     "japonais": "始まる",
     "kind": "Repère",
-    "astuce": "HAJI- commun à HAJIMARU/HAJIMERU. MARU : le cours commence de lui-même ; MERU : quelqu'un le commence. Imagine les deux étiquettes sur un interrupteur."
+    "indice": "La cloche sonne et le cours commence.",
+    "astuce": "Garde HAJIM de Hajimeru. Le cours démarre, HAJIM-ARU. Le professeur le lance, HAJIM-ERU. Seule la voyelle change.",
+    "amorce": "Jugyou ga",
+    "traduction": "Le cours commence",
+    "question": ""
   },
   "susumu": {
     "japonais": "進む",
-    "kind": "Rappel actif",
-    "astuce": "SUSUMU : MAE NI SUSUMU (avancer). Imagine un robot qui avance puis complète MAE NI ___. Le même verbe s'emploie pour un travail qui progresse."
+    "kind": "Son-image",
+    "indice": "Deux petits pas en avant, puis un grand.",
+    "astuce": "Sur chaque pas court, tu dis SU. Le grand pas termine sur MU. Fais réellement les trois pas en disant SU-SU-MU.",
+    "amorce": "Mae ni",
+    "traduction": "Avancer",
+    "question": ""
   },
   "komaru": {
     "japonais": "困る",
     "kind": "Son-image",
-    "astuce": "« Cauchemar » contient un son proche de KOMARU. Imagine être coincé dans un ascenseur et ne pas savoir quoi faire : KOMARU, être en difficulté."
+    "indice": "Une toupie se coince dans ta manche. Te voilà bien embêté !",
+    "astuce": "Toupie se dit KOMA. Ajoute RU quand elle se bloque. Si tu connais Komatta !, « quel embarras ! », remets RU à la place de TTA.",
+    "amorce": "Hontou ni",
+    "traduction": "Être vraiment embêté",
+    "question": ""
   },
   "henkou": {
     "japonais": "変更する",
     "kind": "Repère",
-    "astuce": "HEN (changer) + KOU (changer/remplacer) : un plan avant/après avec un élément remplacé. HENKOU SURU, modifier."
+    "indice": "Sur ta réservation, tu veux modifier l’horaire.",
+    "astuce": "Le bouton 変更 se lit HEN-KOU. HEN comme dans Henka, le changement. Ajoute SURU pour faire la modification.",
+    "amorce": "Yotei o",
+    "traduction": "Changer ses plans",
+    "question": ""
   },
   "tenken": {
     "japonais": "点検する",
     "kind": "Repère",
-    "astuce": "TEN (point) + KEN (examiner) : tu inspectes chaque point d'une checklist. TENKEN SURU."
+    "indice": "Tu inspectes une machine point par point.",
+    "astuce": "Un point, TEN. Un contrôle, KEN, comme dans Kensa, examen. À chaque point de contrôle, redis TEN-KEN.",
+    "amorce": "Kikai o",
+    "traduction": "Inspecter la machine",
+    "question": ""
   },
   "koshou": {
     "japonais": "故障する",
-    "kind": "Rappel actif",
-    "astuce": "KOSHOU SURU (故障する) : ton robot s’arrête avec un voyant d’erreur, il est en panne. ROBOTTO GA KOSHOU SHITA. Cache KOSHOU et complète la phrase. KOWASU, casser soi-même quelque chose, est différent."
+    "kind": "Son-image",
+    "indice": "Tu mets du poivre dans la machine. Panne immédiate !",
+    "astuce": "Le poivre, Koshou, a le même son que la panne. Imagine le poivrier coincé dans les rouages, puis ajoute SURU.",
+    "amorce": "Kikai ga",
+    "traduction": "La machine tombe en panne",
+    "question": ""
   },
   "utsuru": {
     "japonais": "映る",
     "kind": "Repère",
-    "astuce": "Rappelle le bloc GAMEN NI UTSURU (apparaître à l'écran) : cache UTSURU, puis complète. Compare UTSURU (image affichée) à MIRU (action de regarder)."
+    "indice": "Un visage apparaît sur l’écran de la caméra.",
+    "astuce": "Pour filmer, on dit Utsusu. Quand l’image apparaît à l’écran, garde UTSU et passe de SU à RU.",
+    "amorce": "Gamen ni",
+    "traduction": "Apparaître à l’écran",
+    "question": ""
   },
   "ganbaru": {
     "japonais": "頑張る",
     "kind": "Rappel actif",
-    "astuce": "GANBARU : GANBATTE ! est l'encouragement que tu entends au sport (« courage ! »). Retrouve la forme du dictionnaire GANBARU et imagine faire ton maximum."
+    "indice": "Tes coéquipiers t’encouragent avec « Ganbatte ! »",
+    "astuce": "Remplace le TTE du cri d’encouragement par RU. Tu passes de « fais de ton mieux ! » à l’action elle-même.",
+    "amorce": "Saigo made",
+    "traduction": "Tenir bon jusqu’au bout",
+    "question": ""
   },
   "wakaru": {
     "japonais": "分かる",
-    "kind": "Repère",
-    "astuce": "WAKA- comme WAKERU (séparer) : tu sépares un problème en morceaux et tu comprends enfin. WAKARU. Rappelle WAKATTA ! (j'ai compris !)."
+    "kind": "Rappel actif",
+    "indice": "Quelqu’un t’explique enfin le problème. « Wakatta ! »",
+    "astuce": "Dans « j’ai compris ! », garde WAKA et remplace TTA par RU. Même début dans Wakarimasen, « je ne comprends pas ».",
+    "amorce": "Imi ga",
+    "traduction": "Comprendre le sens",
+    "question": ""
   },
   "isogu": {
     "japonais": "急ぐ",
     "kind": "Rappel actif",
-    "astuce": "ISOGU : ISOIDE ! (dépêche-toi !). Imagine quelqu'un qui te presse à la gare, retrouve ISOIDE puis le verbe ISOGU."
+    "indice": "Tu cours après ton train et on te crie « Isoide ! »",
+    "astuce": "Le cri « dépêche-toi ! » commence par ISO. Remonte de IDE à GU comme dans Oyoide et Oyogu, nager.",
+    "amorce": "Eki e",
+    "traduction": "Se dépêcher d’aller à la gare",
+    "question": ""
   },
   "furu": {
     "japonais": "降る",
-    "kind": "Rappel actif",
-    "astuce": "FURU : AME GA FURU (il pleut), YUKI GA FURU (il neige). Imagine les deux précipitations et complète AME GA ___."
+    "kind": "Son-image",
+    "indice": "Sous la pluie, tu te réfugies dans un four.",
+    "astuce": "« Four » rappelle FUR. Ajoute U pour faire tomber la pluie ou la neige. Le sujet est ce qui tombe du ciel.",
+    "amorce": "Ame ga",
+    "traduction": "Il pleut",
+    "question": ""
   },
   "shitsumon": {
     "japonais": "質問する",
     "kind": "Repère",
-    "astuce": "SHITSU (questionner) + MON (demande/question) : un énorme point d'interrogation à deux parties SHITSU-MON. Ajoute SURU."
+    "indice": "Après ton exposé, tu entends « Shitsumon wa arimasu ka ? »",
+    "astuce": "On demande s’il y a des questions. Reprends le premier mot, SHITSU-MON, et ajoute SURU pour en poser une.",
+    "amorce": "Sensei ni",
+    "traduction": "Poser une question au professeur",
+    "question": ""
   },
   "haku": {
     "japonais": "履く",
-    "kind": "Rappel actif",
-    "astuce": "HAKU : KUTSU O HAKU (mettre ses chaussures). En te chaussant, retrouve KUTSU O ___. Pour une chemise, c'est KIRU."
+    "kind": "Son-image",
+    "indice": "Tu enfiles tes chaussures en poussant un grand « Ha ! »",
+    "astuce": "Le pied entre sur HA. Il se cale dans la chaussure, KUtsu, sur KU. Deux gestes, deux sons.",
+    "amorce": "Kutsu o",
+    "traduction": "Mettre ses chaussures",
+    "question": ""
   },
   "miseru": {
     "japonais": "見せる",
     "kind": "Repère",
-    "astuce": "MI (voir, comme MIRU) + SERU : MISERU, montrer pour que quelqu'un voie. Imagine deux personnes, une qui montre et l'autre qui regarde."
+    "indice": "Tu tournes ton écran pour faire voir la photo à quelqu’un.",
+    "astuce": "Pars de MI-RU, regarder. Glisse SE au milieu pour faire voir. MI-SE-RU, montrer.",
+    "amorce": "Shashin o",
+    "traduction": "Montrer une photo",
+    "question": ""
   },
   "okuru": {
     "japonais": "送る",
-    "kind": "Rappel actif",
-    "astuce": "OKURU : MEERU O OKURU (envoyer un e-mail). Imagine cliquer sur Envoyer, puis complète MEERU O ___. OKURERU signifie être en retard."
+    "kind": "Repère",
+    "indice": "Un colis arrive vers toi. Maintenant, renvoie-le !",
+    "astuce": "Tu connais KURU, venir. Ajoute O devant KURU pour faire le trajet dans l’autre sens, envoyer.",
+    "amorce": "Nimotsu o",
+    "traduction": "Envoyer un colis",
+    "question": ""
   },
   "kakaru": {
     "japonais": "かかる",
-    "kind": "Rappel actif",
-    "astuce": "JIKAN GA KAKARU (ça prend du temps). Rappelle ce bloc en regardant le temps du trajet, puis complète JIKAN GA ___ sans regarder."
+    "kind": "Repère",
+    "indice": "Le trajet coûte du temps. Pense au prix que tu as demandé au taxi.",
+    "astuce": "Ikura kakarimasu ka ? demande combien ça coûte. Remplace RIMASU par RU. Le même verbe mesure le temps que ça prend.",
+    "amorce": "Ichi jikan",
+    "traduction": "Ça prend une heure",
+    "question": ""
   },
   "katazukeru": {
     "japonais": "片付ける",
     "kind": "Repère",
-    "astuce": "KATAZUKE est le nom « rangement », lié à KATAZUKERU. Apprends KATAZUKERU avec HEYA O KATAZUKERU (ranger la pièce) ; complète la phrase sans regarder."
+    "indice": "Tu ranges tout ce qui traîne d’un seul côté de la pièce.",
+    "astuce": "KATA évoque un côté, comme dans Katate, une seule main. Puis TSUKERU devient ZUKERU dans ce mot. Range tout en deux blocs.",
+    "amorce": "Heya o",
+    "traduction": "Ranger la pièce",
+    "question": ""
   },
   "hazusu": {
     "japonais": "外す",
     "kind": "Son-image",
-    "astuce": "« Ah, zut ! » Tu dois retirer un connecteur de travers et cries HA-ZU ! HAZUSU = détacher."
+    "indice": "Tu enlèves le couvercle qui était censé rester en place.",
+    "astuce": "« C’est censé… » se dit HAZU. Le couvercle était censé tenir. Détache-le sur SU. HAZU-SU est ici un jeu de sons.",
+    "amorce": "Futa o",
+    "traduction": "Enlever le couvercle",
+    "question": ""
   },
   "iu": {
     "japonais": "言う",
     "kind": "Repère",
-    "astuce": "« IU » dans TO IU (qui s'appelle/dit) : imagine une bulle de dialogue contenant IU. Rappelle NAN TO IU ? (comment ça s'appelle ?) puis retrouve IU."
+    "indice": "Juste avant une citation, tu entends « … to iimasu ».",
+    "astuce": "Reprends le I de Iimasu et ajoute U. Les deux lettres s’écrivent IU, même si tu entends souvent un long « yuu ».",
+    "amorce": "Hontou no koto o",
+    "traduction": "Dire la vérité",
+    "question": ""
   },
   "dasu": {
     "japonais": "出す",
     "kind": "Repère",
-    "astuce": "Le D de DASU reprend le D de DERU : DERU, je sors moi-même ; DASU, je fais sortir un objet. Rappelle GOMI O DASU (sortir les poubelles)."
+    "indice": "Le papier sort de la poche parce que tu le tires.",
+    "astuce": "Le papier sort, Deru. Tu le fais sortir, Dasu. Associe le D commun à la sortie et le SU à ton geste.",
+    "amorce": "Kami o",
+    "traduction": "Sortir une feuille",
+    "question": ""
   },
   "yoyaku": {
     "japonais": "予約する",
     "kind": "Repère",
-    "astuce": "YO (à l'avance) + YAKU (engagement/promesse) : tu réserves une place avant le voyage. YOYAKU SURU."
+    "indice": "Tu réserves une table en faisant une promesse à l’avance.",
+    "astuce": "YO, à l’avance, comme dans Yotei, le programme. YAKU de Yakusoku, la promesse. Ajoute SURU à cette promesse anticipée.",
+    "amorce": "Seki o",
+    "traduction": "Réserver une place",
+    "question": ""
   },
   "seiri": {
     "japonais": "整理する",
-    "kind": "Repère",
-    "astuce": "SEI (ordonner) + RI (organisation) : chaque pièce de robot dans un compartiment étiqueté SEIRI. SEIRI SURU, organiser/trier."
+    "kind": "Son-image",
+    "indice": "Pour trier tes papiers, tu fais des séries de dossiers.",
+    "astuce": "La SÉRIE de dossiers te rappelle le son SEI-RI. Allonge le premier son et ajoute SURU pour les mettre en ordre.",
+    "amorce": "Shiryou o",
+    "traduction": "Classer des documents",
+    "question": ""
   },
   "oku": {
     "japonais": "置く",
-    "kind": "Rappel actif",
-    "astuce": "O-KU (おく) : pose ta clé sur la table. KAGI O TSUKUE NI OKU. Cache OKU, prends la clé et repose-la en retrouvant le mot. Ne confonds pas OKIRU, se lever."
+    "kind": "Son-image",
+    "indice": "Sur ton bureau, tu poses un gros cube.",
+    "astuce": "« Oh ! » quand tu le soulèves, puis le début de CUbe quand tu le poses. O puis KU, sur deux temps.",
+    "amorce": "Tsukue ni",
+    "traduction": "Poser sur le bureau",
+    "question": ""
   },
   "tetsudau": {
     "japonais": "手伝う",
-    "kind": "Repère",
-    "astuce": "TE (main) est un début utile : imagine une main qui vient soutenir la tienne. Rappelle TETSUDAU avec SHIGOTO O TETSUDAU (aider au travail), en cachant le verbe."
+    "kind": "Son-image",
+    "indice": "Pour donner un coup de main, quelle partie du corps tends-tu ?",
+    "astuce": "La main se dit TE. Puis TSUDA, comme le nom de famille japonais. Donne un coup de main à M. Tsuda et termine par U.",
+    "amorce": "Hikkoshi o",
+    "traduction": "Aider au déménagement",
+    "question": ""
   },
   "okureru": {
     "japonais": "遅れる",
-    "kind": "Rappel actif",
-    "astuce": "OKURERU : JUGYOU NI OKURERU (être en retard en cours). Imagine t'excuser avec OKURETE SUMIMASEN (désolé du retard) ; retrouve OKURERU."
+    "kind": "Repère",
+    "indice": "Tu dis au livreur en retard que tu avais demandé d’envoyer le colis hier.",
+    "astuce": "OKURU, envoyer. Le livreur a perdu du temps en route. Rallonge OKU avec RERU pour son retard.",
+    "amorce": "Densha ga",
+    "traduction": "Le train a du retard",
+    "question": ""
   },
   "matsu": {
     "japonais": "待つ",
-    "kind": "Rappel actif",
-    "astuce": "MATSU : CHOTTO MATTE (attends un peu). Imagine un coéquipier qui te demande d'attendre, puis retrouve la forme MATSU à partir de MATTE."
+    "kind": "Son-image",
+    "indice": "Tu attends ton ami sous un pin à la gare.",
+    "astuce": "Matsu, le pin, a le même son que « attendre ». À chaque rendez-vous, imagine ce pin planté devant la gare.",
+    "amorce": "Tomodachi o",
+    "traduction": "Attendre un ami",
+    "question": ""
   },
   "nigeru": {
     "japonais": "逃げる",
-    "kind": "Son-image",
-    "astuce": "« Ni guerre ! » Un personnage s'enfuit pour éviter une guerre. NI-GER rappelle NIGERU."
+    "kind": "Rappel actif",
+    "indice": "Dans un film, tout le monde crie « Nigete ! »",
+    "astuce": "Au cri de « fuyez ! », prends la fuite avec NIGE. Change seulement le TE final en RU.",
+    "amorce": "Koko kara",
+    "traduction": "S’enfuir d’ici",
+    "question": ""
   },
   "noru": {
     "japonais": "乗る",
-    "kind": "Son-image",
-    "astuce": "« Nord ! » Tu montes dans un train vers le Nord. NOR rappelle NORU, monter dans un véhicule."
+    "kind": "Repère",
+    "indice": "Tu montes dans le train en lisant le panneau « Noriba ».",
+    "astuce": "Noriba, le quai, est le lieu où on monte. Enlève BA, le lieu, puis change NORI en NORU.",
+    "amorce": "Densha ni",
+    "traduction": "Prendre le train",
+    "question": ""
   },
   "aruku": {
     "japonais": "歩く",
-    "kind": "Rappel actif",
-    "astuce": "ARUKU : EKI MADE ARUKU (marcher jusqu'à la gare). Imagine faire ce trajet à pied et complète EKI MADE ___."
+    "kind": "Son-image",
+    "indice": "Tes pieds te servent à avancer. Commence par « il y a » pour un objet.",
+    "astuce": "Tu sais déjà dire ARU. Ajoute un pas, KU, à la fin. Marche en trois temps, A-RU-KU.",
+    "amorce": "Eki made",
+    "traduction": "Marcher jusqu’à la gare",
+    "question": ""
   },
   "oriru": {
     "japonais": "降りる",
     "kind": "Rappel actif",
-    "astuce": "ORIRU : DENSHA O ORIRU (descendre du train). Imagine sortir à Tsukuba et complète DENSHA O ___. NORU, monter dans le train."
+    "indice": "Le bus approche de ton arrêt, tu annonces « Orimasu ! »",
+    "astuce": "Pour descendre, garde ORI de Orimasu, puis remplace MASU par RU. Trois temps pour les trois marches du bus.",
+    "amorce": "Basu o",
+    "traduction": "Descendre du bus",
+    "question": ""
   },
   "akeru": {
     "japonais": "開ける",
-    "kind": "Repère",
-    "astuce": "A-KÉ-RU (あける) : imagine ta main qui ouvre la porte. DOA O AKERU. La porte s’ouvre toute seule : DOA GA AKU. Cache AKERU, puis retrouve « j’ouvre la porte » ; l’opposé est SHIMERU (fermer)."
+    "kind": "Son-image",
+    "indice": "Tu ouvres une porte secrète pour voir sur quelle rue elle donne.",
+    "astuce": "« À QUElle RUe mène cette porte ? » Repère A, KE, RU dans cet ordre. DOA O AKERU, tu ouvres la porte. DOA GA AKU, elle s’ouvre.",
+    "amorce": "Doa o",
+    "traduction": "Ouvrir une porte",
+    "question": "Ouvrir (une porte)"
   },
   "yasumu": {
     "japonais": "休む",
-    "kind": "Rappel actif",
-    "astuce": "YASUMU : YASUMI signifie repos ou congé. Imagine ta journée de repos et retrouve YASUMU. KYOU WA YASUMU (aujourd'hui je me repose / je prends congé)."
+    "kind": "Repère",
+    "indice": "Au moment de te reposer, tu entends « Oyasumi ! »",
+    "astuce": "Enlève le O de la formule de bonne nuit. Change le dernier I de Yasumi, le repos, en U.",
+    "amorce": "Sukoshi",
+    "traduction": "Se reposer un peu",
+    "question": ""
   },
   "chuui": {
     "japonais": "注意する",
     "kind": "Repère",
-    "astuce": "CHUU (porter/diriger son attention) + I (esprit/intention) : un panneau Attention ! CHUUI SURU."
+    "indice": "Un panneau jaune te prévient du danger.",
+    "astuce": "Sur le panneau 注意, lis CHUU puis I. Reprends l’avertissement et ajoute SURU pour faire attention.",
+    "amorce": "Kuruma ni",
+    "traduction": "Faire attention aux voitures",
+    "question": ""
   },
   "hanasu": {
     "japonais": "話す",
-    "kind": "Rappel actif",
-    "astuce": "HANASU : NIHONGO O HANASU (parler japonais). Imagine parler avec tes collègues et retrouve le verbe dans NIHONGO O ___. HANASHI, conversation/récit, appartient à la même famille."
+    "kind": "Son-image",
+    "indice": "Une fleur se met à parler dans ton micro.",
+    "astuce": "Fleur se dit HANA. Imagine les pétales comme des lèvres. Sur le dernier souffle, ajoute SU.",
+    "amorce": "Nihongo o",
+    "traduction": "Parler japonais",
+    "question": ""
   },
   "tasukeru": {
     "japonais": "助ける",
-    "kind": "Rappel actif",
-    "astuce": "TA-SU-KE-RU (たすける) : imagine un ami encerclé par des cartons trop lourds et toi qui viens l’aider. TOMODACHI O TASUKERU. Cache TASUKERU et demande-toi quel verbe signifie porter secours."
+    "kind": "Repère",
+    "indice": "Quelqu’un tombe à l’eau et crie « Tasukete ! »",
+    "astuce": "Cet appel au secours te donne TASUKE. Remplace le TE du cri par RU pour aller secourir la personne.",
+    "amorce": "Hito o",
+    "traduction": "Secourir quelqu’un",
+    "question": ""
   },
   "tanoshimu": {
     "japonais": "楽しむ",
-    "kind": "Repère",
-    "astuce": "TANOSHII (agréable/amusant) et TANOSHIMU (profiter/s'amuser) partagent TANOSHI. Imagine un match TANOSHII que tu apprécies."
+    "kind": "Rappel actif",
+    "indice": "La fête est tellement amusante que tu dis « Tanoshii ! »",
+    "astuce": "Dans Tanoshii, amusant, garde TANOSHI. Change le dernier I en MU pour passer du plaisir à l’action d’en profiter.",
+    "amorce": "Ryokou o",
+    "traduction": "Profiter du voyage",
+    "question": ""
   },
   "tsukeru": {
     "japonais": "つける",
-    "kind": "Rappel actif",
-    "astuce": "DENKI O TSUKERU (allumer la lumière). Cache TSUKERU puis complète DENKI O ___ ; inverse avec DENKI O KESU (éteindre). TSUKERU s'utilise aussi pour attacher."
+    "kind": "Repère",
+    "indice": "La lumière s’allume quand tu touches l’interrupteur.",
+    "astuce": "La lumière s’allume, Tsuku. C’est toi qui l’allumes, TSUK-ERU. Le geste sur l’interrupteur ajoute le son E.",
+    "amorce": "Denki o",
+    "traduction": "Allumer la lumière",
+    "question": ""
   },
   "tsukareru": {
     "japonais": "疲れる",
     "kind": "Rappel actif",
-    "astuce": "TSUKARERU : après le volley tu dis TSUKARETA ! (« je suis fatigué »). Pars de ce mot entendu dans la vie, puis retrouve TSUKARERU."
+    "indice": "Après le match, tu souffles « Tsukareta ! »",
+    "astuce": "« Je suis crevé ! » contient déjà TSUKARE. Remplace le TA de la fatigue ressentie par RU.",
+    "amorce": "Shigoto de",
+    "traduction": "Être fatigué par le travail",
+    "question": ""
   },
   "korobu": {
     "japonais": "転ぶ",
     "kind": "Son-image",
-    "astuce": "« Corbeau ! » Tu trébuches sur un corbeau et tombes. KO-RO-B rappelle le mot corbeau."
+    "indice": "Une roue roule, roule… et le cycliste tombe.",
+    "astuce": "Le bruit de ce qui roule est Koro-koro. Garde un seul KORO et termine par BU au moment de la chute.",
+    "amorce": "Michi de",
+    "traduction": "Tomber dans la rue",
+    "question": ""
   },
   "taoreru": {
     "japonais": "倒れる",
-    "kind": "Repère",
-    "astuce": "TAORERU (たおれる) : imagine un arbre debout qui tombe d’un seul bloc. KI GA TAORERU. Cache le verbe ; à distinguer de KOROBU, trébucher ou tomber en marchant."
+    "kind": "Son-image",
+    "indice": "La tour s’effondre, comme un arbre qui se brise.",
+    "astuce": "Oreru signifie se briser, se plier. Imagine TA tour qui se plie. TA + ORERU te donne le verbe entier.",
+    "amorce": "Ki ga",
+    "traduction": "L’arbre tombe",
+    "question": ""
   },
   "sawaru": {
     "japonais": "触る",
-    "kind": "Rappel actif",
-    "astuce": "SA-WA-RU : pose doucement ta main sur un objet pour le toucher. TE DE SAWARU. Cache SAWARU puis fais le geste et rappelle le mot."
+    "kind": "Son-image",
+    "indice": "Au musée, tu touches la statue et le gardien te lance « Ça va ?! »",
+    "astuce": "Imagine qu’il prononce le V comme un W. « Ça wa ? » donne SA-WA. Retire la main sur RU.",
+    "amorce": "Te de",
+    "traduction": "Toucher de la main",
+    "question": ""
   },
   "shimeru": {
     "japonais": "閉める",
-    "kind": "Rappel actif",
-    "astuce": "SHIMERU : DOA O SHIMERU (fermer la porte). Retrouve le verbe dans DOA O ___ ; AKERU, ouvrir. SHIMARU, la porte se ferme."
+    "kind": "Repère",
+    "indice": "Le magasin annonce « Shimekiri », la date limite. Le guichet ferme.",
+    "astuce": "SHIME est aussi le début de Shimekiri. À l’heure limite, imagine le guichet qui se ferme. SHIME puis RU.",
+    "amorce": "Doa o",
+    "traduction": "Fermer la porte",
+    "question": ""
   },
   "kesu": {
     "japonais": "消す",
-    "kind": "Rappel actif",
-    "astuce": "KESU : DENKI O KESU (éteindre la lumière), MOJI O KESU (effacer des lettres). Cache KESU et retrouve le mot commun aux deux actions."
+    "kind": "Repère",
+    "indice": "Tu éteins la lampe avec une gomme géante.",
+    "astuce": "La gomme s’appelle Keshi-gomu. Retire GOMU et change KESHI en KESU. Effacer un trait et éteindre la lumière partagent le même verbe.",
+    "amorce": "Denki o",
+    "traduction": "Éteindre la lumière",
+    "question": ""
   },
   "suu": {
     "japonais": "吸う",
     "kind": "Son-image",
-    "astuce": "« Souuu » : aspire par une paille gigantesque en imaginant ce son. SUU, aspirer/fumer."
+    "indice": "Aspire bruyamment de l’air entre tes dents.",
+    "astuce": "Fais durer le souffle « suuu ». Tiens-le sur deux temps, SU puis U. Le bruit de l’aspiration est presque le mot.",
+    "amorce": "Iki o",
+    "traduction": "Inspirer",
+    "question": ""
   },
   "souji": {
     "japonais": "掃除する",
-    "kind": "Son-image",
-    "astuce": "« Sous le jet » : tu passes ton salon entier sous un jet d'eau géant pour le nettoyer. SOU-JI rappelle « sous le jet »."
+    "kind": "Repère",
+    "indice": "Le robot aspirateur porte le nom de son métier.",
+    "astuce": "Un aspirateur se dit Soujiki. Enlève KI, la machine, et remplace-le par SURU pour faire le ménage.",
+    "amorce": "Heya o",
+    "traduction": "Nettoyer la pièce",
+    "question": ""
   },
   "asobu": {
     "japonais": "遊ぶ",
     "kind": "Rappel actif",
-    "astuce": "ASOBU : TOMODACHI TO ASOBU (s'amuser/passer du temps avec des amis). Cache ASOBU puis complète TOMODACHI TO ___."
+    "indice": "Un enfant te tire par la manche en disant « Asobou ! »",
+    "astuce": "« On joue ? » te donne ASOB. Remplace le OU de l’invitation par U pour retrouver le dictionnaire.",
+    "amorce": "Tomodachi to",
+    "traduction": "S’amuser avec un ami",
+    "question": ""
   },
   "narau": {
     "japonais": "習う",
-    "kind": "Repère",
-    "astuce": "NARAU : un apprenti imite son professeur. Rappelle SENSEI NI NARAU (apprendre auprès du professeur) et distingue MANABU (apprendre plus généralement)."
+    "kind": "Son-image",
+    "indice": "Tu vas à Nara pour prendre un cours auprès d’un maître.",
+    "astuce": "Garde la ville de NARA et ajoute U. Le maître qui t’apprend la technique est introduit par NI.",
+    "amorce": "Sensei ni",
+    "traduction": "Apprendre auprès d’un professeur",
+    "question": ""
   },
   "tobu": {
     "japonais": "跳ぶ",
     "kind": "Son-image",
-    "astuce": "« Toboggan » : au bout d'un toboggan, tu sautes dans les airs. TO-BO rappelle TOBU."
+    "indice": "Un ballon saute par-dessus ton bol de tofu.",
+    "astuce": "Le tofu te donne TO-FU. Sur l’impact, change FU en BU. TO au décollage, BU à la réception.",
+    "amorce": "Takaku",
+    "traduction": "Sauter haut",
+    "question": ""
   },
   "utsu": {
     "japonais": "打つ",
-    "kind": "Rappel actif",
-    "astuce": "UTSU : BOORU O UTSU (frapper le ballon). Visualise ta frappe au volley et complète BOORU O ___ avant de lire la réponse."
+    "kind": "Repère",
+    "indice": "Au volley, tu cries « Utte ! » au moment de la passe.",
+    "astuce": "Utte !, « frappe ! », donne U. Remonte de TTE à TSU comme dans Tatte, debout, et Tatsu, se lever. Tu frappes sur le TSU.",
+    "amorce": "Booru o",
+    "traduction": "Frapper le ballon",
+    "question": ""
   },
   "yaru": {
     "japonais": "やる",
     "kind": "Rappel actif",
-    "astuce": "YARU : YAROU ! (« on le fait ! »), comme avant un match. Remonte de YAROU à YARU, faire en langage familier."
+    "indice": "Juste avant un défi, tu annonces « Yatta ! » comme si tu l’avais déjà fait.",
+    "astuce": "Yatta !, « je l’ai fait ! », remonte à YA-RU. Change TTA en RU, comme dans Wakatta et Wakaru.",
+    "amorce": "Geemu o",
+    "traduction": "Jouer à un jeu",
+    "question": ""
   },
   "katsu": {
     "japonais": "勝つ",
-    "kind": "Rappel actif",
-    "astuce": "KATSU : KATTA ! (on a gagné !). Imagine ton équipe qui célèbre sa victoire, puis retrouve la forme du dictionnaire KATSU. MAKERU, perdre."
+    "kind": "Son-image",
+    "indice": "Après ta victoire, on t’offre un bol de riz garni d’une escalope panée.",
+    "astuce": "Le bol s’appelle KATSU-don. Laisse le bol, DON, et garde KATSU, le son de la victoire. C’est un jeu de mots japonais.",
+    "amorce": "Shiai ni",
+    "traduction": "Gagner un match",
+    "question": ""
   },
   "makeru": {
     "japonais": "負ける",
-    "kind": "Son-image",
-    "astuce": "« Maquereau » : un maquereau perd un match parce qu'il ne peut pas frapper la balle. MA-KE-R rappelle MAKERU."
+    "kind": "Rappel actif",
+    "indice": "Avant le match, tu te répètes « Makenai ! »",
+    "astuce": "« Je ne perdrai pas ! » donne MAKE. Enlève la négation NAI et remets RU. Le résultat est justement ce que tu veux éviter.",
+    "amorce": "Shiai ni",
+    "traduction": "Perdre un match",
+    "question": ""
   },
   "noboru": {
     "japonais": "登る",
-    "kind": "Rappel actif",
-    "astuce": "NOBORU : YAMA NI NOBORU (grimper une montagne). Imagine la montée du mont Tsukuba et complète YAMA NI ___."
+    "kind": "Repère",
+    "indice": "Un immense poisson grimpe au mât le jour des enfants.",
+    "astuce": "Les carpes en tissu s’appellent Koi-nobori. Retire KOI, la carpe, et change le dernier I en U. La carpe remonte le mât.",
+    "amorce": "Yama ni",
+    "traduction": "Gravir une montagne",
+    "question": ""
   },
   "tsukaeru": {
     "japonais": "使える",
     "kind": "Repère",
-    "astuce": "TSUKAU (utiliser) → TSUKAERU (pouvoir utiliser) : la forme potentielle ajoute le son E avant RU. Imagine l'outil enfin utilisable."
+    "indice": "Tu branches un outil. Il fonctionne, tu peux t’en servir !",
+    "astuce": "Pars de TSUKAU, utiliser. Remplace son U final par ERU. Ce petit E ajoute la possibilité de s’en servir.",
+    "amorce": "Kono kaado ga",
+    "traduction": "Cette carte est utilisable",
+    "question": ""
   },
   "atsumeru": {
     "japonais": "集める",
-    "kind": "Rappel actif",
-    "astuce": "ATSUMERU : DATA O ATSUMERU (collecter des données). Cache le verbe puis retrouve-le. Ensuite DATA O MATOMERU (synthétiser ces données) ; collecte d'abord, synthèse ensuite."
+    "kind": "Son-image",
+    "indice": "Il fait si chaud que tu récupères tous les ventilateurs du quartier.",
+    "astuce": "Atsui !, « il fait chaud ! ». Garde ATSU et ajoute MERU, la même fin que dans Matomeru, rassembler en un tout.",
+    "amorce": "Kitte o",
+    "traduction": "Collectionner les timbres",
+    "question": ""
   },
   "sagasu": {
     "japonais": "探す",
     "kind": "Son-image",
-    "astuce": "« Ça gaze ? » Tu cherches une fuite de gaz avec une loupe immense. SA-GA rappelle SAGASU."
+    "indice": "Tu cherches ton tome préféré d’une longue saga.",
+    "astuce": "Sur l’étagère, la SAGA te donne les deux premiers sons. Ajoute SU en fouillant sous les livres.",
+    "amorce": "Kagi o",
+    "traduction": "Chercher ses clés",
+    "question": ""
   },
   "mitsukeru": {
     "japonais": "見つける",
     "kind": "Repère",
-    "astuce": "MI (voir, comme MIRU) + TSUKERU ici : imagine que tes yeux repèrent enfin la clé. Rappelle SAGASU (chercher) → MITSUKERU (trouver)."
+    "indice": "Tu as enfin mis les yeux sur les clés perdues.",
+    "astuce": "MI, le regard de Miru, puis TSUKERU, attacher. Imagine que ton regard s’accroche aux clés au moment où tu les trouves.",
+    "amorce": "Kagi o",
+    "traduction": "Trouver ses clés",
+    "question": ""
   },
   "naku": {
     "japonais": "泣く",
     "kind": "Rappel actif",
-    "astuce": "NAKU : AKACHAN GA NAKU (le bébé pleure). Imagine le bébé en larmes et complète AKACHAN GA ___. WARAU, rire."
+    "indice": "Un enfant pleure. Tu lui tends un mouchoir en disant « Nakanaide ».",
+    "astuce": "« Ne pleure pas » commence par NAKA. Retire NAIDE et remplace le dernier A par U. Les deux sanglots donnent NA-KU.",
+    "amorce": "Akachan ga",
+    "traduction": "Le bébé pleure",
+    "question": ""
   },
   "tsutaeru": {
     "japonais": "伝える",
-    "kind": "Repère",
-    "astuce": "TSUTA- partagé avec TSUTAWARU (se transmettre) : imagine un message qui passe de main en main. Rappelle MESSAGE O TSUTAERU (transmettre un message)."
+    "kind": "Son-image",
+    "indice": "Un message voyage le long d’une liane entre deux maisons.",
+    "astuce": "Une liane se dit TSUTA. Le message glisse sur la liane et arrive sur ERU. TSUTA-ERU, transmettre.",
+    "amorce": "Kimochi o",
+    "traduction": "Exprimer ses sentiments",
+    "question": ""
   },
   "motsu": {
     "japonais": "持つ",
-    "kind": "Rappel actif",
-    "astuce": "MOTSU : KABAN O MOTSU (porter un sac). Cache MOTSU et complète ; MO- est l'indice de départ. Imagine ensuite tenir une bouteille."
+    "kind": "Repère",
+    "indice": "Tu portes une grosse boule de mochi dans chaque main.",
+    "astuce": "MOCHI, c’est aussi le début de Mochimasu, je porte. Pour revenir au dictionnaire, passe de CHIMASU à TSU.",
+    "amorce": "Kaban o",
+    "traduction": "Porter un sac",
+    "question": ""
   },
   "shimaru": {
     "japonais": "閉まる",
     "kind": "Repère",
-    "astuce": "SHIMA- comme dans SHIMERU : SHIMARU, la porte se ferme seule ; SHIMERU, tu la fermes. Le A de MARU évoque l'état automatique."
+    "indice": "À la gare, les portes se ferment et tu entends « Doa ga shimarimasu ».",
+    "astuce": "Garde SHIMA et transforme RIMASU en RU. Les portes se ferment, SHIM-ARU. Tu les fermes, SHIM-ERU.",
+    "amorce": "Doa ga",
+    "traduction": "La porte se ferme",
+    "question": ""
   },
   "jouhou_koukan": {
     "japonais": "情報交換する",
     "kind": "Repère",
-    "astuce": "JOUHOU (information) + KOUKAN (échange) : deux collègues s'échangent leurs fiches d'information. Ajoute SURU au bloc."
+    "indice": "Deux collègues échangent des fiches d’information.",
+    "astuce": "Sur les fiches, JOUHOU, information. Au moment de les croiser, KOUKAN, échange. Dis le contenu, puis le geste, puis SURU.",
+    "amorce": "Tomodachi to",
+    "traduction": "Échanger des informations avec un ami",
+    "question": ""
   },
   "shuuchuu": {
     "japonais": "集中する",
     "kind": "Repère",
-    "astuce": "SHUU (rassembler) + CHUU (centre) : concentre toute ton attention en un point au centre de la cible. SHUUCHUU SURU."
+    "indice": "Tous les regards se rassemblent en un seul point au centre.",
+    "astuce": "SHUU, rassembler, s’écrit 集 comme Atsumeru. CHUU, le centre, s’écrit 中. Ramène tout au centre et ajoute SURU.",
+    "amorce": "Benkyou ni",
+    "traduction": "Se concentrer sur ses études",
+    "question": ""
   },
   "yaku_ni_tatsu": {
     "japonais": "役に立つ",
     "kind": "Repère",
-    "astuce": "YAKU (utilité/rôle) + NI + TATSU (se tenir debout) : un outil tient son rôle et sert à quelque chose. YAKU NI TATSU."
+    "indice": "Sur scène, un acteur se lève au moment où on a besoin de lui.",
+    "astuce": "YAKU, son rôle. NI, à. TATSU, se tenir debout. L’acteur se dresse pour remplir son rôle et rend service.",
+    "amorce": "Shigoto de",
+    "traduction": "Être utile au travail",
+    "question": ""
   },
   "oshaberi": {
     "japonais": "おしゃべりする",
     "kind": "Repère",
-    "astuce": "SHABERU (bavarder) → OSHABERI (bavardage), ajoute SURU. Imagine le chat bavard de SHABERU qui tient un salon de papotage."
+    "indice": "Une longue conversation entre amis, pour le plaisir de parler.",
+    "astuce": "Pars de Shaberu, bavarder. Transforme-le en nom, SHABERI, mets O devant et SURU derrière.",
+    "amorce": "Tomodachi to",
+    "traduction": "Bavarder avec un ami",
+    "question": ""
   },
   "erabu": {
     "japonais": "選ぶ",
-    "kind": "Rappel actif",
-    "astuce": "ERABU : HITOTSU ERABU (en choisir un). Trois objets sont devant toi : choisis-en un. Cache le verbe après avoir dit HITOTSU ERABU."
+    "kind": "Son-image",
+    "indice": "Face à une rangée de glaces, tu pointes le parfum à l’érable.",
+    "astuce": "Le début d’« érable » donne E-RA-B. Ajoute U aussitôt après B pour faire ton choix.",
+    "amorce": "Hitotsu",
+    "traduction": "En choisir un",
+    "question": ""
   },
   "wasureru": {
     "japonais": "忘れる",
     "kind": "Rappel actif",
-    "astuce": "WASURERU : WASURETA ! (« j'ai oublié ! »). Imagine tes clés laissées au labo ; retrouve la forme du dictionnaire à partir de ce cri."
+    "indice": "La porte claque. Tes clés sont restées à l’intérieur !",
+    "astuce": "« Ah, wasureta ! » veut dire « j’ai oublié ! ». Garde WASURE. Laisse le TA du passé avec les clés et repars avec RU.",
+    "amorce": "Kagi o",
+    "traduction": "Oublier ses clés",
+    "question": ""
   },
   "otosu": {
     "japonais": "落とす",
-    "kind": "Rappel actif",
-    "astuce": "OTOSU : SAIFU O OTOSU (faire tomber/perdre son portefeuille). Imagine le portefeuille tombant de ta poche et complète SAIFU O ___ sans regarder."
+    "kind": "Son-image",
+    "indice": "Ton téléphone tombe par terre avec un bruit sec.",
+    "astuce": "Le bruit se dit OTO. Ajoute SU, car c’est toi qui as fait tomber le téléphone. OTO-SU.",
+    "amorce": "Sumaho o",
+    "traduction": "Faire tomber son téléphone",
+    "question": ""
   },
   "hiraku": {
     "japonais": "開く",
     "kind": "Son-image",
-    "astuce": "Hiraku : imagine que tu OUVRES un atlas géant à la page de l’IRAK. Le nom IRAK est presque le verbe : H + IRAK + U = HIRAKU, prononcé HI-RA-KU (ひらく). Rappelle cette image en ouvrant un livre : HON O HIRAKU."
+    "indice": "Ouvre ton cahier de hiragana à la page du signe く.",
+    "astuce": "Prends HIRA au début de HIRA-gana et lis く, KU. HIRA + KU. À chaque ouverture du cahier, cherche le signe く.",
+    "amorce": "Hon o",
+    "traduction": "Ouvrir un livre",
+    "question": "Ouvrir (un livre)"
   },
   "torikaeru": {
     "japonais": "取り替える",
     "kind": "Repère",
-    "astuce": "TORI (prendre, de TORU) + KAERU (changer/remplacer dans ce composé) : prends l'ancienne pile et remplace-la par une neuve."
+    "indice": "Tu retires la pile usée puis tu la changes.",
+    "astuce": "Deux gestes dans l’ordre. TORI vient de Toru, prendre. KAERU, changer, remplace la pile. Recoller les deux donne le verbe.",
+    "amorce": "Denchi o",
+    "traduction": "Remplacer les piles",
+    "question": ""
   },
   "arau": {
     "japonais": "洗う",
-    "kind": "Rappel actif",
-    "astuce": "ARAU : TE O ARAU (se laver les mains). Quand tu te laves les mains, rappelle TE O ___ sans aide. HA O MIGAKU, se brosser les dents."
+    "kind": "Repère",
+    "indice": "Tu laves tes mains en frottant chaque doigt, du pouce à l’auriculaire.",
+    "astuce": "Au lavabo, reconnais Tearai, le lavage des mains. Retire TE, main, et change le I de ARAI en U.",
+    "amorce": "Te o",
+    "traduction": "Se laver les mains",
+    "question": ""
   },
   "tsutsumu": {
     "japonais": "包む",
     "kind": "Son-image",
-    "astuce": "« Tout sous mousse » : tu emballes un robot entièrement sous de la mousse protectrice. TSU-TSU-MU rappelle « tout sous mousse »."
+    "indice": "Pour emballer un cadeau, replie deux coins puis ferme le paquet.",
+    "astuce": "Un premier pli sur TSU, un deuxième sur TSU. Le ruban referme le tout sur MU. Répète les gestes en rythme.",
+    "amorce": "Purezento o",
+    "traduction": "Emballer un cadeau",
+    "question": ""
   },
   "harau": {
     "japonais": "払う",
-    "kind": "Rappel actif",
-    "astuce": "HA-RA-U : imagine que tu passes ta carte bancaire à la caisse et que la facture disparaît. OKANE O HARAU (payer de l’argent). Cache HARAU et retrouve-le."
+    "kind": "Son-image",
+    "indice": "Tu paies avec un billet qui sort de ton ventre.",
+    "astuce": "Le ventre se dit HARA. Tire un billet de ton nombril et ajoute U. Pour laver, Arau, le H a disparu.",
+    "amorce": "Okane o",
+    "traduction": "Payer",
+    "question": ""
   },
   "kariru": {
     "japonais": "借りる",
-    "kind": "Rappel actif",
-    "astuce": "KARIRU : HON O KARIRU (emprunter un livre). Le livre vient vers toi. Complète HON O ___ ; KASU, prêter ; KAESU, rendre."
+    "kind": "Repère",
+    "indice": "À la bibliothèque, tu présentes ta carte pour emprunter un livre.",
+    "astuce": "« Puis-je l’emprunter ? », Karite mo ii ? Garde KARI de la demande et remplace TE par RU. L’emprunteur garde le I, le prêteur dit Kasu.",
+    "amorce": "Hon o",
+    "traduction": "Emprunter un livre",
+    "question": ""
   },
   "kasu": {
     "japonais": "貸す",
-    "kind": "Repère",
-    "astuce": "KA-SU : tu prêtes ta clé à un ami, elle quitte ta main. KAGI O KASU. KARI-RU : tu empruntes sa clé. Cache les deux mots et retrouve celui correspondant à chaque flèche."
+    "kind": "Son-image",
+    "indice": "Tu prêtes ton parapluie et il revient cassé.",
+    "astuce": "Le début de « cassé » donne KAS. Ajoute U. Toi, tu prêtes, KASU. Ton ami emprunte, KARIRU.",
+    "amorce": "Kasa o",
+    "traduction": "Prêter un parapluie",
+    "question": ""
   },
   "kaesu": {
     "japonais": "返す",
     "kind": "Repère",
-    "astuce": "KAE- dans KAERU (rentrer/revenir) et KAESU (rendre). Imagine un livre qui retourne chez son propriétaire : KAESU."
+    "indice": "Tu rends le livre et il rentre chez lui.",
+    "astuce": "Le livre rentre, KAE-RU. Tu le fais rentrer chez son propriétaire, KAE-SU. Le S rappelle que tu le restitues.",
+    "amorce": "Hon o",
+    "traduction": "Rendre un livre",
+    "question": ""
   },
   "todoku": {
     "japonais": "届く",
     "kind": "Son-image",
-    "astuce": "« Ton doc ! » Ton document arrive enfin dans ta boîte aux lettres. TO-DO-K rappelle TODOKU."
+    "indice": "Le colis arrive enfin. Tu entends deux coups à la porte.",
+    "astuce": "TO, DO, les deux coups. Le coursier te tend le colis sur KU. Pour le colis qui arrive, garde la fin courte.",
+    "amorce": "Nimotsu ga",
+    "traduction": "Le colis arrive",
+    "question": ""
   },
   "todokeru": {
     "japonais": "届ける",
-    "kind": "Repère",
-    "astuce": "TODO- comme TODOKU (arriver) : TODOKERU, le livreur fait arriver le document ; TODOKU, le document arrive."
+    "kind": "Son-image",
+    "indice": "Tu es le livreur. Après les deux coups, tu dois encore tendre le colis.",
+    "astuce": "Le colis arrive, TODO-KU. Pour le livrer toi-même, allonge le dernier geste, TODO-KERU.",
+    "amorce": "Nimotsu o",
+    "traduction": "Livrer un colis",
+    "question": ""
   },
   "maniau": {
     "japonais": "間に合う",
     "kind": "Repère",
-    "astuce": "MANIAU : MA (intervalle/temps) + NI + AU (convenir). JIKAN NI MANIAU, être à temps. Imagine les portes du train qui se ferment juste après toi."
+    "indice": "Les portes du train se ferment juste après ton passage.",
+    "astuce": "MA, l’intervalle entre les portes. NI, dans. AU, correspondre. Tu tombes pile dans le créneau, MA-NI-AU.",
+    "amorce": "Densha ni",
+    "traduction": "Arriver à temps pour le train",
+    "question": ""
   },
   "ukabu": {
     "japonais": "浮かぶ",
-    "kind": "Repère",
-    "astuce": "UKABU : imagine une feuille qui flotte sur l’eau, puis une idée qui surgit dans ta tête. IDEA GA UKABU. Cache UKABU et retrouve les deux sens : flotter, venir à l’esprit."
+    "kind": "Son-image",
+    "indice": "Un navet flotte dans ta soupe miso. « Ouh ! »",
+    "astuce": "Le « ouh ! » te donne U. Navet se dit KABU. Regarde ce U-KABU qui remonte à la surface. Une idée aussi peut surgir ainsi.",
+    "amorce": "Mizu ni",
+    "traduction": "Flotter sur l’eau",
+    "question": ""
   },
   "ukaberu": {
     "japonais": "浮かべる",
     "kind": "Repère",
-    "astuce": "UKA- comme UKABU (flotter) : UKABERU, faire flotter un bateau ; UKABU, le bateau flotte. Imagine la main qui le met à l'eau."
+    "indice": "Tu poses un petit bateau sur l’eau pour le faire flotter.",
+    "astuce": "Il flotte, UKAB-U. Tu le fais flotter, UKAB-ERU. Place le bateau sur le E supplémentaire.",
+    "amorce": "Fune o",
+    "traduction": "Mettre un bateau à flot",
+    "question": ""
   },
   "mazeru": {
     "japonais": "混ぜる",
-    "kind": "Rappel actif",
-    "astuce": "MAZERU : TAMAGO O MAZERU (mélanger les œufs). Imagine préparer une omelette et compléter TAMAGO O ___ en remuant."
+    "kind": "Son-image",
+    "indice": "Tu plonges une cuillère dans un bol de maïs et de zeste.",
+    "astuce": "MAïs puis ZEste donnent MA-ZE. Ajoute RU en tournant la cuillère. L’ordre des ingrédients te donne le mot.",
+    "amorce": "Tamago o",
+    "traduction": "Mélanger les œufs",
+    "question": ""
   },
   "yaku": {
     "japonais": "焼く",
-    "kind": "Son-image",
-    "astuce": "Un YAK (animal) fait griller des légumes au barbecue : YAK-U, griller/cuire."
+    "kind": "Repère",
+    "indice": "Le serveur pose des yakitori sur le gril.",
+    "astuce": "YAKI de Yakitori, poulet grillé, indique la cuisson. Change simplement le I en U pour retrouver le verbe.",
+    "amorce": "Niku o",
+    "traduction": "Faire griller de la viande",
+    "question": ""
   },
   "niru": {
     "japonais": "煮る",
-    "kind": "Rappel actif",
-    "astuce": "NIRU : YASAI O NIRU (faire mijoter des légumes). Imagine une casserole et complète YASAI O ___. YAKU, griller."
+    "kind": "Repère",
+    "indice": "Un plat mijoté est posé devant toi. Son nom est Nimono.",
+    "astuce": "Dans NI-MONO, MONO est la chose. Garde NI pour la cuisson à feu doux et ajoute RU.",
+    "amorce": "Yasai o",
+    "traduction": "Faire mijoter les légumes",
+    "question": ""
   },
   "kizuku": {
     "japonais": "気づく",
     "kind": "Repère",
-    "astuce": "KI (attention/esprit) + ZUKU (lié à TSUKU ici) : ton attention s'accroche soudain à un détail. KI-ZUKU = remarquer."
+    "indice": "Tout à coup, quelque chose attire ton attention.",
+    "astuce": "Ton attention, KI, vient se poser sur le détail. TSUKU devient ZUKU après KI. Souviens-toi aussi du cri Kizuita !, « j’ai remarqué ! ».",
+    "amorce": "Machigai ni",
+    "traduction": "Remarquer une erreur",
+    "question": ""
   },
   "tatsu": {
     "japonais": "立つ",
     "kind": "Rappel actif",
-    "astuce": "TATSU : TATTE ! (lève-toi !). Imagine te lever d'une chaise et retrouve TATSU. TATERU, mettre quelque chose debout ou établir un plan."
+    "indice": "Pour lever toute la classe, tu lances « Tatte kudasai ! »",
+    "astuce": "De « levez-vous », garde TA et remplace TTE par TSU, comme Matte donne Matsu. TATSU, c’est toi qui te lèves.",
+    "amorce": "Isu kara",
+    "traduction": "Se lever de sa chaise",
+    "question": ""
   },
   "okiru": {
     "japonais": "起きる",
-    "kind": "Son-image",
-    "astuce": "« OK, debout ! » Ton réveil crie OK jusqu'à ce que tu te lèves. OK rappelle OKIRU."
+    "kind": "Rappel actif",
+    "indice": "Au réveil, quelqu’un te secoue en disant « Okite ! »",
+    "astuce": "Pour sortir du lit, garde OKI de « réveille-toi ! » et remplace TE par RU. Pour te lever d’une chaise, pense à Tatsu.",
+    "amorce": "Asa",
+    "traduction": "Se lever le matin",
+    "question": ""
   },
   "tateru_build": {
     "japonais": "建てる",
     "kind": "Repère",
-    "astuce": "TATERU : IE O TATERU (construire une maison). Même son que 立てる (dresser) ; imagine la structure d'une maison qui s'élève. Ici le kanji est 建."
+    "indice": "Tu dresses les murs d’une maison comme tu dresses un plan.",
+    "astuce": "Même son que Tateru, dresser un plan. Le kanji change pour le bâtiment, 建. Imagine les deux murs debout.",
+    "amorce": "Ie o",
+    "traduction": "Construire une maison",
+    "question": ""
   },
   "mieru": {
     "japonais": "見える",
     "kind": "Repère",
-    "astuce": "MI (voir, comme MIRU) + ERU : la montagne est visible depuis ta fenêtre. MIRU, tu regardes ; MIERU, elle est visible."
+    "indice": "Un mont apparaît entre deux nuages, sans que tu le cherches.",
+    "astuce": "MI-RU, tu regardes. MI-E-RU, c’est visible. Le E est la petite éclaircie qui te permet de voir le sommet.",
+    "amorce": "Yama ga",
+    "traduction": "On voit la montagne",
+    "question": ""
   },
   "chigau": {
     "japonais": "違う",
-    "kind": "Rappel actif",
-    "astuce": "CHIGAU ! est la réaction « ce n'est pas ça ! ». Imagine essayer le mauvais connecteur, dire CHIGAU ! puis retrouve ce mot à partir de « différent »."
+    "kind": "Repère",
+    "indice": "Tu entends quelqu’un rejeter une réponse avec « Chigaimasu ! »",
+    "astuce": "Le début CHIGA porte la différence. Remplace IMASU par U pour dire « c’est différent » ou « ce n’est pas ça ».",
+    "amorce": "Kotae ga",
+    "traduction": "La réponse est différente",
+    "question": ""
   },
   "kangaeru": {
     "japonais": "考える",
-    "kind": "Rappel actif",
-    "astuce": "KAN-GA-E-RU : tu te demandes quelle solution choisir. HOUHOU O KANGAERU (réfléchir à une méthode). Cache KANGAERU et retrouve le mot. OMOU, penser / avoir une opinion, est différent."
+    "kind": "Son-image",
+    "indice": "Une grenouille, assise comme le Penseur, réfléchit à son prochain saut.",
+    "astuce": "Grenouille se dit KAERU. Insère N puis GA entre KA et ERU. KA-N-GA-E-RU, cinq temps de réflexion.",
+    "amorce": "Mirai o",
+    "traduction": "Réfléchir à l’avenir",
+    "question": ""
   },
   "shiru": {
     "japonais": "知る",
     "kind": "Rappel actif",
-    "astuce": "SHIRU : SHITTE IRU (je sais déjà). Retrouve SHIRU, le verbe qui signifie apprendre une information ; SHITTE IRU, la connaître."
+    "indice": "On te raconte un secret. Maintenant tu peux dire « Shitte iru ».",
+    "astuce": "Shitte iru signifie « je sais ». Retire IRU, puis remonte de SHITTE à SHIRU pour retrouver le moment où tu l’apprends.",
+    "amorce": "Jijitsu o",
+    "traduction": "Apprendre les faits",
+    "question": ""
   },
   "au": {
     "japonais": "会う",
     "kind": "Son-image",
-    "astuce": "« Au rendez-vous ! » Tu vas AU café rencontrer un ami. AU rappelle AU, rencontrer."
+    "indice": "Lors d’un premier rendez-vous, vous échangez deux sons de surprise.",
+    "astuce": "« Ah ! » en voyant l’autre, puis « Ouh ! » en le reconnaissant. A et U se suivent, en deux temps.",
+    "amorce": "Tomodachi ni",
+    "traduction": "Voir un ami",
+    "question": ""
   },
   "kimeru": {
     "japonais": "決める",
     "kind": "Rappel actif",
-    "astuce": "KIMERU : JIKAN O KIMERU (fixer l'heure). Pour organiser le volley, retrouve JIKAN O ___. KIMARU : l'heure est fixée."
+    "indice": "Au match, c’est toi qui marques le point décisif.",
+    "astuce": "Ton cri KIMETA !, « j’ai réussi ! », donne KIME. Remplace TA par RU. Pour décider aussi, c’est toi qui fixes le résultat.",
+    "amorce": "Hizuke o",
+    "traduction": "Fixer une date",
+    "question": ""
   },
   "kimaru": {
     "japonais": "決まる",
     "kind": "Repère",
-    "astuce": "KI-MA comme KIMERU (décider) : KIMARU, l'heure se fixe ; KIMERU, tu choisis. Le A rappelle le résultat automatique."
+    "indice": "La date est enfin fixée. La décision est tombée.",
+    "astuce": "Tu décides, KIM-ERU. C’est décidé, KIM-ARU. Entends le A de Kimatta !, « c’est fixé ! ».",
+    "amorce": "Hizuke ga",
+    "traduction": "La date est fixée",
+    "question": ""
   },
   "ireru": {
     "japonais": "入れる",
     "kind": "Repère",
-    "astuce": "I- comme dans IRIGUCHI (entrée) : tu mets un livre dedans. Rappelle HON O IRERU (insérer le livre). HAIRU = entrer soi-même."
+    "indice": "Dans ton café, tu mets du lait. Pense à sa boîte.",
+    "astuce": "Le récipient se dit IREMONO, la chose où l’on met quelque chose. Enlève MONO, puis ajoute RU à IRE.",
+    "amorce": "Miruku o",
+    "traduction": "Ajouter du lait",
+    "question": ""
   },
   "tsuku_arrive": {
     "japonais": "着く",
-    "kind": "Son-image",
-    "astuce": "« Tsukuba ! » Ton train arrive à Tsukuba ; TSUKU est le début du nom TSUKUBA, arriver."
+    "kind": "Rappel actif",
+    "indice": "Le train arrive et un ami t’envoie « Tsuita ! »",
+    "astuce": "« Je suis arrivé ! » te donne TSU. Remonte de ITA à KU, comme Kaita remonte à Kaku. Tu obtiens TSU-KU.",
+    "amorce": "Eki ni",
+    "traduction": "Arriver à la gare",
+    "question": ""
   },
   "suwaru": {
     "japonais": "座る",
     "kind": "Rappel actif",
-    "astuce": "SUWARU : ISU NI SUWARU (s'asseoir sur une chaise). Cache SUWARU et complète ISU NI ___ ; opposition TATSU, se lever."
+    "indice": "Une chaise porte l’inscription « Suwatte kudasai ».",
+    "astuce": "Pour « asseyez-vous », la consigne te donne SUWA. Comme Ganbatte donne Ganbaru, remplace TTE par RU.",
+    "amorce": "Isu ni",
+    "traduction": "S’asseoir sur une chaise",
+    "question": ""
   },
   "ageru": {
     "japonais": "あげる",
     "kind": "Repère",
-    "astuce": "A-GE-RU : imagine que le cadeau monte de ta main vers la main de ton ami. PRESENTO O AGERU. KURERU : le cadeau vient vers toi. MORAU : tu le reçois."
+    "indice": "Tu lèves un cadeau pour le tendre à ton ami.",
+    "astuce": "Ageru signifie aussi lever, 上げる. Lève le cadeau puis tends-le vers l’autre. Même son, mouvement qui part de toi.",
+    "amorce": "Tomodachi ni",
+    "traduction": "Donner à un ami",
+    "question": ""
   },
   "kureru": {
     "japonais": "くれる",
-    "kind": "Rappel actif",
-    "astuce": "KURERU : TOMODACHI GA KURERU (un ami me donne quelque chose). Le début KURE rappelle KURU (venir vers moi, association et non étymologie). Retrouve le mot quand le cadeau vient vers toi."
+    "kind": "Son-image",
+    "indice": "Ton ami vient vers toi avec un cadeau dans les mains.",
+    "astuce": "Le cadeau vient, KURU. Il te le donne, KU-RERU. Allonge le geste vers toi en ajoutant RE entre KU et RU.",
+    "amorce": "Tomodachi ga",
+    "traduction": "Un ami me donne quelque chose",
+    "question": ""
   },
   "agaru": {
     "japonais": "上がる",
     "kind": "Repère",
-    "astuce": "AGARU : NEDAN GA AGARU (le prix augmente). A comme ascension ; imagine la courbe vers le haut. SAGARU : elle descend."
+    "indice": "Tu vois le prix monter tout seul sur l’étiquette.",
+    "astuce": "Tu lèves, AG-ERU. Ça monte, AG-ARU. Trace une flèche vers le haut dans le A du milieu.",
+    "amorce": "Nedan ga",
+    "traduction": "Le prix augmente",
+    "question": ""
   },
   "sagaru": {
     "japonais": "下がる",
-    "kind": "Repère",
-    "astuce": "SAGARU : NEDAN GA SAGARU (le prix baisse). S comme s'abaisser ; retrouve SAGARU face à une courbe descendante. AGARU, monter."
+    "kind": "Son-image",
+    "indice": "La température descend. Le thermomètre glisse sous zéro.",
+    "astuce": "Pars de AGARU, monter. Un S comme « sous » se glisse devant et renverse le mouvement. S + AGARU.",
+    "amorce": "Kion ga",
+    "traduction": "La température baisse",
+    "question": ""
   },
   "kiru_wear": {
     "japonais": "着る",
-    "kind": "Rappel actif",
-    "astuce": "KIRU : SHATSU O KIRU (mettre une chemise). Cache KIRU et complète ; KIRU pour le haut, HAKU pour pantalon et chaussures."
+    "kind": "Repère",
+    "indice": "Tu enfiles un kimono.",
+    "astuce": "KI de Kimono, la chose qu’on porte. Enlève MONO et mets RU. Pour la chemise, retiens aussi Kite, « enfile-la ».",
+    "amorce": "Shatsu o",
+    "traduction": "Enfiler une chemise",
+    "question": ""
   },
   "kakeru": {
     "japonais": "かける",
-    "kind": "Rappel actif",
-    "astuce": "DENWA O KAKERU (passer un coup de fil). Imagine le téléphone qui sonne puis complète DENWA O ___ sans regarder. KAKERU sert aussi à accrocher."
+    "kind": "Repère",
+    "indice": "Tu décroches le combiné, puis tu le raccroches à son crochet.",
+    "astuce": "Kakeru sert à accrocher et à téléphoner. Pense au portemanteau, Fuku-kake. Garde KAKE et remets RU.",
+    "amorce": "Denwa o",
+    "traduction": "Téléphoner",
+    "question": ""
   },
   "sasou": {
     "japonais": "誘う",
-    "kind": "Rappel actif",
-    "astuce": "SASOU : TOMODACHI O SASOU (inviter un ami). Imagine inviter un ami au volley ; puis complète TOMODACHI O ___ de mémoire."
+    "kind": "Son-image",
+    "indice": "Pour inviter quelqu’un, tu proposes « Ça, ce soir ? »",
+    "astuce": "Le premier « ça » donne SA. À ta proposition, l’ami répond Sou !, « c’est ça ! ». Assemble SA et SO-U en gardant le U final.",
+    "amorce": "Tomodachi o",
+    "traduction": "Inviter un ami",
+    "question": ""
   },
   "dekakeru": {
     "japonais": "出かける",
     "kind": "Repère",
-    "astuce": "DE (sortir, comme DERU) + KAKERU : DEKAKERU, partir faire quelque chose. Rappelle KAIMONO NI DEKAKERU (sortir faire des courses)."
+    "indice": "Clés à la main, tu passes la porte pour aller faire des courses.",
+    "astuce": "DE est le départ de Deru, sortir. Tu accroches tes clés, KAKERU, à ta ceinture. Les deux gestes donnent DE-KAKERU.",
+    "amorce": "Kaimono ni",
+    "traduction": "Sortir faire des courses",
+    "question": ""
   },
   "warau": {
     "japonais": "笑う",
-    "kind": "Son-image",
-    "astuce": "« Waouh, ra-ha-ha ! » Un ami éclate de rire : WA-RA rappelle WARAU."
+    "kind": "Repère",
+    "indice": "Quelqu’un écrit « www » sous une blague japonaise.",
+    "astuce": "Le W vient de Warai, rire. Garde WARA et change le I final en U. Le W te distingue de Arau, laver.",
+    "amorce": "Minna de",
+    "traduction": "Rire ensemble",
+    "question": ""
   },
   "tsuzukeru": {
     "japonais": "続ける",
     "kind": "Repère",
-    "astuce": "TSUZU- comme TSUZUKU (continuer) : tu fais continuer une activité (TSUZUKERU) ; la pluie continue toute seule (TSUZUKU)."
+    "indice": "Une vidéo s’arrête. C’est toi qui appuies sur « continuer ».",
+    "astuce": "La suite se dit Tsuzuki. Garde TSUZU et appuie sur KERU pour faire continuer l’action. Tu tiens la télécommande.",
+    "amorce": "Benkyou o",
+    "traduction": "Continuer à étudier",
+    "question": ""
   },
   "tsuzuku": {
     "japonais": "続く",
     "kind": "Repère",
-    "astuce": "TSUZU- commun à TSUZUKU et TSUZUKERU : imagine la pluie qui dure sans intervention. TSUZUKU = continuer tout seul, TSUZUKERU = faire continuer."
+    "indice": "À la fin d’un épisode japonais, tu lis « À suivre ».",
+    "astuce": "Le mot de fin つづく dit que l’histoire continue. Pars de Tsuzuki, la suite, et change KI en KU.",
+    "amorce": "Ame ga",
+    "traduction": "La pluie continue",
+    "question": ""
   },
   "kiru_cut": {
     "japonais": "切る",
-    "kind": "Rappel actif",
-    "astuce": "野菜を切る (YASAI O KIRU) : imagine un couteau qui coupe une carotte. Cache KIRU et retrouve le verbe. Ne confonds pas 着る (mettre un vêtement)."
+    "kind": "Repère",
+    "indice": "Tu coupes la manche du kimono que tu viens d’enfiler.",
+    "astuce": "Même son que Kiru, enfiler. Les ciseaux coupent deux fois dans KITTE, « coupe ! ». Pour le vêtement, un seul T dans KITE.",
+    "amorce": "Kami o",
+    "traduction": "Couper du papier",
+    "question": ""
   },
   "osu": {
     "japonais": "押す",
-    "kind": "Rappel actif",
-    "astuce": "BOTAN O OSU : imagine que tu presses un bouton avec le pouce, puis complète BOTAN O ___."
+    "kind": "Repère",
+    "indice": "Dans l’ascenseur, le bouton ressemble à un grand O.",
+    "astuce": "Enfonce le O avec ton pouce et termine sur SU. Tu retrouveras le même 押 sur les portes à pousser.",
+    "amorce": "Botan o",
+    "traduction": "Appuyer sur le bouton",
+    "question": ""
   },
   "hiku_pull": {
     "japonais": "引く",
-    "kind": "Rappel actif",
-    "astuce": "DOA O HIKU : lis « PULL » sur une porte et imagine que tu la tires vers toi. Retrouve HIKU, opposé à OSU (pousser)."
+    "kind": "Repère",
+    "indice": "Pour ouvrir, tu tires la poignée comme une corde de guitare.",
+    "astuce": "Tire la corde, puis tire la poignée. Même son Hiku pour les deux gestes. Sur la porte, cherche 引, sur la partition, 弾.",
+    "amorce": "Doa o",
+    "traduction": "Tirer la porte",
+    "question": ""
   },
   "kieru": {
     "japonais": "消える",
-    "kind": "Rappel actif",
-    "astuce": "KESU : tu éteins la lumière. KIERU : la lumière s’éteint. Imagine une pièce devenant noire sans que tu touches l’interrupteur."
+    "kind": "Repère",
+    "indice": "La lumière disparaît sans que tu touches à l’interrupteur.",
+    "astuce": "Si tu l’éteins, KESU. Si elle disparaît, pense à Kieta !, « elle a disparu ! ». Remplace TA par RU.",
+    "amorce": "Denki ga",
+    "traduction": "La lumière s’éteint",
+    "question": ""
   },
   "naru_sound": {
     "japonais": "鳴る",
-    "kind": "Rappel actif",
-    "astuce": "BERU GA NARU : entends la cloche sonner et complète BERU GA ___. Distingue 鳴る (sonner) de なる (devenir)."
+    "kind": "Repère",
+    "indice": "Le téléphone devient une cloche et se met à sonner.",
+    "astuce": "« Devenir » se dit Naru. Garde exactement ce son pour la sonnerie, avec le kanji 鳴 du bruit.",
+    "amorce": "Denwa ga",
+    "traduction": "Le téléphone sonne",
+    "question": ""
   },
   "utau": {
     "japonais": "歌う",
-    "kind": "Rappel actif",
-    "astuce": "UTA (chanson) est au début de UTAU (chanter). Imagine un micro et complète UTA O ___."
+    "kind": "Repère",
+    "indice": "Au karaoké, commence par le nom japonais d’une chanson.",
+    "astuce": "Une chanson se dit UTA. Prolonge la dernière note en U. Le nom de la chanson devient le verbe chanter.",
+    "amorce": "Uta o",
+    "traduction": "Chanter une chanson",
+    "question": ""
   },
   "odoru": {
     "japonais": "踊る",
-    "kind": "Rappel actif",
-    "astuce": "ODORU : MINNA DE ODORU (danser tous ensemble). Imagine un groupe qui danse ; cache ODORU et retrouve-le."
+    "kind": "Repère",
+    "indice": "Au festival, tu rejoins la danse du Bon-odori.",
+    "astuce": "Enlève BON pour garder Odori, la danse. Change le dernier I en U et entre dans la ronde.",
+    "amorce": "Minna de",
+    "traduction": "Danser ensemble",
+    "question": ""
   },
   "sakeru": {
     "japonais": "避ける",
-    "kind": "Rappel actif",
-    "astuce": "SAKERU : imagine que tu dévies de ton chemin pour éviter une flaque. Complète MIZUTAMARI O ___."
+    "kind": "Son-image",
+    "indice": "En marchant, tu évites de justesse un verre de saké posé au sol.",
+    "astuce": "Le SA-KE te donne les deux premiers sons. Écarte ton pied sur RU pour éviter le verre. C’est un jeu de sons.",
+    "amorce": "Mizutamari o",
+    "traduction": "Éviter une flaque",
+    "question": ""
   },
   "maneku": {
     "japonais": "招く",
-    "kind": "Rappel actif",
-    "astuce": "MANEKU : pense au maneki-neko, le chat qui fait signe de venir. MANEKI vient de MANEKU : inviter, faire venir."
+    "kind": "Repère",
+    "indice": "Le chat porte-bonheur te fait signe d’entrer dans la boutique.",
+    "astuce": "Le Maneki-neko est le chat qui invite. Retire NEKO et remplace le KI de MANEKI par KU.",
+    "amorce": "Kyaku o",
+    "traduction": "Inviter des clients",
+    "question": ""
   },
   "fuku": {
     "japonais": "拭く",
-    "kind": "Rappel actif",
-    "astuce": "TEEBURU O FUKU : imagine un chiffon qui passe sur une table mouillée, puis complète TEEBURU O ___."
+    "kind": "Son-image",
+    "indice": "Tu essuies la table avec la manche de ton vêtement.",
+    "astuce": "Le vêtement se dit Fuku, 服. Ici, c’est précisément ce vêtement qui essuie la table. Les deux se prononcent pareil.",
+    "amorce": "Tsukue o",
+    "traduction": "Essuyer le bureau",
+    "question": ""
   },
   "hosu": {
     "japonais": "干す",
-    "kind": "Rappel actif",
-    "astuce": "SENTAKUMONO O HOSU : imagine les vêtements qui sèchent au soleil. Cache HOSU et retrouve le verbe."
+    "kind": "Repère",
+    "indice": "Tu étends ton linge sur une étoile pour qu’il sèche.",
+    "astuce": "Une étoile, HOSHI, sert de séchoir. Change le dernier SHI en SU et suspends la chemise à une pointe.",
+    "amorce": "Sentakumono o",
+    "traduction": "Étendre le linge",
+    "question": ""
   },
   "tatamu": {
     "japonais": "畳む",
-    "kind": "Rappel actif",
-    "astuce": "TATAMU : pense à un futon que tu replies en trois. Complète FUTON O ___. TATAMI est lié à cette idée de pliage."
+    "kind": "Repère",
+    "indice": "Tu plies un tatami en deux, puis encore en deux.",
+    "astuce": "Pars du mot TATAMI. Chaque pli fait TA. Remplace le MI final par MU pour le geste de plier.",
+    "amorce": "Fuku o",
+    "traduction": "Plier les vêtements",
+    "question": ""
   },
   "watasu": {
     "japonais": "渡す",
-    "kind": "Rappel actif",
-    "astuce": "WATASU : tu fais passer une clé de ta main à celle d’un ami. WATARU : tu traverses toi-même. Imagine les deux déplacements."
+    "kind": "Repère",
+    "indice": "Sur un pont, tu passes un paquet à quelqu’un sur l’autre rive.",
+    "astuce": "Pour traverser toi-même, WATA-RU. Pour faire passer le paquet de main en main, WATA-SU.",
+    "amorce": "Kagi o",
+    "traduction": "Remettre les clés",
+    "question": ""
   },
   "wataru": {
     "japonais": "渡る",
-    "kind": "Rappel actif",
-    "astuce": "WATARU : toi-même tu passes d’un côté de la rue à l’autre. WATASU : tu passes un objet à quelqu’un."
+    "kind": "Repère",
+    "indice": "Tu franchis toi-même le pont entre les deux rives.",
+    "astuce": "Le paquet passe de ta main à une autre avec WATA-SU. Quand c’est toi qui traverses, change SU en RU.",
+    "amorce": "Hashi o",
+    "traduction": "Traverser le pont",
+    "question": ""
   },
   "kurikaesu": {
     "japonais": "繰り返す",
-    "kind": "Rappel actif",
-    "astuce": "KURIKAESU contient KAESU (renvoyer, retourner). Imagine une action qui revient encore et encore ; retrouve KURIKAESU."
+    "kind": "Son-image",
+    "indice": "À chaque échange, on te renvoie la même châtaigne.",
+    "astuce": "Châtaigne se dit KURI. Renvoyer, KAESU. Tu renvoies la châtaigne encore et encore, KURI-KAESU.",
+    "amorce": "Onaji koto o",
+    "traduction": "Répéter la même chose",
+    "question": ""
   },
   "machigaeru": {
     "japonais": "間違える",
-    "kind": "Rappel actif",
-    "astuce": "MACHIGAERU rappelle CHIGAU (être différent). Imagine une réponse qui diffère de la bonne ; complète KOTAE O ___."
+    "kind": "Repère",
+    "indice": "Tu as fait une erreur en recopiant le numéro.",
+    "astuce": "Pars de Chigau, être différent. Place MA devant et transforme la fin en ERU. MA-CHIGA-ERU, tu t’es trompé de numéro.",
+    "amorce": "Bangou o",
+    "traduction": "Se tromper de numéro",
+    "question": ""
   },
   "machigau": {
     "japonais": "間違う",
-    "kind": "Rappel actif",
-    "astuce": "MACHIGAU contient CHIGAU (être différent). Imagine ton choix qui n’est pas le bon ; MACHIGAERU est sa forme voisine."
+    "kind": "Repère",
+    "indice": "Ta réponse est fausse, elle est différente de la bonne.",
+    "astuce": "Tu sais dire Chigau, « c’est différent ». Mets MA devant pour retrouver le verbe « se tromper », MA-CHIGAU.",
+    "amorce": "Kotae o",
+    "traduction": "Se tromper de réponse",
+    "question": ""
   },
   "sodateru": {
     "japonais": "育てる",
-    "kind": "Rappel actif",
-    "astuce": "SODATERU : tu prends soin d’une plante pour la faire grandir. SODATSU : la plante grandit. Imagine l’arrosoir dans ta main."
+    "kind": "Son-image",
+    "indice": "Tu arroses une plante avec du soda pour la faire pousser.",
+    "astuce": "Le SODA donne les deux premiers sons. Termine par TERU comme dans Tateru, dresser. Tu aides la tige à se dresser.",
+    "amorce": "Hana o",
+    "traduction": "Faire pousser des fleurs",
+    "question": ""
   },
   "sodatsu": {
     "japonais": "育つ",
-    "kind": "Rappel actif",
-    "astuce": "SODATSU : la plante grandit, sans sujet qui la fait grandir. SODATERU : quelqu’un l’élève ou la cultive."
+    "kind": "Son-image",
+    "indice": "La plante nourrie au soda grandit toute seule.",
+    "astuce": "Garde le SODA de Sodateru, cultiver. La pousse se dresse elle-même et finit en TSU, comme Tatsu, se lever.",
+    "amorce": "Ki ga",
+    "traduction": "L’arbre grandit",
+    "question": ""
   },
   "fueru": {
     "japonais": "増える",
-    "kind": "Rappel actif",
-    "astuce": "FUERU : la foule augmente toute seule. FUYASU : tu augmentes une quantité. Imagine le compteur qui monte."
+    "kind": "Son-image",
+    "indice": "Un coup de flûte et le nombre de lapins augmente.",
+    "astuce": "Une flûte se dit FUE. Ajoute RU à chaque note. Une flûte, deux lapins, quatre lapins…",
+    "amorce": "Kazu ga",
+    "traduction": "Le nombre augmente",
+    "question": ""
   },
   "fuyasu": {
     "japonais": "増やす",
-    "kind": "Rappel actif",
-    "astuce": "FUYASU : tu ajoutes volontairement des exercices. FUERU : ils augmentent. Imagine que tu écris une ligne de plus sur ton planning."
+    "kind": "Son-image",
+    "indice": "En hiver, tu augmentes le nombre de couches de vêtements.",
+    "astuce": "FUYU, l’hiver, te donne FUY. Remplace le dernier U par ASU, la fin de Herasu, réduire. FUYASU ajoute une couche, HERASU en retire une.",
+    "amorce": "Kazu o",
+    "traduction": "Augmenter le nombre",
+    "question": ""
   },
   "heru": {
     "japonais": "減る",
-    "kind": "Rappel actif",
-    "astuce": "HERU : imagine le montant restant dans ton portefeuille qui diminue. HERASU : tu réduis une quantité volontairement."
+    "kind": "Son-image",
+    "indice": "À chaque tour, ta barre de santé « health » diminue.",
+    "astuce": "Le début anglais de « health » donne HE. Termine par RU. La barre baisse toute seule, HE-RU.",
+    "amorce": "Kazu ga",
+    "traduction": "Le nombre diminue",
+    "question": ""
   },
   "herasu": {
     "japonais": "減らす",
-    "kind": "Rappel actif",
-    "astuce": "HERASU : tu réduis les déchets en retirant un sac ; HERU, leur quantité diminue. Retrouve HERASU dans GOMI O ___."
+    "kind": "Son-image",
+    "indice": "Tu réduis la taille de la portion avec une spatule.",
+    "astuce": "Une spatule se dit HERA. Ajoute SU pendant que tu retires une cuillerée. HERA-SU, c’est toi qui réduis.",
+    "amorce": "Ryou o",
+    "traduction": "Réduire la quantité",
+    "question": ""
   },
   "noseru": {
     "japonais": "乗せる",
-    "kind": "Rappel actif",
-    "astuce": "NORU : tu montes dans la voiture. NOSERU : tu fais monter quelqu’un. Imagine l’enfant à qui tu ouvres la portière."
+    "kind": "Repère",
+    "indice": "Tu fais monter un enfant dans la voiture.",
+    "astuce": "L’enfant monte, NO-RU. Toi, tu le fais monter, NO-SE-RU. Glisse SE entre les deux comme un siège enfant.",
+    "amorce": "Kodomo o",
+    "traduction": "Faire monter un enfant à bord",
+    "question": ""
   },
   "orosu": {
     "japonais": "降ろす",
-    "kind": "Rappel actif",
-    "astuce": "ORIRU : tu descends. OROSU : tu descends les bagages. Imagine que tu les retires du coffre."
+    "kind": "Repère",
+    "indice": "Tu décharges un carton du bus au lieu d’en descendre toi-même.",
+    "astuce": "Tu descends, ORIRU. Le carton, tu le fais descendre. Garde OR et termine par OSU, comme si tu poussais le carton vers le bas.",
+    "amorce": "Nimotsu o",
+    "traduction": "Décharger des bagages",
+    "question": ""
   },
   "saguru": {
     "japonais": "探る",
-    "kind": "Rappel actif",
-    "astuce": "SAGASU : chercher un objet. SAGURU : sonder pour découvrir une information cachée. Imagine que tu explores les indices d’un problème."
+    "kind": "Son-image",
+    "indice": "Tu fouilles une poche dans le noir avec tes doigts.",
+    "astuce": "SAGASU, chercher. Pour sonder, imagine tes doigts qui tournent en rond, GURU-GURU en japonais. Garde SA et un seul GURU.",
+    "amorce": "Gen’in o",
+    "traduction": "Chercher la cause",
+    "question": ""
   },
   "furikaeru": {
     "japonais": "振り返る",
-    "kind": "Rappel actif",
-    "astuce": "FURIKAERU contient KAERU, l’idée de retour. Imagine que tu tournes la tête en arrière pour revoir ce qui s’est passé."
+    "kind": "Repère",
+    "indice": "Tu fais un signe de la main avant de te retourner.",
+    "astuce": "FURI de Furu, agiter, puis KAERU, revenir. La main bouge, le regard revient en arrière. FURI-KAERU.",
+    "amorce": "Ushiro o",
+    "traduction": "Se retourner",
+    "question": ""
   },
   "sasu": {
     "japonais": "差す",
-    "kind": "Rappel actif",
-    "astuce": "KASA O SASU : imagine que tu tiens le parapluie ouvert sous la pluie, puis retrouve SASU avec KASA O ___."
+    "kind": "Repère",
+    "indice": "Ton parapluie ressemble à une lance pointée vers le ciel.",
+    "astuce": "Sasu veut aussi dire piquer dans une autre écriture. Imagine la pointe du parapluie qui pique un nuage. Même son pour le déployer.",
+    "amorce": "Kasa o",
+    "traduction": "Ouvrir son parapluie",
+    "question": ""
   },
   "sameru": {
     "japonais": "冷める",
-    "kind": "Rappel actif",
-    "astuce": "SAMERU : pense au thé chaud que tu oublies sur la table ; il devient froid. SAMASU : faire refroidir."
+    "kind": "Son-image",
+    "indice": "Le thé refroidit tout seul pendant que tu rêves de requins.",
+    "astuce": "Le requin se dit SAME. Il nage dans ta tasse devenue froide. Ajoute RU en le voyant remonter.",
+    "amorce": "Ocha ga",
+    "traduction": "Le thé refroidit",
+    "question": ""
   },
   "samasu": {
     "japonais": "冷ます",
-    "kind": "Rappel actif",
-    "astuce": "SAMASU : tu souffles sur une soupe pour la refroidir. SAMERU : elle refroidit. Imagine la vapeur qui disparaît."
+    "kind": "Repère",
+    "indice": "Tu souffles sur le thé pour le refroidir.",
+    "astuce": "Le thé refroidit, SAME-RU. Pour le refroidir toi-même, souffle longuement sur le S de SAMA-SU.",
+    "amorce": "Ocha o",
+    "traduction": "Faire refroidir le thé",
+    "question": ""
   },
   "aku": {
     "japonais": "開く",
     "kind": "Repère",
-    "astuce": "A-KU (あく) : imagine la porte automatique qui s’ouvre sans que tu la touches. DOA GA AKU. Si tu ouvres la porte toi-même : DOA O AKERU. Cache les mots et rappelle chaque action."
+    "indice": "À l’approche du magasin, la porte automatique s’ouvre seule.",
+    "astuce": "Si tu l’ouvres, DOA O AKERU. Sans ta main, la forme raccourcit. DOA GA AKU. Le son AK reste dans les deux.",
+    "amorce": "Doa ga",
+    "traduction": "La porte s’ouvre",
+    "question": ""
   },
   "yobu": {
     "japonais": "呼ぶ",
-    "kind": "Rappel actif",
-    "astuce": "YOBU : Imagine qu’on appelle ton prénom dans une salle d’attente : NAMAE O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu appelles quelqu’un à l’autre bout de la rue.",
+    "astuce": "Crie « YO ! » pour attirer son attention. Puis appelle-le avec Yonde !, « appelle ! ». Comme Tonde donne Tobu, Yonde donne Yobu.",
+    "amorce": "Namae o",
+    "traduction": "Appeler par son nom",
+    "question": ""
   },
   "modoru": {
     "japonais": "戻る",
     "kind": "Rappel actif",
-    "astuce": "MODORU : Imagine le trajet inversé, après avoir oublié tes clés : IE NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "indice": "Tu reviens au menu précédent avec la flèche de retour.",
+    "astuce": "Sur le bouton 戻る, lis MO-DO-RU. Au retour, c’est toi qui refais la route. Pour remettre un objet, la fin serait SU.",
+    "amorce": "Ie ni",
+    "traduction": "Rentrer chez soi",
+    "question": ""
   },
   "modosu": {
     "japonais": "戻す",
-    "kind": "Rappel actif",
-    "astuce": "MODOSU : MODORU : tu reviens ; MODOSU : tu remets un objet à sa place. HON O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu remets le livre exactement à sa place.",
+    "astuce": "Le livre revient, MODO-RU. Ta main le remet, MODO-SU. Même passage de RU à SU que dans Naoru et Naosu.",
+    "amorce": "Moto ni",
+    "traduction": "Remettre en place",
+    "question": ""
   },
   "kaeru_change": {
     "japonais": "変える",
-    "kind": "Rappel actif",
-    "astuce": "KAERU : Imagine que tu modifies ton agenda : YOTEI O ___. KAWARU : le projet change. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Une grenouille change de couleur à chaque saut.",
+    "astuce": "La grenouille, Kaeru, donne exactement le son de « changer quelque chose ». Le kanji 変 indique ici la transformation.",
+    "amorce": "Iro o",
+    "traduction": "Changer la couleur",
+    "question": ""
   },
   "kawaru": {
     "japonais": "変わる",
-    "kind": "Rappel actif",
-    "astuce": "KAWARU : Le ciel change tout seul : TENKI GA ___. KAERU : changer quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Le feu change de couleur tout seul.",
+    "astuce": "Tu changes la couleur, KAE-RU. Elle change toute seule, KAWA-RU. Entends le WA de Kawatta !, « ça a changé ! ».",
+    "amorce": "Iro ga",
+    "traduction": "La couleur change",
+    "question": ""
   },
   "kanjiru": {
     "japonais": "感じる",
-    "kind": "Rappel actif",
-    "astuce": "KANJIRU : Imagine la sensation du vent froid sur tes mains : SAMUSA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Un kanji écrit sur ta main te fait ressentir le froid.",
+    "astuce": "Le son KANJI est celui des caractères japonais. Ajoute RU. Pour le ressenti, garde le son mais écris 感じる.",
+    "amorce": "Samusa o",
+    "traduction": "Ressentir le froid",
+    "question": ""
   },
   "ikiru": {
     "japonais": "生きる",
-    "kind": "Rappel actif",
-    "astuce": "IKIRU : IKIRU = vivre, IKU = aller. Imagine une vie entière au Japon : NIHON DE ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "À chaque respiration, tu sens que tu es en vie.",
+    "astuce": "Le souffle, IKI, te donne les deux premiers sons. Ajoute RU. IKI-RU dure aussi longtemps que ta respiration.",
+    "amorce": "Nihon de",
+    "traduction": "Vivre au Japon",
+    "question": ""
   },
   "okonau": {
     "japonais": "行う",
     "kind": "Rappel actif",
-    "astuce": "OKONAU : OKONAU est plus formel que SURU : KAIGI O ___ pour une réunion organisée. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "indice": "Le jour de la cérémonie, le présentateur annonce « Okonaimasu ».",
+    "astuce": "Dans cette annonce formelle, garde OKONA et remplace IMASU par U. Avec 行う, tu réalises ce qui était prévu.",
+    "amorce": "Shiki o",
+    "traduction": "Organiser une cérémonie",
+    "question": ""
   },
   "ataeru": {
     "japonais": "与える",
-    "kind": "Rappel actif",
-    "astuce": "ATAERU : Imagine un événement qui produit un effet sur toi : EIKYOU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu accordes un prix à la personne qui a trouvé la bonne réponse.",
+    "astuce": "Un résultat juste, Atari !, donne ATA. Remplace RI par ERU. Tu remets le prix en scandant A-TA-E-RU.",
+    "amorce": "Shou o",
+    "traduction": "Décerner un prix",
+    "question": ""
   },
   "motomeru": {
     "japonais": "求める",
-    "kind": "Rappel actif",
-    "astuce": "MOTOMERU : Imagine lever la main pour obtenir de l’aide : TASUKE O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu réclames encore une chose. Quelqu’un crie « Stop ! »",
+    "astuce": "« Encore », MOU, donne ici un MO court. Puis TOMERU, arrêter. MO + TOMERU te rappelle que tu en demandes toujours plus.",
+    "amorce": "Kotae o",
+    "traduction": "Chercher une réponse",
+    "question": ""
   },
   "shimesu": {
     "japonais": "示す",
-    "kind": "Rappel actif",
-    "astuce": "SHIMESU : Imagine le doigt qui pointe la carte : BASHO O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu indiques du doigt l’heure limite sur un calendrier.",
+    "astuce": "Garde SHIME de Shimekiri, la date limite. Au lieu de la fermer, SHI-ME-RU, tu l’indiques, SHI-ME-SU.",
+    "amorce": "Houkou o",
+    "traduction": "Indiquer la direction",
+    "question": ""
   },
   "tomeru": {
     "japonais": "止める",
-    "kind": "Rappel actif",
-    "astuce": "TOMERU : TOMERU : tu arrêtes la voiture ; TOMARU : elle s’arrête. KURUMA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Au volant, tu cries « Stop ! » et tu freines toi-même.",
+    "astuce": "Le panneau japonais dit Tomare !, « arrêt ! ». Garde TOM. Pour arrêter la voiture, c’est toi qui agis, TOM-ERU.",
+    "amorce": "Kuruma o",
+    "traduction": "Arrêter la voiture",
+    "question": ""
   },
   "tomaru_stop": {
     "japonais": "止まる",
     "kind": "Rappel actif",
-    "astuce": "TOMARU : Train immobile de lui-même : DENSHA GA ___. TOMERU : arrêter quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "indice": "Au panneau rouge, la voiture s’immobilise.",
+    "astuce": "Le panneau indique Tomare !. Change son dernier E en U. Ici, la voiture s’arrête, TOM-ARU.",
+    "amorce": "Kuruma ga",
+    "traduction": "La voiture s’arrête",
+    "question": ""
   },
   "tomaru_stay": {
     "japonais": "泊まる",
-    "kind": "Rappel actif",
-    "astuce": "TOMARU : Même son que 止まる, mais imagine une valise et un lit : HOTERU NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu fais une halte à l’hôtel et y passes la nuit.",
+    "astuce": "Même son que Tomaru, s’arrêter. Pour l’hôtel, ton arrêt dure jusqu’au lendemain et s’écrit 泊まる.",
+    "amorce": "Hoteru ni",
+    "traduction": "Passer la nuit à l’hôtel",
+    "question": ""
   },
   "tomeru_stay": {
     "japonais": "泊める",
-    "kind": "Rappel actif",
-    "astuce": "TOMERU : TOMARU : dormir quelque part ; TOMERU : offrir le lit à quelqu’un. TOMODACHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu proposes à un ami de dormir chez toi.",
+    "astuce": "Ton ami passe la nuit, TOM-ARU. C’est toi qui l’héberges, TOM-ERU. Comme pour l’arrêt, c’est le E de ton intervention.",
+    "amorce": "Tomodachi o",
+    "traduction": "Héberger un ami",
+    "question": ""
   },
   "tsukamaru": {
     "japonais": "捕まる",
-    "kind": "Rappel actif",
-    "astuce": "TSUKAMARU : TSUKAMARU : être attrapé ; TSUKAMAERU : attraper. Imagine que la personne ne peut plus s’échapper. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu te fais attraper par une main ronde qui se referme sur toi.",
+    "astuce": "Le cercle se dit MARU. Garde TSUKA de Tsukamaeru, attraper. Le cercle se referme, TSUKA-MARU. Te voilà pris.",
+    "amorce": "Keisatsu ni",
+    "traduction": "Se faire arrêter par la police",
+    "question": ""
   },
   "tsukamaeru": {
     "japonais": "捕まえる",
-    "kind": "Rappel actif",
-    "astuce": "TSUKAMAERU : Imagine refermer ta main autour d’un insecte : MUSHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu tends les mains pour attraper un moustique juste devant toi.",
+    "astuce": "Tsukamu, saisir, te donne TSUKA. MAE, devant, place le moustique entre tes mains. Referme-les sur RU. TSUKA-MAE-RU.",
+    "amorce": "Mushi o",
+    "traduction": "Attraper un insecte",
+    "question": ""
   },
   "hirou": {
     "japonais": "拾う",
-    "kind": "Rappel actif",
-    "astuce": "HIROU : Imagine te pencher pour prendre un portefeuille au sol : SAIFU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Après une course, tu ramasses un objet malgré la fatigue.",
+    "astuce": "La fatigue se dit Hirou. Même écriture en romaji pour ramasser, mais fais entendre le U du verbe, HI-RO-U.",
+    "amorce": "Gomi o",
+    "traduction": "Ramasser des déchets",
+    "question": ""
   },
   "suteru": {
     "japonais": "捨てる",
     "kind": "Rappel actif",
-    "astuce": "SUTERU : Imagine le sac que tu mets dans la poubelle : GOMI O ___. HIROU : ramasser. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "indice": "Sur la poubelle, un panneau dit « Sutete kudasai ».",
+    "astuce": "« Jetez ici » contient deux TE de suite. Jette le dernier et remplace-le par RU. Il reste SU-TE-RU.",
+    "amorce": "Gomi o",
+    "traduction": "Jeter les déchets",
+    "question": ""
   },
   "nakusu": {
     "japonais": "なくす",
-    "kind": "Rappel actif",
-    "astuce": "NAKUSU : Tu fouilles tes poches, portefeuille introuvable : SAIFU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu as perdu tes clés et tu es sur le point de pleurer.",
+    "astuce": "Pleurer se dit NAKU. Ajoute SU en fouillant tes poches. NAKU-SU, tu as perdu quelque chose.",
+    "amorce": "Kagi o",
+    "traduction": "Perdre ses clés",
+    "question": ""
   },
   "nakunaru_loss": {
     "japonais": "なくなる",
-    "kind": "Rappel actif",
-    "astuce": "NAKUNARU : NAKUSU : perdre ; NAKUNARU : il n’y en a plus. OKANE GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu ouvres le frigo. Il n’y a plus de lait.",
+    "astuce": "Nai, il n’y en a pas, devient NAKU devant NARU, devenir. C’est passé de « il en reste » à « il n’y en a plus ».",
+    "amorce": "Miruku ga",
+    "traduction": "Il n’y a plus de lait",
+    "question": ""
   },
   "arawareru": {
     "japonais": "現れる",
-    "kind": "Rappel actif",
-    "astuce": "ARAWARERU : Imagine quelqu’un surgir derrière une porte : HITO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu laves un miroir et un visage apparaît dans la buée.",
+    "astuce": "ARAU, laver, donne ARA. WARE-RU rappelle Wareru, se briser. Le miroir se brise et un visage apparaît. ARA-WARERU.",
+    "amorce": "Hito ga",
+    "traduction": "Quelqu’un apparaît",
+    "question": ""
   },
   "arawasu": {
     "japonais": "表す",
-    "kind": "Rappel actif",
-    "astuce": "ARAWASU : Imagine rendre visible ce que tu ressens : KIMOCHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Un pictogramme fait apparaître une idée sur le papier.",
+    "astuce": "Une image apparaît, ARAWA-RERU. Le pictogramme exprime l’idée, ARAWA-SU. Le même début t’aide à passer de l’un à l’autre.",
+    "amorce": "Kimochi o",
+    "traduction": "Exprimer ses sentiments",
+    "question": ""
   },
   "kikoeru": {
     "japonais": "聞こえる",
-    "kind": "Rappel actif",
-    "astuce": "KIKOERU : KIKU : écouter volontairement ; KIKOERU : un son arrive à tes oreilles. KOE GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Une voix parvient à tes oreilles sans effort.",
+    "astuce": "KIKU, tu écoutes. Dans KIK-OERU, entends aussi KOE, la voix. KI-KOE-RU, la voix te parvient.",
+    "amorce": "Koe ga",
+    "traduction": "On entend une voix",
+    "question": ""
   },
   "mitsukaru": {
     "japonais": "見つかる",
-    "kind": "Rappel actif",
-    "astuce": "MITSUKARU : MITSUKERU : trouver ; MITSUKARU : les clés sont retrouvées. KAGI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu retrouves enfin tes clés sous un coussin. « Les voilà ! »",
+    "astuce": "Tu les trouves, MITSUK-ERU. Elles sont retrouvées, MITSUK-ARU. Le A est aussi celui de Mitsukatta !, « trouvé ! ».",
+    "amorce": "Kagi ga",
+    "traduction": "Les clés sont retrouvées",
+    "question": ""
   },
   "sugosu": {
     "japonais": "過ごす",
-    "kind": "Rappel actif",
-    "astuce": "SUGOSU : Imagine une journée entière à la maison : KYUUJITSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Ton week-end passe en un éclair. « Sugoi ! »",
+    "astuce": "Garde SUGO de l’exclamation « incroyable ! ». Remplace I par SU pour dire comment tu passes ton temps.",
+    "amorce": "Yasumi o",
+    "traduction": "Passer ses vacances",
+    "question": ""
   },
   "sugiru": {
     "japonais": "過ぎる",
-    "kind": "Rappel actif",
-    "astuce": "SUGIRU : Imagine l’horloge qui défile : JIKAN GA ___. Le suffixe TABESUGIRU = trop manger. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Le prix dépasse ton budget. Quel suffixe japonais permet de dire « trop cher » ?",
+    "astuce": "Dans Taka-sugiru, « trop cher », enlève TAKA, cher. Il reste SUGIRU, dépasser. On peut aussi dépasser une heure précise.",
+    "amorce": "Goji o",
+    "traduction": "Il est plus de cinq heures",
+    "question": ""
   },
   "kawaku": {
     "japonais": "乾く",
-    "kind": "Rappel actif",
-    "astuce": "KAWAKU : La lessive sèche toute seule : FUKU GA ___. KAWAKASU : sécher quelque chose. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Le lit de la rivière est complètement sec.",
+    "astuce": "Rivière se dit KAWA. Marche sur son lit sec en donnant un coup de talon sur KU. KAWA-KU.",
+    "amorce": "Fuku ga",
+    "traduction": "Les vêtements sèchent",
+    "question": ""
   },
   "kawakasu": {
     "japonais": "乾かす",
-    "kind": "Rappel actif",
-    "astuce": "KAWAKASU : Imagine un sèche-cheveux : KAMI O ___. KAWAKU : devenir sec. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu sèches un vêtement au bord d’une rivière.",
+    "astuce": "Pars de KAWAKU, sécher tout seul. Remplace le dernier U par ASU et imagine le souffle du sèche-cheveux sur SU.",
+    "amorce": "Kami o",
+    "traduction": "Se sécher les cheveux",
+    "question": ""
   },
   "nureru": {
     "japonais": "濡れる",
     "kind": "Rappel actif",
-    "astuce": "NURERU : Imagine ta chemise trempée sous la pluie : FUKU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "indice": "Le chien revient de la pluie couvert de gouttes.",
+    "astuce": "Sur son insigne, lis Nureta !, « je suis mouillé ! ». Garde NURE et remplace le TA du passé par RU.",
+    "amorce": "Kutsu ga",
+    "traduction": "Les chaussures se mouillent",
+    "question": ""
   },
   "nurasu": {
     "japonais": "濡らす",
-    "kind": "Rappel actif",
-    "astuce": "NURASU : Imagine passer une serviette sous le robinet : TAORU O ___. NURERU : être mouillé. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu trempes toi-même la serviette dans l’eau.",
+    "astuce": "La serviette devient mouillée, NURE-RU. Tu la mouilles, NURA-SU. Retrouve la même bascule que dans Sameru et Samasu.",
+    "amorce": "Taoru o",
+    "traduction": "Mouiller une serviette",
+    "question": ""
   },
   "wareru": {
     "japonais": "割れる",
-    "kind": "Rappel actif",
-    "astuce": "WARERU : Le verre tombe et se brise : KOPPU GA ___. WARU : casser. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu entends « Wa ! » puis le verre se fend.",
+    "astuce": "Tu peux casser le verre, WA-RU. Quand il se brise, insère RE comme une fêlure au centre. WA-RE-RU.",
+    "amorce": "Koppu ga",
+    "traduction": "Le verre se casse",
+    "question": ""
   },
   "waru": {
     "japonais": "割る",
-    "kind": "Rappel actif",
-    "astuce": "WARU : Imagine casser un œuf sur le bord d’un bol : TAMAGO O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu partages une pastèque d’un seul coup.",
+    "astuce": "Pense au jeu japonais Suika-wari, où l’on fend une pastèque. Garde WARI et change le I final en U.",
+    "amorce": "Tamago o",
+    "traduction": "Casser un œuf",
+    "question": ""
   },
   "yogoreru": {
     "japonais": "汚れる",
-    "kind": "Rappel actif",
-    "astuce": "YOGORERU : Imagine rentrer avec des chaussures pleines de boue : KUTSU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Un pot de yaourt éclate et ton vêtement se salit.",
+    "astuce": "La tache, YOGORE, porte le début YOG d’un « yogurt ». Ajoute RU à YOGORE pour voir le vêtement se salir.",
+    "amorce": "Fuku ga",
+    "traduction": "Les vêtements se salissent",
+    "question": ""
   },
   "yogosu": {
     "japonais": "汚す",
-    "kind": "Rappel actif",
-    "astuce": "YOGOSU : Imagine renverser du café sur ta chemise : FUKU O ___. YOGORERU : se salir. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu éclabousses ton voisin avec le yaourt.",
+    "astuce": "Retiens YOGO de Yogoreru, se salir. Comme c’est toi qui salis la chemise, termine par le SU de ton geste.",
+    "amorce": "Shatsu o",
+    "traduction": "Salir sa chemise",
+    "question": ""
   },
   "saku": {
     "japonais": "咲く",
-    "kind": "Rappel actif",
-    "astuce": "SAKU : Imagine des branches qui se couvrent de fleurs au printemps : SAKURA GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Au printemps, tu regardes s’ouvrir les fleurs des cerisiers japonais.",
+    "astuce": "La fleur de cerisier se dit SAKURA. Regarde tomber le dernier pétale, RA. Il reste SAKU, fleurir.",
+    "amorce": "Hana ga",
+    "traduction": "Les fleurs s’ouvrent",
+    "question": ""
   },
   "shimeru_occupy": {
     "japonais": "占める",
-    "kind": "Rappel actif",
-    "astuce": "SHIMERU : Imagine un graphique dont une catégorie prend la moitié : HANBUN O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Sur un camembert statistique, une part se referme sur la moitié du cercle.",
+    "astuce": "Même son que Shimeru, fermer. Ici, la part occupe la moitié. La proportion s’écrit avec 占.",
+    "amorce": "Hanbun o",
+    "traduction": "Occuper la moitié",
+    "question": ""
   },
   "tsumu": {
     "japonais": "積む",
-    "kind": "Rappel actif",
-    "astuce": "TSUMU : Imagine empiler des cartons dans un camion : NIMOTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu empiles des briques de construction une à une.",
+    "astuce": "Les cubes à empiler s’appellent Tsumiki. Retire KI, bois, puis change le I de TSUMI en U.",
+    "amorce": "Hako o",
+    "traduction": "Empiler des boîtes",
+    "question": ""
   },
   "fukuramu": {
     "japonais": "膨らむ",
-    "kind": "Rappel actif",
-    "astuce": "FUKURAMU : Imagine le ballon qui grossit quand tu souffles : FUUSEN GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu gonfles un ballon jusqu’à lui donner la forme d’un bélier.",
+    "astuce": "Imagine un sac de vêtements, FUKU, qui gonfle en forme de bélier, RAM en anglais. FUKU + RAM + U.",
+    "amorce": "Fuusen ga",
+    "traduction": "Le ballon se gonfle",
+    "question": ""
   },
   "nobiru": {
     "japonais": "伸びる",
-    "kind": "Rappel actif",
-    "astuce": "NOBIRU : Imagine tes cheveux qui s’allongent : KAMI GA ___. NOBASU : allonger. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "D’un coup, tes bras s’allongent comme un élastique.",
+    "astuce": "Étire-toi en disant Nobi-nobi, tout à ton aise. Un seul NOBI, puis RU, et c’est ton bras qui s’allonge.",
+    "amorce": "Kami ga",
+    "traduction": "Les cheveux poussent",
+    "question": ""
   },
   "nobasu": {
     "japonais": "伸ばす",
-    "kind": "Rappel actif",
-    "astuce": "NOBASU : Imagine tendre complètement ton bras : UDE O ___. NOBIRU : s’allonger. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu tends volontairement le bras pour attraper une balle.",
+    "astuce": "Le bras s’allonge, NOBI-RU. Tu tends le bras, NOBA-SU. Garde NOB, le S marque ton geste.",
+    "amorce": "Ude o",
+    "traduction": "Tendre le bras",
+    "question": ""
   },
   "tadoru": {
     "japonais": "たどる",
     "kind": "Rappel actif",
-    "astuce": "TADORU : Imagine ton doigt suivant un itinéraire : MICHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "indice": "Une empreinte de pas te mène à la suivante.",
+    "astuce": "Ato o tadotte, « en suivant les traces ». Remonte la piste à l’envers, du TTE de Tadotte au RU du dictionnaire.",
+    "amorce": "Ato o",
+    "traduction": "Suivre une trace",
+    "question": ""
   },
   "kooru": {
     "japonais": "凍る",
-    "kind": "Rappel actif",
-    "astuce": "KOORU : Imagine de l’eau qui devient un glaçon : MIZU GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Un verre d’eau se transforme en glaçon.",
+    "astuce": "La glace se dit KOORI. Garde le long OO du glaçon et remplace le I final par U. L’eau gèle.",
+    "amorce": "Mizu ga",
+    "traduction": "L’eau gèle",
+    "question": ""
   },
   "tokeru": {
     "japonais": "溶ける",
-    "kind": "Rappel actif",
-    "astuce": "TOKERU : Imagine un glaçon qui disparaît dans un verre : KOORI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Un glaçon fond tout seul avant que tu ne résolves le problème.",
+    "astuce": "Tokeru peut aussi vouloir dire « pouvoir résoudre ». Le problème se résout au moment où le glaçon fond. Même son, deux images.",
+    "amorce": "Koori ga",
+    "traduction": "La glace fond",
+    "question": ""
   },
   "tokasu": {
     "japonais": "溶かす",
-    "kind": "Rappel actif",
-    "astuce": "TOKASU : TOKERU : fondre ; TOKASU : faire fondre. SATOU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu plonges un sucre dans le café et tu remues.",
+    "astuce": "Le sucre fond, TOK-ERU. Tu le dissous, TOK-ASU. Le S final te rappelle le geste de la cuillère.",
+    "amorce": "Satou o",
+    "traduction": "Dissoudre du sucre",
+    "question": ""
   },
   "furu_shake": {
     "japonais": "振る",
-    "kind": "Rappel actif",
-    "astuce": "FURU : Imagine agiter ta main pour dire au revoir : TE O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Secoue ton parapluie pour faire tomber les gouttes.",
+    "astuce": "La pluie tombe, Furu, 降る. Tu secoues le parapluie, Furu, 振る. Même son pour la pluie et le geste qui la chasse.",
+    "amorce": "Te o",
+    "traduction": "Faire un signe de la main",
+    "question": ""
   },
   "kazaru": {
     "japonais": "飾る",
-    "kind": "Rappel actif",
-    "astuce": "KAZARU : Imagine poser un bouquet pour embellir la pièce : HEYA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu décores la pièce avec une guirlande.",
+    "astuce": "Une décoration, Kazari, se balance au plafond. Remplace le I final par U pour passer de la décoration au geste.",
+    "amorce": "Heya o",
+    "traduction": "Décorer la pièce",
+    "question": ""
   },
   "tsuru": {
     "japonais": "釣る",
-    "kind": "Rappel actif",
-    "astuce": "TSURU : Imagine le poisson au bout de ta ligne : SAKANA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Une grue pêche un poisson à la ligne.",
+    "astuce": "La grue, l’oiseau, se dit Tsuru. Imagine une canne à pêche dans son bec. Le pêcheur et son geste ont le même son.",
+    "amorce": "Sakana o",
+    "traduction": "Pêcher un poisson",
+    "question": ""
   },
   "nugu": {
     "japonais": "脱ぐ",
-    "kind": "Rappel actif",
-    "astuce": "NUGU : Imagine entrer au genkan et retirer tes chaussures : KUTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu enlèves tes chaussures et tes pieds sont nus.",
+    "astuce": "Le mot « nu » te donne les lettres NU. Ajoute GU comme au début de GUTSU dans Nagagutsu, les bottes. NU-GU.",
+    "amorce": "Kutsu o",
+    "traduction": "Enlever ses chaussures",
+    "question": ""
   },
   "kaburu": {
     "japonais": "かぶる",
-    "kind": "Rappel actif",
-    "astuce": "KABURU : Imagine poser un chapeau sur ta tête : BOUSHI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu mets un casque de samouraï sur ta tête.",
+    "astuce": "Le casque s’appelle Kabuto. Garde KABU et remplace le TO du casque par RU pour l’enfiler.",
+    "amorce": "Boushi o",
+    "traduction": "Mettre un chapeau",
+    "question": ""
   },
   "kagu": {
     "japonais": "嗅ぐ",
-    "kind": "Rappel actif",
-    "astuce": "KAGU : Imagine approcher le nez d’une fleur : NIOI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu renifles un meuble en bois neuf.",
+    "astuce": "Meuble se dit Kagu. Imagine ton nez collé au meuble. Kagu, le meuble, te redonne exactement Kagu, sentir avec le nez.",
+    "amorce": "Nioi o",
+    "traduction": "Sentir une odeur",
+    "question": ""
   },
   "ajiwau": {
     "japonais": "味わう",
-    "kind": "Rappel actif",
-    "astuce": "AJIWAU : AJI signifie goût ; imagine déguster chaque bouchée : RYOURI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu goûtes une bouchée et la saveur te fait dire « Waouh ! »",
+    "astuce": "AJI, c’est le goût. Ajoute WA-U, comme un « waouh » en deux temps, pour le plaisir de savourer.",
+    "amorce": "Ryouri o",
+    "traduction": "Savourer un plat",
+    "question": ""
   },
   "kusaru": {
     "japonais": "腐る",
-    "kind": "Rappel actif",
-    "astuce": "KUSARU : Imagine un aliment oublié trop longtemps : TABEMONO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Des herbes oubliées au fond du frigo pourrissent.",
+    "astuce": "L’herbe se dit KUSA. Garde-la trop longtemps et ajoute RU. KUSA-RU. Si ça sent mauvais, tu diras aussi Kusai !",
+    "amorce": "Tabemono ga",
+    "traduction": "La nourriture pourrit",
+    "question": ""
   },
   "kowagaru": {
     "japonais": "怖がる",
-    "kind": "Rappel actif",
-    "astuce": "KOWAGARU : KOWAI = effrayant ; KOWAGARU décrit la peur visible d’un autre. INU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Un enfant a peur et le montre en se cachant derrière toi.",
+    "astuce": "Il dit Kowai !, « j’ai peur ! ». Pour décrire sa peur visible, remplace le I de KOWAI par GARU.",
+    "amorce": "Inu o",
+    "traduction": "Avoir peur des chiens",
+    "question": ""
   },
   "yorokobu": {
     "japonais": "喜ぶ",
-    "kind": "Rappel actif",
-    "astuce": "YOROKOBU : Imagine le sourire de quelqu’un à qui tu offres un cadeau : TOMODACHI GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "À la remise d’un cadeau, tu vois la joie sur son visage.",
+    "astuce": "La joie se dit Yorokobi. Garde YOROKOB et remplace le dernier I par U. Tu passes de la joie au fait de te réjouir.",
+    "amorce": "Kodomo ga",
+    "traduction": "L’enfant se réjouit",
+    "question": ""
   },
   "okoru_anger": {
     "japonais": "怒る",
     "kind": "Rappel actif",
-    "astuce": "OKORU : Imagine une personne qui fronce les sourcils : HAHA GA ___. 起こる = se produire. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "indice": "Quelqu’un s’énerve et tu lui dis « Okoranaide ! »",
+    "astuce": "« Ne te fâche pas ! » contient OKORA. Retire NAIDE et change RA en RU. Le kanji 怒 indique la colère.",
+    "amorce": "Chichi ga",
+    "traduction": "Mon père se fâche",
+    "question": ""
   },
   "okoru_happen": {
     "japonais": "起こる",
-    "kind": "Rappel actif",
-    "astuce": "OKORU : Imagine un événement inattendu : JIKO GA ___. 怒る = se mettre en colère. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Un incident se produit et tout le monde se fâche.",
+    "astuce": "Le même son Okoru exprime les deux événements. Pour l’incident, écris 起 comme dans Okiru, se lever. Pour la colère, écris 怒.",
+    "amorce": "Jiko ga",
+    "traduction": "Un accident se produit",
+    "question": ""
   },
   "okosu": {
     "japonais": "起こす",
-    "kind": "Rappel actif",
-    "astuce": "OKOSU : OKIRU : se lever ; OKOSU : réveiller quelqu’un. KODOMO O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Le réveil te tire du lit.",
+    "astuce": "Tu te réveilles, OKI-RU. Le réveil te réveille, OKO-SU. C’est aussi lui qui provoque tout le bruit.",
+    "amorce": "Kodomo o",
+    "traduction": "Réveiller un enfant",
+    "question": ""
   },
   "nemuru": {
     "japonais": "眠る",
-    "kind": "Rappel actif",
-    "astuce": "NEMURU : NERU inclut se coucher ; NEMURU insiste sur le sommeil. YOKU ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tes paupières deviennent lourdes et tu bâilles « Nemui… »",
+    "astuce": "Nemui veut dire « j’ai sommeil ». Remplace le seul I final par RU et le sommeil l’emporte. NEMU-RU.",
+    "amorce": "Gussuri",
+    "traduction": "Dormir profondément",
+    "question": ""
   },
   "mezameru": {
     "japonais": "目覚める",
-    "kind": "Rappel actif",
-    "astuce": "MEZAMERU : ME = œil. Imagine ouvrir les yeux au réveil : ASA HAYAKU ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tes yeux s’ouvrent avant même la sonnerie.",
+    "astuce": "Les yeux, ME, puis Sameru, sortir du sommeil. Le S devient Z dans le mot composé. ME-ZAMERU.",
+    "amorce": "Asa hayaku",
+    "traduction": "Se réveiller tôt",
+    "question": ""
   },
   "ayamaru": {
     "japonais": "謝る",
-    "kind": "Rappel actif",
-    "astuce": "AYAMARU : Imagine dire pardon après une erreur : TOMODACHI NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu te penches pour t’excuser devant une montagne.",
+    "astuce": "La montagne se dit YAMA. Encadre-la d’un A de surprise et d’un RU final. A-YAMA-RU, en te courbant comme son sommet.",
+    "amorce": "Tomodachi ni",
+    "traduction": "S’excuser auprès d’un ami",
+    "question": ""
   },
   "azukeru": {
     "japonais": "預ける",
-    "kind": "Rappel actif",
-    "astuce": "AZUKERU : Imagine remettre ta valise à une consigne : NIMOTSU O ___. AZUKARU : prendre en garde. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu confies un sac plein de haricots rouges à la consigne.",
+    "astuce": "Les haricots rouges sont des AZUKI. Garde AZUK et ajoute ERU. C’est toi qui confies le sac.",
+    "amorce": "Nimotsu o",
+    "traduction": "Confier un bagage",
+    "question": ""
   },
   "azukaru": {
     "japonais": "預かる",
-    "kind": "Rappel actif",
-    "astuce": "AZUKARU : Tu surveilles l’enfant de quelqu’un : KODOMO O ___. AZUKERU : confier. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "À la consigne, c’est toi qui gardes le sac de haricots rouges.",
+    "astuce": "AZUK de Azuki, puis ARU comme l’objet qui est chez toi. Tu le gardes, AZUK-ARU. Le client te le confie, AZUK-ERU.",
+    "amorce": "Nimotsu o",
+    "traduction": "Garder un bagage pour quelqu’un",
+    "question": ""
   },
   "uketoru": {
     "japonais": "受け取る",
-    "kind": "Rappel actif",
-    "astuce": "UKETORU : UKERU + TORU : recevoir et prendre en main. NIMOTSU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Pour réceptionner un colis, tu tends les bras puis tu le prends.",
+    "astuce": "UKE de Ukeru, recevoir. TORU, prendre. Suis l’ordre des gestes, d’abord accueillir puis prendre.",
+    "amorce": "Nimotsu o",
+    "traduction": "Réceptionner un colis",
+    "question": ""
   },
   "uketsukeru": {
     "japonais": "受け付ける",
-    "kind": "Rappel actif",
-    "astuce": "UKETSUKERU : Imagine un guichet qui reçoit les demandes : YOYAKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "À l’accueil, on accepte ton dossier.",
+    "astuce": "Le guichet d’accueil, c’est UKETSUKE. Ajoute simplement RU au nom du guichet et tu retrouves ce qu’on y fait.",
+    "amorce": "Moushikomi o",
+    "traduction": "Accepter une inscription",
+    "question": ""
   },
   "kotowaru": {
     "japonais": "断る",
-    "kind": "Rappel actif",
-    "astuce": "KOTOWARU : Imagine dire poliment non à une invitation : SASOI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu refuses une proposition en cassant le projet en deux.",
+    "astuce": "Une chose, KOTO. Casser, WARU. Imagine que tu brises la proposition en la refusant. C’est un jeu de sons.",
+    "amorce": "Sasoi o",
+    "traduction": "Décliner une invitation",
+    "question": ""
   },
   "yurusu": {
     "japonais": "許す",
     "kind": "Rappel actif",
-    "astuce": "YURUSU : Imagine accepter des excuses et pardonner : AITE O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "indice": "Quelqu’un te demande « Yurushite ! » après une erreur.",
+    "astuce": "« Pardonne-moi ! » te donne YURU. Remplace SHITE par SU, comme Hanashite devient Hanasu. Tu peux aussi accorder une permission.",
+    "amorce": "Aite o",
+    "traduction": "Pardonner à l’autre",
+    "question": ""
   },
   "tachiyoru": {
     "japonais": "立ち寄る",
-    "kind": "Rappel actif",
-    "astuce": "TACHIYORU : Imagine une petite halte au magasin avant de rentrer : MISE NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "En rentrant, tu t’arrêtes un instant devant une petite boutique.",
+    "astuce": "TACHI vient de Tatsu, se tenir debout. YORU, passer près de. Les pieds s’arrêtent, puis tu fais un détour.",
+    "amorce": "Mise ni",
+    "traduction": "Passer au magasin",
+    "question": ""
   },
   "torikumu": {
     "japonais": "取り組む",
-    "kind": "Rappel actif",
-    "astuce": "TORIKUMU : Imagine prendre une tâche difficile à bras-le-corps : KADAI NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu prends les pièces d’un problème et tu les assembles.",
+    "astuce": "TORI de Toru, prendre, puis KUMU, assembler. Comme pour un puzzle, saisis le problème à deux mains pour t’y attaquer.",
+    "amorce": "Mondai ni",
+    "traduction": "S’attaquer à un problème",
+    "question": ""
   },
   "minaosu": {
     "japonais": "見直す",
-    "kind": "Rappel actif",
-    "astuce": "MINAOSU : MIRU + NAOSU : regarder de nouveau pour corriger. KEIKAKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu relis ton texte, stylo rouge en main.",
+    "astuce": "MI de Miru, regarder, puis NAOSU, corriger. Le regard passe avant la correction. MI-NAOSU.",
+    "amorce": "Bunshou o",
+    "traduction": "Relire un texte",
+    "question": ""
   },
   "mimamoru": {
     "japonais": "見守る",
-    "kind": "Rappel actif",
-    "astuce": "MIMAMORU : MIRU + MAMORU : regarder pour protéger. KODOMO O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu gardes un œil sur un enfant qui apprend à marcher.",
+    "astuce": "MI de Miru, regarder, puis MAMORU, protéger. Ton regard veille sur l’enfant à distance.",
+    "amorce": "Kodomo o",
+    "traduction": "Veiller sur un enfant",
+    "question": ""
   },
   "sasaeru": {
     "japonais": "支える",
-    "kind": "Rappel actif",
-    "astuce": "SASAERU : Imagine la main qui empêche quelqu’un de tomber : KAZOKU O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Deux tiges de bambou soutiennent une étagère.",
+    "astuce": "Le petit bambou se dit SASA. Pose une tige sur chaque SA, puis ajoute ERU pour soutenir toute l’étagère.",
+    "amorce": "Kazoku o",
+    "traduction": "Soutenir sa famille",
+    "question": ""
   },
   "motarasu": {
     "japonais": "もたらす",
-    "kind": "Rappel actif",
-    "astuce": "MOTARASU : Imagine une nouvelle idée qui transforme la situation : HENKA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Qu’est-ce que ce changement va nous apporter ? Imagine une goutte qui tombe.",
+    "astuce": "MO, « aussi », puis TARASU, faire couler goutte à goutte. Chaque goutte apporte un changement. MO-TARASU est un jeu de sons.",
+    "amorce": "Kekka o",
+    "traduction": "Produire un résultat",
+    "question": ""
   },
   "unagasu": {
     "japonais": "促す",
-    "kind": "Rappel actif",
-    "astuce": "UNAGASU : Imagine inviter doucement les gens à participer : SANKA O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Tu encourages une anguille à poursuivre sa course.",
+    "astuce": "L’anguille, UNAGI, te donne UNAG. Change le I en ASU pour l’inciter à repartir. U-NA-GA-SU.",
+    "amorce": "Seichou o",
+    "traduction": "Favoriser la croissance",
+    "question": ""
   },
   "sokonau": {
     "japonais": "損なう",
-    "kind": "Rappel actif",
-    "astuce": "SOKONAU : Imagine une confiance abîmée comme un objet fêlé : SHINRAI O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Le fond d’un bateau est abîmé et laisse entrer l’eau.",
+    "astuce": "Le fond se dit SOKO. Une brèche et le bateau fait NAUfrage. Les lettres NAU te rappellent les deux sons NA-U.",
+    "amorce": "Shinrai o",
+    "traduction": "Nuire à la confiance",
+    "question": ""
   },
   "tazusawaru": {
     "japonais": "携わる",
-    "kind": "Rappel actif",
-    "astuce": "TAZUSAWARU : Imagine rejoindre une équipe de recherche et y contribuer : KENKYUU NI ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Dans un atelier, tu participes à la fabrication en mettant la main à la pâte.",
+    "astuce": "Prends TAZU de Tazuneru, rendre visite, puis SAWARU, toucher. Tu visites l’atelier puis tu participes de tes mains.",
+    "amorce": "Kyouiku ni",
+    "traduction": "Travailler dans l’éducation",
+    "question": ""
   },
   "todokooru": {
     "japonais": "滞る",
-    "kind": "Rappel actif",
-    "astuce": "TODOKOORU : Imagine une file de tâches qui n’avance plus : SHIGOTO GA ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "Le colis n’avance plus. Il est pris dans la glace.",
+    "astuce": "Il devait arriver, TODO-KU. Mais tout gèle, KOORU. Colle TODO à KOORU et allonge le OO comme l’attente qui s’éternise.",
+    "amorce": "Shigoto ga",
+    "traduction": "Le travail prend du retard",
+    "question": ""
   },
   "kanau": {
     "japonais": "叶う",
-    "kind": "Rappel actif",
-    "astuce": "KANAU : Imagine l’instant où un rêve devient réalité : YUME GA ___. KANAERU : réaliser. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Son-image",
+    "indice": "En voyant ton rêve se réaliser, tu repenses à ton « … kana ? ».",
+    "astuce": "KANA exprime ton « je me demande si… ». Quand le souhait se réalise, ajoute seulement U. C’est le rêve qui se réalise.",
+    "amorce": "Yume ga",
+    "traduction": "Le rêve se réalise",
+    "question": ""
   },
   "kanaeru": {
     "japonais": "叶える",
-    "kind": "Rappel actif",
-    "astuce": "KANAERU : KANAU : le rêve se réalise ; KANAERU : tu le réalises. YUME O ___. Cache le verbe, puis rappelle-le en imaginant la scène."
+    "kind": "Repère",
+    "indice": "Tu réalises toi-même le rêve que tu avais formulé.",
+    "astuce": "Le rêve se réalise, KANA-U. Tu le réalises, KANA-ERU. Garde KANA et ajoute le E de ton intervention.",
+    "amorce": "Yume o",
+    "traduction": "Réaliser un rêve",
+    "question": ""
   }
 };
-export function memoryTip(v,metadata,extra){const m=MNEMOS[v.id];if(m&&m.japonais!==v.japonais)return null;if(m?.japonais===v.japonais)return {label:m.kind==="Son-image"?"Mnémotechnique":m.kind==="Repère"?"Repère de mémoire":"Rappel actif",text:m.astuce};if(metadata)return {label:"Exemple",text:metadata.exemple+" — "+metadata.traduction};if(extra)return {label:"Exemple et usages",text:extra.note};return null}
+function entry(v){
+ const row=MNEMOS[v.id];
+ return row?.japonais===v.japonais?row:null;
+}
+export const frenchPrompt=v=>entry(v)?.question||v.francais;
+export const recallCue=v=>entry(v)?.indice||"";
+export function memoryTip(v,metadata,extra){
+ const m=entry(v);
+ if(m)return {label:m.kind==="Son-image"?"Jeu de sons":m.kind==="Repère"?"Repère":"Expression",cue:m.indice,text:m.astuce,example:m.amorce+" "+v.romaji+" — "+m.traduction};
+ if(MNEMOS[v.id])return null;
+ if(metadata)return {label:"Exemple",text:metadata.exemple+" — "+metadata.traduction};
+ if(extra)return {label:"Exemple et usages",text:extra.note};
+ return null;
+}
 export const errorMemoryTip=(v,target,correct,metadata,extra)=>!correct&&["ja_fr","fr_ja"].includes(target)?memoryTip(v,metadata,extra):null;
+export function recallContext(v,script){
+ const m=entry(v);
+ if(!m)return "";
+ if(script==="kanji"&&v.japonais==="開く")return m.amorce+" …";
+ if(script==="romaji"&&["kaeru","hiku","nakunaru","naru","tateru","furu","shimeru","kiru","tomeru","tomaru","okoru"].includes(v.romaji))return m.amorce+" …";
+ return "";
+}

@@ -7,7 +7,7 @@ mitsukeru	1	Vie quotidienne	N4	鍵を見つける。	Trouver ses clés.
 erabu	1	Vie quotidienne	N4	服を選ぶ。	Choisir des vêtements.
 wasureru	1	Vie quotidienne	N5	名前を忘れる。	Oublier un nom.
 otosu	1	Vie quotidienne	N4	財布を落とす。	Faire tomber son portefeuille.
-hiraku	1	Vie quotidienne	N4	窓を開く。	Ouvrir la fenêtre.
+hiraku	1	Vie quotidienne	N4	本を開く。	Ouvrir un livre.
 torikaeru	2	Maison	N3	電池を取り替える。	Remplacer les piles.
 arau	1	Maison	N5	手を洗う。	Se laver les mains.
 tsutsumu	2	Achats	N3	贈り物を包む。	Emballer un cadeau.
@@ -77,7 +77,7 @@ morau	1	Quotidien	N5	本をもらう。	Recevoir un livre.
 matsu	1	Quotidien	N5	駅で待つ。	Attendre à la gare.
 noru	1	Quotidien	N5	電車に乗る。	Prendre le train.
 oriru	1	Quotidien	N5	駅で降りる。	Descendre à la gare.
-akeru	1	Quotidien	N5	窓を開ける。	Ouvrir la fenêtre.
+akeru	1	Quotidien	N5	ドアを開ける。	Ouvrir une porte.
 shimeru	1	Quotidien	N5	ドアを閉める。	Fermer la porte.
 kiru_cut	1	料理	N5	やさいを切る。	Couper les légumes.
 osu	1	Vie quotidienne	N4	ボタンを押す。	Appuyer sur le bouton.

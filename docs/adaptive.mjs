@@ -37,3 +37,36 @@ export function adaptiveQuestion(pairs,stats,learning,recent,step,gap,today=loca
  const points=choices.map(score),best=Math.max(...points),top=choices.filter((r,i)=>points[i]>=best-.15);
  return top[Math.floor(Math.random()*top.length)].p;
 }
+
+// First-pass workload plus one extra recall per initially missed skill.
+export class ErrorReplay{
+ constructor(base,rng=Math.random){this.base=base;this.rng=rng;this.first=new Set();this.pending=new Map();this.replayed=new Set()}
+ get extra(){return this.pending.size+this.replayed.size}
+ get goal(){return this.base+this.extra}
+ answer(v,t,correct){
+  const k=v.id+"|"+t;
+  if(this.first.has(k)){this.pending.delete(k);this.replayed.add(k)}
+  else{this.first.add(k);if(!correct)this.pending.set(k,this.first.size+this.replayed.size+3+Math.floor(this.rng()*4))}
+ }
+ accept(v,t){this.pending.delete(v.id+"|"+t)}
+ choose(pairs,stats,learning,recent,gap,today=localDay()){
+  const eligible=new Map(pairs.map(p=>[key(p),p]));
+  for(const k of this.pending.keys())if(!eligible.has(k)||!info(eligible.get(k),stats,learning,today).due)this.pending.delete(k);
+  const step=this.first.size+this.replayed.size, ready=[...this.pending].filter(([,at])=>at<=step+1).map(([k])=>k);
+  const pick=keys=>eligible.get(keys[Math.floor(this.rng()*keys.length)]);
+  if(ready.length){
+   const lastIds=new Set(recent.slice(-2).map(r=>r.id)),fresh=ready.filter(k=>!lastIds.has(eligible.get(k).v.id));
+   return pick(fresh.length?fresh:ready);
+  }
+  if(this.first.size<this.base){
+   const asked=[...this.first].map(k=>{const p=eligible.get(k);return p?{id:p.v.id,t:p.t}:null}).filter(Boolean);
+   const candidate=adaptiveQuestion(pairs,stats,learning,recent,this.first.size,gap,today,asked);
+   if(candidate)return candidate;
+  }
+  if(this.pending.size){
+   const earliest=Math.min(...this.pending.values());
+   return pick([...this.pending].filter(([,at])=>at===earliest).map(([k])=>k));
+  }
+  return null;
+ }
+}

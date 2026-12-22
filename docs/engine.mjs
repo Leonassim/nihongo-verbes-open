@@ -105,6 +105,10 @@ export function chooseOptimized(bank,stats,recent=[],due=[],step=0,context=null)
  if(!bank.length)return null;
  if(context){
   const pairs=optimizedPairs(bank,stats,context.learning),asked=context.asked??recent;
+  if(context.replay){
+   const p=context.replay.choose(pairs,stats,context.learning,recent,context.gap,context.today);
+   return p?{...p,s:p.t==="fr_ja"?"fr":p.t==="dict"?"masu":"dict"}:null;
+  }
   const retry=due.filter(q=>q.step<=step+1&&asked.filter(r=>r.id===q.id&&r.t===q.t).length<2).map(q=>pairs.find(p=>p.v.id===q.id&&p.t===q.t)).find(Boolean);
   const index=asked.length;
   const candidate=adaptiveQuestion(pairs,stats,context.learning,recent,index,context.gap,context.today,asked);

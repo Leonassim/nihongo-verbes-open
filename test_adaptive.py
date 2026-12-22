@@ -82,3 +82,41 @@ class AdaptiveTests(unittest.TestCase):
         self.assertLessEqual(max(count.values()),2)
         self.assertGreater(sum(count.values()),14)
         self.assertIsNone(t.choose_optimized())
+
+    def test_error_replay_preserves_base_workload_and_repeats_late_failure(self):
+        from adaptive import ErrorReplay
+        t=self.trainer;words=self.words[:12]
+        t.learning["program"]={"preset":"all","levels":[],"forms":["te"]}
+        t.learning["introduced"]={v.id:date.today().isoformat() for v in words}
+        replay=ErrorReplay(8)
+        seen=[];first_missed=[]
+        while True:
+            q=t.choose_optimized(replay=replay)
+            if not q:break
+            v,_,target=q;key=(v.id,target);first=key not in replay.first
+            correct=not(first and len(replay.first) in (0,7))
+            if not correct:first_missed.append(key)
+            t.record(v,target,correct);replay.answer(v,target,correct);seen.append(key)
+            self.assertLessEqual(len(seen),16)
+        self.assertEqual(len(replay.first),8)
+        self.assertEqual(replay.replayed,set(first_missed))
+        self.assertEqual(replay.goal,10);self.assertEqual(len(seen),10)
+        self.assertGreaterEqual(seen.index(first_missed[0],1),3)
+        self.assertEqual(seen[-1],first_missed[-1])
+
+    def test_error_replay_all_wrong_and_synonym_cancellation(self):
+        from adaptive import ErrorReplay
+        t=self.trainer;words=self.words[:4]
+        t.learning["program"]={"preset":"all","levels":[],"forms":["te"]}
+        t.learning["introduced"]={v.id:date.today().isoformat() for v in words}
+        replay=ErrorReplay(4)
+        count=Counter()
+        for _ in range(9):
+            q=t.choose_optimized(replay=replay)
+            if not q:break
+            v,_,target=q;t.record(v,target,False);replay.answer(v,target,False);count[v.id,target]+=1
+        self.assertEqual(replay.goal,8);self.assertEqual(sum(count.values()),8);self.assertEqual(set(count.values()),{2})
+        self.assertEqual(t.optimized_plan()["due"],4)
+        single=ErrorReplay(1);v=words[0]
+        single.answer(v,"te",False);self.assertEqual(single.goal,2)
+        single.accept(v,"te");self.assertEqual(single.goal,1)

@@ -260,7 +260,14 @@ try{
  assert.equal(await smartPage.locator("#length").inputValue(),"10");
  await smartPage.locator("#skip").click();
  await smartPage.locator("#submit").click();
- assert.match(await smartPage.locator("#counter").textContent(),/2 \/ 12/);
+ assert.match(await smartPage.locator("#counter").textContent(),/2 \/ 13/);
+ // Every initially missed question gets one extra recall, including the last.
+ for(let i=1;i<24;i++){
+  await smartPage.locator("#skip").click();
+  await smartPage.locator("#submit").click();
+ }
+ assert.match(await smartPage.locator("#counter").textContent(),/24 \/ 24/);
+ assert.match(await smartPage.locator("#word").textContent(),/Série terminée/);
  assert.equal(await smartPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+5),true);
  await smartContext.close();
  assert.deepEqual(errors,[]);

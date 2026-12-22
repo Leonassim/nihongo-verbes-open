@@ -43,3 +43,35 @@ test("program exclusions, old advanced forms, and cap on retries",()=>{
  }
  assert.equal(counts.size,14);assert.ok(Math.max(...counts.values())<=2);assert.ok(asked.length>14);
 });
+
+test("error replays extend the first-pass budget, including the final miss",async()=>{
+ const {ErrorReplay}=await import("../docs/adaptive.mjs");
+ const learning=newLearning(),bank=CATALOGUE.slice(0,12);
+ learning.program={preset:"all",forms:["te"]};
+ const pairs=bank.map(v=>({v,t:"te"})),stats={},r=new ErrorReplay(8,()=>0);
+ const history=[],missed=[];
+ for(let i=0;i<17;i++){
+  const p=r.choose(pairs,stats,learning,history.slice(-5),0,today);if(!p)break;
+  const k=p.v.id+"|"+p.t,correct=r.first.has(k)||![0,7].includes(r.first.size);
+  if(!correct)missed.push(k);
+  schedule(learning,p.v,p.t,correct,new Date(2026,11,22,12));r.answer(p.v,p.t,correct);history.push({id:p.v.id,t:p.t});
+ }
+ const keys=history.map(p=>p.id+"|"+p.t);
+ assert.equal(r.first.size,8);assert.equal(r.goal,10);assert.equal(keys.length,10);
+ assert.equal(keys.at(-1),missed.at(-1));
+ assert.deepEqual([...r.replayed].sort(),[...missed].sort());
+ assert.ok(keys.indexOf(keys[0],1)>=3);
+
+});
+test("all wrong is finite, and accepting a synonym cancels the extra question",async()=>{
+ const {ErrorReplay}=await import("../docs/adaptive.mjs");
+ const learning=newLearning(),pairs=CATALOGUE.slice(0,4).map(v=>({v,t:"te"})),r=new ErrorReplay(4),stats={},history=[];
+ for(let i=0;i<9;i++){
+  const p=r.choose(pairs,stats,learning,history.slice(-5),0,today);if(!p)break;
+  schedule(learning,p.v,p.t,false,new Date(2026,11,22,12));r.answer(p.v,p.t,false);history.push({id:p.v.id,t:p.t});
+ }
+ assert.equal(r.goal,8);assert.equal(history.length,8);assert.equal(r.replayed.size,4);
+ assert.equal(sessionOptions(pairs,stats,learning,today).due,4);
+ const single=new ErrorReplay(1);single.answer(pairs[0].v,"te",false);assert.equal(single.goal,2);
+ single.accept(pairs[0].v,"te");assert.equal(single.goal,1);
+});

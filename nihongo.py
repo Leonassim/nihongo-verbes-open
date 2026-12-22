@@ -23,7 +23,7 @@ import retention
 import guided
 import program
 import insights
-from adaptive import adaptive_question, study_gap, session_options
+from adaptive import adaptive_question, study_gap, session_options, ErrorReplay
 from datetime import date, timedelta, datetime
 from pathlib import Path
 from dataclasses import dataclass, asdict
@@ -38,7 +38,7 @@ if PROFILE != "default":
     STORE = STORE / "profiles" / PROFILE
 DATA = STORE / "progression.json"
 REPOSITORY = ""
-APP_VERSION = "5.11.0-open-beta"
+APP_VERSION = "5.12.0-open-beta"
 REMOTE_FILE = "verbes.tsv"
 MAX_BANK_BYTES = 2_000_000
 FIELDS = ("id", "romaji", "japonais", "francais", "groupe", "lecon", "essentiel")
@@ -1080,7 +1080,7 @@ class Trainer:
     def optimized_plan(self,today=None):
         return session_options(self.optimized_pairs(),self.stats,self.learning,today)
 
-    def choose_optimized(self, selection="Mes essentiels"):
+    def choose_optimized(self, selection="Mes essentiels", replay=None):
         """Select an eligible, outstanding skill; one spaced retry at most per pair."""
         pairs=self.optimized_pairs()
         if not pairs:return None
@@ -1088,6 +1088,12 @@ class Trainer:
             self.optimized_gap=study_gap(self.learning)
             self.optimized_asked=[]
         self.step+=1
+        if replay is not None:
+            choice=replay.choose(pairs,self.stats,self.learning,self.recent,self.optimized_gap)
+            if not choice:return None
+            v,t=choice
+            self.recent=(self.recent+[(v.id,t)])[-5:]
+            return v,"fr" if t=="fr_ja" else "masu" if t=="dict" else "dict",t
         existing={(v.id,t) for v,t in pairs}
         retry=next((q for q in self.retries if q[0]<=self.step and (q[1],q[2]) in existing
                     and self.optimized_asked.count((q[1],q[2]))<2),None)
@@ -2193,7 +2199,7 @@ def main():
         nonlocal current,answered,total,hits
         total=hits=0; trainer.retries=[]; trainer.recent=[]
         reverse_vocab=False; previous_streak=0; can_accept=False; finished=False; last_correct=False
-        optimized_goal=0; duration_keys={"Courte":"short","Moyenne":"medium","Optimale":"optimal"}
+        optimized_goal=0; replay=None; duration_keys={"Courte":"short","Moyenne":"medium","Optimale":"optimal"}
         title=frame(content); title.pack(fill="x",pady=(0,12))
         label(title,"Conjugaison",size=22,bold=True).pack(side="left")
         counter=label(title,"",size=11,bold=True,color=ACCENT); counter.pack(side="right")
@@ -2254,7 +2260,7 @@ def main():
                 label(options_body,f"{plan['due']} rappels à échéance",size=11,bold=True,bg=WHITE).pack(anchor="w",pady=(4,2))
                 for title,key in duration_keys.items():
                     label(options_body,f"{title} · {plan[key]} questions",size=10,bg=WHITE,color=ACCENT if title==optimized_duration.get() else MUTED).pack(anchor="w",pady=2)
-                label(options_body,"Les échéances et les nouveaux apprentissages sont mélangés. Reviens demain pour consolider.",size=10,color=MUTED,bg=WHITE,wraplength=240,justify="left").pack(anchor="w",pady=5)
+                label(options_body,"Les erreurs ajoutent un rappel à la série, sans remplacer les questions prévues.",size=10,color=MUTED,bg=WHITE,wraplength=240,justify="left").pack(anchor="w",pady=5)
                 if trainer.discovery():
                     button(options_body,"Découvrir les verbes du jour",lambda:switch("learning")).pack(fill="x",pady=4)
             elif mode.get()=="targeted":
@@ -2362,7 +2368,8 @@ def main():
 
         def update_counter():
             goal=str(optimized_goal) if mode.get()=="optimized" else length.get()
-            counter.configure(text=f"{total} / {goal if goal!='Libre' else '∞'}  ·  {hits} bonnes réponses")
+            extra=f" (+{replay.extra} rappel{'s' if replay.extra>1 else ''})" if mode.get()=="optimized" and replay and replay.extra else ""
+            counter.configure(text=f"{total} / {goal if goal!='Libre' else '∞'}{extra}  ·  {hits} bonnes réponses")
         def goal_reached():
             if mode.get()=="optimized":return total>=optimized_goal
             return length.get()!="Libre" and total>=int(length.get())
@@ -2416,13 +2423,14 @@ def main():
                 render_options()
             else: set_text(explanation,"Augmente le nombre de questions pour continuer, ou lance une nouvelle série.")
         def new_session():
-            nonlocal total,hits,answered,current,reverse_vocab,finished,optimized_goal
+            nonlocal total,hits,answered,current,reverse_vocab,finished,optimized_goal,replay
             reverse_vocab=bool(sum(s["ok"]+s["bad"] for k,s in trainer.state["stats"].items()
                                    if k.rsplit("|",1)[-1] in VOCAB)%2)
             save_settings(); total=hits=0; finished=False; trainer.step=0; trainer.retries=[]; trainer.recent=[]
             current=None; answered=False
             if mode.get()=="optimized":
                 optimized_goal=trainer.optimized_plan()[duration_keys[optimized_duration.get()]]
+                replay=ErrorReplay(optimized_goal)
                 render_options()
                 if not optimized_goal:
                     update_counter();end_panel("À jour pour l’instant")
@@ -2470,7 +2478,10 @@ def main():
             groups=[k for k,v in group_vars.items() if v.get()]
             if not optimized and not targeted and (not groups or not forms and not rate): end_panel("Choisis un groupe et une forme"); return
             targets=scheduled_targets(total,rate,forms,reverse_vocab)
-            if optimized: current=optimized_prompt(trainer.choose_optimized("Mes essentiels"),question_script.get())
+            if optimized:
+                current=optimized_prompt(trainer.choose_optimized("Mes essentiels",replay=replay),question_script.get())
+                optimized_goal=replay.goal
+                update_counter()
             elif targeted:
                 current=trainer.choose("Tous les verbes",targeted_forms(topic.get()),"dict",bank=targeted_verbs(trainer.personal_verbs(),topic.get()))
             else: current=trainer.choose(selection.get(),targets,SOURCES[source_mode.get()],only_errors.get(),groups)
@@ -2543,7 +2554,7 @@ def main():
                 else:
                     set_text(explanation,f"Groupe {v.groupe}"+(" · Attention aux exceptions en -iru/-eru." if v.groupe==1 and v.romaji.endswith(("iru","eru")) else ""))
         def verify(skipped=False):
-            nonlocal answered,total,hits,previous_streak,can_accept,last_correct
+            nonlocal answered,total,hits,previous_streak,can_accept,last_correct,optimized_goal
             if not current: return
             if answered: next_question(); return
             if not ans.get().strip() and not skipped: inp.focus_set(); return
@@ -2553,6 +2564,8 @@ def main():
             try: trainer.record(v,t,correct)
             except OSError as e: messagebox.showerror("Erreur de sauvegarde", str(e),parent=root)
             total+=1; hits+=int(correct); answered=True; last_correct=correct
+            if mode.get()=="optimized" and replay:
+                replay.answer(v,t,correct);optimized_goal=replay.goal
             mastery_row.pack_forget()
             render_feedback()
             can_accept=not correct and not skipped
@@ -2565,7 +2578,7 @@ def main():
             skip.configure(state="disabled"); hint.configure(state="disabled")
             update_counter(); submit.focus_set(); root.after(1200,start_cloud)
         def accept_synonym():
-            nonlocal can_accept,hits,last_correct
+            nonlocal can_accept,hits,last_correct,optimized_goal
             if not current or not answered or not can_accept: return
             v,s,t=current
             try:
@@ -2573,6 +2586,9 @@ def main():
             except OSError as e:
                 messagebox.showerror("Erreur de sauvegarde",str(e),parent=root);return
             can_accept=False; hits+=1; last_correct=True; accept.pack_forget()
+            if mode.get()=="optimized" and replay:
+                replay.accept(v,t);optimized_goal=replay.goal
+                submit.configure(text="Terminer  ↵" if goal_reached() else "Suivant  ↵")
             render_feedback()
             if t not in VOCAB: show_rules(v,t,False)
             update_counter(); submit.focus_set(); root.after(1200,start_cloud)

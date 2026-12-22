@@ -7,7 +7,7 @@ La session utilise uniquement les verbes personnels (découverts, ajoutés ou d�
 - Rappels à échéance : ancienneté du retard, retard relatif à l’intervalle et difficulté. Les anciennes réponses non datées sont considérées comme dues une première fois.
 - Verbes découverts depuis sept jours : réserver régulièrement des questions de rappel actif et compréhension, plus les formes de base autorisées. Les nouvelles formes sont introduites progressivement en mode sans programme explicite ; les compétences anciennes déjà travaillées restent éligibles.
 - Retour après trois jours ou forte dette : plus de créneaux pour les échéances, sans supprimer complètement les nouveaux apprentissages.
-- Une même compétence n’est proposée qu’une fois par série, sauf erreur : au plus un rappel espacé après plusieurs autres questions. Les erreurs restantes restent dues.
+- Une même compétence n’est proposée qu’une fois par série, sauf erreur : un rappel supplémentaire, mélangé à la série après 2 à 5 autres questions si possible. Les dernières erreurs sont quand même reposées en fin de série même si le délai doit être raccourci. Une seconde erreur reste à échéance pour la prochaine série.
 - Les bonnes réponses dont l’échéance future est déjà fixée ne sont pas choisies en mode optimisé. Le mode manuel reste disponible.
 - Le dictionnaire est demandé depuis MASU, et le vocabulaire FR→JP depuis le français : ce sont deux compétences distinctes.
 
@@ -21,7 +21,7 @@ Les intervalles persistants existants sont conservés : échec = échéance aujo
 | Moyenne (par défaut) | 24–48 | Couvrir davantage les échéances et les nouveautés |
 | Optimale | 40–90 | Couvrir une large part des rappels et progresser sur les compétences disponibles |
 
-Si moins de questions sont disponibles, les trois nombres peuvent être inférieurs ou égaux. Le calcul utilise le nombre de rappels dus, de compétences nouvelles et de compétences récentes ; il ne dépend pas du nombre total de mots du dictionnaire. Les rappels après erreur comptent dans le total. Si une grosse dette subsiste, le bilan indique les rappels dus restants. Une session peut se terminer plus tôt s’il n’y a plus de question pertinente. Les séries manuelles de 5, 10, 20 ou libres sont inchangées.
+Si moins de questions sont disponibles, les trois nombres peuvent être inférieurs ou égaux. Le calcul utilise le nombre de rappels dus, de compétences nouvelles et de compétences récentes ; il ne dépend pas du nombre total de mots du dictionnaire. Les nombres recommandés correspondent au premier passage. Chaque première erreur ajoute une question au compteur, sans supprimer de question prévue. Le plafond est donc deux fois le nombre initial ; reclasser une réponse comme correcte annule son rappel supplémentaire. Si une grosse dette subsiste, le bilan indique les rappels dus restants. Une session peut se terminer plus tôt s’il n’y a plus de question pertinente. Les séries manuelles de 5, 10, 20 ou libres sont inchangées.
 
 Cette politique est un réglage heuristique, pas un modèle calibré de rétention individuelle. La répétition espacée et le rappel actif constituent les principes de base (Dunlosky et al., 2013, https://doi.org/10.1177/1529100612453266) ; les proportions, tailles et plafonds sont des choix pédagogiques à évaluer selon l’usage. Aucun nombre de questions ne garantit de ne jamais oublier.
 

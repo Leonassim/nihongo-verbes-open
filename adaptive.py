@@ -42,7 +42,7 @@ def session_options(pairs,stats,learning,today=None):
     recent=sum(r["recent"] and r["active"] for r in rows)
     pending=due+new
     # The recommendation grows with due work, not the size of the dictionary.
-    # Actual retries count as questions and the series may end early.
+    # First-pass questions only; ErrorReplay adds missed skills separately.
     return dict(due=due,new=new,recent=recent,pending=pending,
                 short=min(pending,24,max(12,ceil(due*.12)+min(6,recent))),
                 medium=min(pending,48,max(24,ceil(due*.35)+min(12,recent))),
@@ -87,3 +87,59 @@ def adaptive_question(pairs,stats,learning,recent,step,gap,today=None,asked=None
     # Random ties keep sessions from being mechanically identical.
     best=max(map(score,choices))
     return random.choice([r["pair"] for r in choices if score(r)>=best-.15])
+
+
+class ErrorReplay:
+    """A base workload plus one extra spaced recall per initially missed skill.
+
+    The session is transient: only the real answers affect persistent scheduling.
+    """
+    def __init__(self, base, rng=None):
+        self.base=base
+        self.first=set()
+        self.pending={}
+        self.replayed=set()
+        self.rng=rng or random
+
+    @property
+    def extra(self):
+        return len(self.pending)+len(self.replayed)
+
+    @property
+    def goal(self):
+        return self.base+self.extra
+
+    def answer(self, v, target, correct):
+        key=(v.id,target)
+        if key in self.first:
+            self.pending.pop(key,None)
+            self.replayed.add(key)
+        else:
+            self.first.add(key)
+            if not correct:
+                self.pending[key]=len(self.first)+len(self.replayed)+self.rng.randint(3,6)
+
+    def accept(self,v,target):
+        # A corrected first answer no longer needs its extra recall.
+        self.pending.pop((v.id,target),None)
+
+    def choose(self,pairs,stats,learning,recent,gap,today=None):
+        today=today or date.today()
+        eligible={(v.id,t):(v,t) for v,t in pairs}
+        for key in list(self.pending):
+            if key not in eligible or not pair_info(eligible[key],stats,learning,today)["due"]:
+                self.pending.pop(key)
+        step=len(self.first)+len(self.replayed)
+        ready=[key for key,at in self.pending.items() if at<=step+1]
+        if ready:
+            fresh=[key for key in ready if key[0] not in {v for v,_ in recent[-2:]}]
+            return eligible[self.rng.choice(fresh or ready)]
+        if len(self.first)<self.base:
+            candidate=adaptive_question(pairs,stats,learning,recent,len(self.first),gap,today,asked=self.first)
+            if candidate:return candidate
+        # At the end (or a tiny deck), there are no more independent questions to
+        # insert. Drain even late errors rather than losing their promised replay.
+        if self.pending:
+            earliest=min(self.pending.values())
+            return eligible[self.rng.choice([k for k,at in self.pending.items() if at==earliest])]
+        return None
